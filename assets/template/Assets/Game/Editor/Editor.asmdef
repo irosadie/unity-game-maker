@@ -1,0 +1,5 @@
+{
+  "name": "__NS__.Editor", "rootNamespace": "__NS__.EditorTools",
+  "references": ["__NS__.Core", "__NS__.Gameplay", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Universal.Editor"],
+  "autoReferenced": true, "includePlatforms": ["Editor"]
+}

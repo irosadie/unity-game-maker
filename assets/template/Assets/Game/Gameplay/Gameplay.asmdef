@@ -1,0 +1,1 @@
+{ "name": "__NS__.Gameplay", "rootNamespace": "__NS__.Gameplay", "references": ["__NS__.Core", "Unity.InputSystem", "UnityEngine.UI"], "autoReferenced": true }
