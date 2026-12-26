@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace __NS__.Tests
 {
-    /// <summary>Jaringan acak dibandingkan dengan cara lambat yang pasti benar: memeriksa semua titik dan semua jalan.</summary>
+    /// <summary>Random networks compared with a slow method that is certainly right: checking every point and every road.</summary>
     public class RoadGraphTests
     {
         static RoadGraph City(int seed, int size = 4)
@@ -29,7 +29,7 @@ namespace __NS__.Tests
                 var spot = g.Nearest(p); Assert.That(spot.distance, Is.EqualTo(best).Within(0.05f));
                 if (spot.Found && spot.along > 3f && spot.along < g.roads[spot.road].length - 3f)
                 {
-                    var back = g.Lane(spot.road, spot.along, 1, spot.side); Assert.That(new Vector2(back.x - p.x, back.z - p.z).magnitude, Is.LessThan(1.5f), "Sisi kanan positif.");
+                    var back = g.Lane(spot.road, spot.along, 1, spot.side); Assert.That(new Vector2(back.x - p.x, back.z - p.z).magnitude, Is.LessThan(1.5f), "The right side is positive.");
                 }
             }
         }
@@ -56,8 +56,8 @@ namespace __NS__.Tests
                     want = Mathf.Min(want, startCost + Slowest(g, from, to, new HashSet<int>()) + endCost);
             Assert.That(g.Plan(a, b, line), Is.EqualTo(want).Within(0.01f));
             Assert.That(Vector3.Distance(line[0], g.At(a.road, a.along)), Is.LessThan(0.1f)); Assert.That(Vector3.Distance(line[line.Count - 1], g.At(b.road, b.along)), Is.LessThan(0.3f));
-            for (int i = 1; i < line.Count; i++) Assert.That(Vector3.Distance(line[i], line[i - 1]), Is.LessThan(3.3f), "Garis GPS terputus.");
-            foreach (var p in line) { var spot = g.Nearest(p); if (spot.distance < 0.01f && spot.along > 6f && spot.along < g.roads[spot.road].length - 6f) Assert.That(g.closed.Contains(spot.road), Is.False, "Rute lewat jalan yang ditutup."); }
+            for (int i = 1; i < line.Count; i++) Assert.That(Vector3.Distance(line[i], line[i - 1]), Is.LessThan(3.3f), "The GPS line is broken.");
+            foreach (var p in line) { var spot = g.Nearest(p); if (spot.distance < 0.01f && spot.along > 6f && spot.along < g.roads[spot.road].length - 6f) Assert.That(g.closed.Contains(spot.road), Is.False, "The route uses a closed road."); }
         }
 
         [Test]

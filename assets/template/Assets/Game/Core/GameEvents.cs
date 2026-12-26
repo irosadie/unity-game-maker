@@ -5,7 +5,7 @@ namespace __NS__.Core
 {
     public enum GameScreen { Boot, Home, Playing, Paused, Results }
 
-    /// <summary>Bus kejadian. Hanya Gameplay yang memanggil Raise*; suara, efek, dan UI cukup berlangganan.</summary>
+    /// <summary>Event bus. Only Gameplay calls Raise*; sound, effects, and UI just subscribe.</summary>
     public static class GameEvents
     {
         public static event Action<LevelDefinition> LevelStarted;

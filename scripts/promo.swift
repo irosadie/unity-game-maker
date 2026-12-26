@@ -1,9 +1,9 @@
 import AppKit
 import CoreImage
 
-// promo.swift KONFIGURASI.json [--audio-filter | --info]
-// Dipanggil oleh promo.sh. Mengeluarkan bingkai BGRA mentah ke stdout: potongan rekaman, peralihan,
-// angka combo dan koin dari log permainan, lalu kartu judul di akhir.
+// promo.swift CONFIG.json [--audio-filter | --info]
+// Called by promo.sh. Writes raw BGRA frames to stdout: recording clips, transitions,
+// combo and coin numbers from the game log, then a title card at the end.
 
 struct Config: Decodable {
     var frames: String, log: String, segments: [[Double]], title: String
@@ -14,16 +14,16 @@ struct Config: Decodable {
 func stop(_ why: String) -> Never { FileHandle.standardError.write("promo: \(why)\n".data(using: .utf8)!); exit(1) }
 
 let a = CommandLine.arguments
-guard a.count > 1, let raw = FileManager.default.contents(atPath: a[1]) else { stop("konfigurasi tidak ditemukan") }
+guard a.count > 1, let raw = FileManager.default.contents(atPath: a[1]) else { stop("config not found") }
 let c: Config
-do { c = try JSONDecoder().decode(Config.self, from: raw) } catch { stop("konfigurasi salah: \(error)") }
+do { c = try JSONDecoder().decode(Config.self, from: raw) } catch { stop("invalid config: \(error)") }
 let fps = c.fps ?? 60, fade = c.fade ?? 0.25
 let segments = c.segments.map { ($0[0], $0[1]) }
-guard let end = segments.last?.1, segments.allSatisfy({ $0.1 - $0.0 > fade * 2 }) else { stop("tiap potongan harus lebih panjang dari dua kali peralihan") }
+guard let end = segments.last?.1, segments.allSatisfy({ $0.1 - $0.0 > fade * 2 }) else { stop("each clip must be longer than twice the transition") }
 let titleAt = end - (c.titleSeconds ?? 3)
 
 if a.contains("--audio-filter") {
-    // potongan suara yang sama, dengan peralihan sepanjang peralihan gambar
+    // the same clips of sound, with transitions as long as the picture's
     var f = segments.enumerated().map { "[0:a]atrim=\($1.0):\($1.1),asetpts=PTS-STARTPTS[s\($0)]" }, last = "[s0]"
     for i in 1..<max(1, segments.count) { f.append("\(last)[s\(i)]acrossfade=d=\(fade)[x\(i)]"); last = "[x\(i)]" }
     let total = segments.reduce(0) { $0 + $1.1 - $1.0 } - fade * Double(segments.count - 1)
@@ -32,9 +32,9 @@ if a.contains("--audio-filter") {
 }
 
 func path(_ t: Double) -> String { String(format: "%@/f%05d.jpg", c.frames, Int((t * fps).rounded())) }
-for s in segments { for t in [s.0, s.1 - 1 / fps] where !FileManager.default.fileExists(atPath: path(t)) { stop("bingkai detik \(t) tidak ada: \(path(t))") } }
+for s in segments { for t in [s.0, s.1 - 1 / fps] where !FileManager.default.fileExists(atPath: path(t)) { stop("frame at second \(t) is missing: \(path(t))") } }
 func load(_ t: Double) -> CGImage {
-    guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path(t)) as CFURL, nil), let img = CGImageSourceCreateImageAtIndex(src, 0, nil) else { stop("gagal membaca \(path(t))") }
+    guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path(t)) as CFURL, nil), let img = CGImageSourceCreateImageAtIndex(src, 0, nil) else { stop("failed to read \(path(t))") }
     return img
 }
 let first = load(segments[0].0), W = first.width, H = first.height, U = CGFloat(W) / 1080
@@ -42,11 +42,11 @@ if a.contains("--info") { print("\(W)x\(H) \(Int(fps))"); exit(0) }
 
 if let f = c.font { CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: f) as CFURL, .process, nil) }
 func font(_ size: CGFloat) -> NSFont {
-    if let n = c.fontName { guard let f = NSFont(name: n, size: size) else { stop("huruf \(n) tidak ditemukan") }; return f }
+    if let n = c.fontName { guard let f = NSFont(name: n, size: size) else { stop("font \(n) not found") }; return f }
     return .systemFont(ofSize: size, weight: .black)
 }
 
-guard let log = try? String(contentsOfFile: c.log, encoding: .utf8) else { stop("log tidak terbaca: \(c.log)") }
+guard let log = try? String(contentsOfFile: c.log, encoding: .utf8) else { stop("log unreadable: \(c.log)") }
 var combos: [(Double, Int)] = [], coins: [Double] = []
 for line in log.split(separator: "\n") where line.hasPrefix("EV ") {
     let p = line.split(separator: " ")
@@ -63,7 +63,7 @@ let ink = NSColor(red: 0.05, green: 0.24, blue: 0.29, alpha: 1), orange = NSColo
 
 func back(_ t: Double, _ alpha: CGFloat) { ctx.setAlpha(alpha); ctx.draw(load(t), in: CGRect(x: 0, y: 0, width: W, height: H)); ctx.setAlpha(1) }
 
-/// Tulisan di tengah mendatar; y = pusat dari atas; skala untuk efek "pop".
+/// Horizontally centered text; y = center measured from the top; scale for the "pop" effect.
 func text(_ parts: [(String, NSColor)], size: CGFloat, y: CGFloat, scale: CGFloat = 1, alpha: CGFloat = 1) {
     let s = NSMutableAttributedString()
     for (str, color) in parts {
@@ -74,7 +74,7 @@ func text(_ parts: [(String, NSColor)], size: CGFloat, y: CGFloat, scale: CGFloa
     ctx.setAlpha(alpha)
     ctx.translateBy(x: CGFloat(W) / 2, y: CGFloat(H) - y * CGFloat(H) / 1920); ctx.scaleBy(x: scale, y: scale)
     ctx.beginTransparencyLayer(auxiliaryInfo: nil)
-    // garis tepi dulu, baru isi, supaya hurufnya tetap gemuk
+    // outline first, then the fill, so the letters stay chunky
     let edge = NSMutableAttributedString(attributedString: s)
     edge.addAttributes([.strokeColor: ink, .strokeWidth: 16, .foregroundColor: ink], range: NSRange(location: 0, length: edge.length))
     ctx.setShadow(offset: CGSize(width: 0, height: -8 * U), blur: 18 * U, color: CGColor(gray: 0, alpha: 0.45))
@@ -85,7 +85,7 @@ func text(_ parts: [(String, NSColor)], size: CGFloat, y: CGFloat, scale: CGFloa
     ctx.restoreGState()
 }
 
-/// Membesar lalu mental balik ke ukuran asli.
+/// Grows, then bounces back to its original size.
 func pop(_ since: Double, _ big: CGFloat) -> CGFloat {
     let d = 0.28
     if since < 0 || since > d { return 1 }
@@ -101,13 +101,13 @@ func hud(_ t: Double, _ alpha: CGFloat) {
     if n > 0 { text([("\(n) \(label)", cream)], size: 62, y: 318, scale: pop(t - coins[n - 1], 0.22), alpha: alpha) }
 }
 
-// judul mengecil sendiri bila panjang
+// long titles shrink by themselves
 let titleSize: CGFloat = {
     let w = NSAttributedString(string: c.title, attributes: [.font: font(250 * U)]).size().width
     return min(250, 250 * CGFloat(W) * 0.86 / w)
 }()
 
-// daftar bingkai keluaran: (waktu rekaman, waktu lintasan sebelumnya untuk peralihan, bobot)
+// output frame list: (recording time, previous clip's time for the transition, weight)
 var plan: [(Double, Double?, CGFloat)] = []
 for (i, seg) in segments.enumerated() {
     let n = Int(((seg.1 - seg.0) * fps).rounded()), mix = i == 0 ? 0 : Int(fade * fps)
@@ -136,9 +136,9 @@ for (i, (t, old, w)) in plan.enumerated() {
             if let line = c.cta { text([(line, cream)], size: 84, y: 1100, scale: pop(s - 1.0, 0.3), alpha: CGFloat(min(1, max(0, (s - 1.0) / 0.2)))) }
         }
         hud(t, 1 - ending)
-        // pudar dari gelap di awal
+        // fade in from black at the start
         if i < 15 { ctx.setFillColor(CGColor(gray: 0, alpha: 1 - CGFloat(i) / 15)); ctx.fill(CGRect(x: 0, y: 0, width: W, height: H)) }
         out.write(Data(bytesNoCopy: ctx.data!, count: W * H * 4, deallocator: .none))
     }
 }
-FileHandle.standardError.write("bingkai \(plan.count) = \(Double(plan.count) / fps) detik\n".data(using: .utf8)!)
+FileHandle.standardError.write("\(plan.count) frames = \(Double(plan.count) / fps) seconds\n".data(using: .utf8)!)

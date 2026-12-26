@@ -1,0 +1,32 @@
+{
+  "id": "w1_m05", "world": 1, "index": 5, "type": "delivery",
+  "titleId": "Tangga Air", "titleEn": "Water Stairs",
+  "briefId": "Pak Berang kehilangan sandal kiri. Antar sandalnya, turun lewat tangga air.",
+  "briefEn": "Mr. Otter lost his left sandal. Bring it down the water stairs.",
+  "recipient": "otter", "seed": 256, "baseReward": 25,
+  "segments": [
+    { "type": "calm", "length": 60, "halfWidth": 16, "bend": 0, "swell": 0, "wavelength": 50, "drop": 1 },
+    { "type": "river", "length": 160, "halfWidth": 17, "bend": 24, "swell": 2.6, "wavelength": 50, "drop": 6 },
+    { "type": "falls", "drop": 11, "halfWidth": 20 },
+    { "type": "lake", "length": 190, "halfWidth": 28, "bend": -14, "swell": 2.6, "wavelength": 52, "drop": 0 },
+    { "type": "falls", "drop": 11, "halfWidth": 22 },
+    { "type": "lake", "length": 195, "halfWidth": 30, "bend": 18, "swell": 2.6, "wavelength": 52, "drop": 0 },
+    { "type": "falls", "drop": 12, "halfWidth": 22 },
+    { "type": "lake", "length": 200, "halfWidth": 30, "bend": -20, "swell": 2.8, "wavelength": 54, "drop": 0 },
+    { "type": "falls", "drop": 12, "halfWidth": 24 },
+    { "type": "lake", "length": 200, "halfWidth": 32, "bend": 16, "swell": 2.8, "wavelength": 54, "drop": 0 },
+    { "type": "falls", "drop": 25, "halfWidth": 24 },
+    { "type": "lake", "length": 440, "halfWidth": 52, "bend": 30, "swell": 2.4, "wavelength": 60, "drop": 0 },
+    { "type": "calm", "length": 130, "halfWidth": 32, "bend": 0, "swell": 0, "wavelength": 50, "drop": 0 }
+  ],
+  "islands": [
+    { "z": 744, "offset": -0.82, "radius": 13, "height": 3 },
+    { "z": 1355, "offset": 0.62, "radius": 17, "height": 4 }
+  ],
+  "thermals": [
+    { "z": 1175, "offset": -0.3, "radius": 20, "height": 5 }
+  ],
+  "secret": { "id": "coffee", "z": 749, "offset": -0.8, "height": 1 },
+  "landmark": { "id": "root_bridge", "z": 1260, "offset": 0 },
+  "optionalGoal": { "type": "combo", "count": 16 }
+}

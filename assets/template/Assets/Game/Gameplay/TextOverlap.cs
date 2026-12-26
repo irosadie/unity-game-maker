@@ -6,18 +6,18 @@ using UnityEngine.UIElements;
 namespace __NS__.Gameplay
 {
     /// <summary>
-    /// Mencari tulisan yang saling menimpa di layar, untuk UI Toolkit maupun uGUI (Text dan TextMeshPro). Dipanggil perekam
-    /// pada setiap foto. Tulisan yang tertutup panel buram di atasnya tidak dihitung, karena pemain tidak melihatnya.
+    /// Finds text that overlaps on screen, for both UI Toolkit and uGUI (Text and TextMeshPro). Called by the recorder
+    /// on every photo. Text covered by an opaque panel is not counted, because the player cannot see it.
     /// </summary>
     public static class TextOverlap
     {
         struct Piece { public string text; public Rect area; public List<(object owner, Rect area)> backs; public HashSet<object> parents; }
-        const float Allowed = 3f; // titik layar; huruf yang sekadar bersentuhan belum mengganggu
+        const float Allowed = 3f; // screen points; letters that merely touch are not a problem yet
 
         public static List<string> Find()
         {
             Canvas.ForceUpdateCanvases(); var pieces = new List<Piece>();
-            // Urutan gambar: canvas lalu dokumen UI Toolkit, masing-masing dari yang paling belakang.
+            // Draw order: canvases first, then UI Toolkit documents, each from back to front.
             var canvases = new List<Canvas>(Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None)); canvases.RemoveAll(c => !c.isRootCanvas || !c.isActiveAndEnabled);
             canvases.Sort((a, b) => a.sortingOrder.CompareTo(b.sortingOrder));
             foreach (var c in canvases) foreach (var g in c.GetComponentsInChildren<Graphic>()) AddCanvasText(pieces, g, c);
@@ -51,7 +51,7 @@ namespace __NS__.Gameplay
             chain.Add(e);
             if (e is TextElement t && !string.IsNullOrWhiteSpace(t.text) && style.visibility == Visibility.Visible && style.color.a > 0.05f && t.contentRect.width > 0f)
             {
-                // Ukur hurufnya, bukan kotaknya: label sering selebar induknya padahal tulisannya pendek.
+                // Measure the letters, not the box: labels are often as wide as their parent while the text is short.
                 var box = t.contentRect; var size = t.MeasureTextSize(t.text, box.width, VisualElement.MeasureMode.AtMost, 0f, VisualElement.MeasureMode.Undefined);
                 size = new Vector2(Mathf.Min(size.x, box.width), size.y); int align = (int)style.unityTextAlign;
                 float x = box.x + (box.width - size.x) * (align % 3) / 2f, y = box.y + (box.height - size.y) * (align / 3) / 2f;
@@ -83,7 +83,7 @@ namespace __NS__.Gameplay
                 foreach (var v in maker.verts) { x0 = Mathf.Min(x0, v.position.x); x1 = Mathf.Max(x1, v.position.x); y0 = Mathf.Min(y0, v.position.y); y1 = Mathf.Max(y1, v.position.y); }
                 local = Rect.MinMaxRect(x0 / unit, y0 / unit, x1 / unit, y1 / unit);
             }
-            else if (type.GetProperty("textBounds") is { } bounds && type.GetProperty("text") is { } words) // TextMeshPro, tanpa perlu merujuk paketnya
+            else if (type.GetProperty("textBounds") is { } bounds && type.GetProperty("text") is { } words) // TextMeshPro, without having to reference its package
             { text = (string)words.GetValue(g); var b = (Bounds)bounds.GetValue(g); local = new Rect(b.min, b.size); }
             else return;
             if (string.IsNullOrWhiteSpace(text)) return;

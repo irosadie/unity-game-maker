@@ -1,0 +1,24 @@
+{
+  "id": "w1_m01", "world": 1, "index": 1, "type": "delivery",
+  "titleId": "Surat Pertama", "titleEn": "First Letter",
+  "briefId": "Antar surat ke Pak Berang di ujung danau. Isinya cuma tulisan: halo.",
+  "briefEn": "Take a letter to Mr. Otter across the lake. All it says is: hello.",
+  "recipient": "otter", "seed": 11, "baseReward": 28,
+  "segments": [
+    { "type": "calm", "length": 70, "halfWidth": 16, "bend": 8, "swell": 0, "wavelength": 50, "drop": 1 },
+    { "type": "river", "length": 230, "halfWidth": 17, "bend": -30, "swell": 2.8, "wavelength": 52, "drop": 10 },
+    { "type": "falls", "drop": 40, "halfWidth": 18 },
+    { "type": "lake", "length": 430, "halfWidth": 58, "bend": 34, "swell": 2.0, "wavelength": 60, "drop": 0 },
+    { "type": "calm", "length": 130, "halfWidth": 34, "bend": 0, "swell": 0, "wavelength": 50, "drop": 0 }
+  ],
+  "islands": [
+    { "z": 543, "offset": 0.62, "radius": 24, "height": 5 },
+    { "z": 638, "offset": -0.66, "radius": 16, "height": 3 }
+  ],
+  "thermals": [
+    { "z": 478, "offset": -0.3, "radius": 20, "height": 5 }
+  ],
+  "secret": { "id": "marmalade", "z": 570, "offset": 0.42, "height": 1 },
+  "landmark": { "id": "ancient_tree", "z": 543, "offset": 0.62 },
+  "optionalGoal": { "type": "smooth_landing", "count": 3 }
+}

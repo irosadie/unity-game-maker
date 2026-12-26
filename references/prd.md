@@ -1,53 +1,53 @@
-# Menulis PRD
+# Writing a PRD
 
-Tujuannya satu dokumen yang bisa langsung dikerjakan. Bahasa Indonesia, tabel untuk angka, kalimat untuk alasan. Contoh lengkap di `acuan/prd/`: `kasual-meluncur.md` (588 baris) untuk game kasual, `simulator-mengemudi.md` untuk simulator, `jalan-raya.md` untuk mengemudi di jalan, `sesi-dan-ekonomi.md` untuk sesi berdurasi tetap, kejadian acak, dan ekonomi 30 hari, dan `fitur-standar.md` untuk daftar fitur wajar (akun, pencapaian, pengaturan, suara, privasi). Ingat, sebagian angka di sana sudah dikalahkan revisi; yang berlaku adalah keputusan-final.md.
+The goal is one document that can be worked from directly. Write it in the user's language (normally Indonesian), with tables for numbers and sentences for reasons. Complete samples are in `examples/prd/`: `casual-gliding.md` for casual games, `driving-simulator.md` for simulators, `road-driving.md` for driving on roads, `timed-sessions-and-economy.md` for fixed-length sessions, random events and a 30-day economy, and `standard-features.md` for the list of features people expect (accounts, achievements, settings, sound, privacy). Remember that some numbers there have been overtaken by revisions; what counts is final-decisions.md.
 
-## Membaca referensi
+## Reading references
 
-1. Buka setiap gambar. Catat per gambar: momen apa, dan **mengapa** momen itu memuaskan (kecepatan terlihat dari buih, skala dunia yang megah, badan yang miring di tikungan, jeda tenang).
-2. Kenali asalnya. Screenshot iklan sering tidak sama dengan game aslinya; tulis itu sebagai catatan.
-3. Buat tabel "yang membuatnya memuaskan" -> "bentuknya di game kita", lalu tabel "yang sengaja dibuat berbeda". Karakter, nama, logo, dan aset referensi tidak ditiru.
-4. Cari game sejenis di web bila membantu, dan cantumkan sumbernya.
+1. Open every picture. Note for each: which moment it is, and **why** that moment is satisfying (speed visible in the foam, the grand scale of the world, a body leaning into the bend, a calm pause).
+2. Work out where it comes from. Ad screenshots are often not the actual game; write that down as a note.
+3. Make a table "what makes it satisfying" -> "its form in our game", then a table "deliberately different". Characters, names, logos and assets from the reference are not copied.
+4. Search the web for similar games when it helps, and cite the sources.
 
-## Kerangka
+## Outline
 
-1. **Ringkasan**: satu kalimat inti, tiga pilar. Usulan yang melanggar pilar ditolak.
-2. **Referensi dan pembeda**
-3. **Target pemain** dan situasi bermain (satu tangan, sering tanpa suara, sinyal buruk, jadi wajib bisa offline). Bila anak-anak termasuk sasaran, aturan iklan dan data anak ikut berlaku; putuskan di sini
-4. **Tujuan dan bukan tujuan** versi 1.0
-5. **Alur permainan**: lingkaran detik, level, dan sesi. Bila pengguna menyebut lama bermain, tulis aturan yang **menjaminnya** (kapan berhenti menawarkan, batas keras, rute terjauh) dan buktikan dengan simulasi kecil sebelum membuat game (motor-dan-kota.md)
-6. **Kontrol**: satu aturan yang berlaku di mana-mana, dengan kriteria penerimaan
-7. **Model gerak**: semua parameter dengan nilai awal, termasuk kamera. Untuk pilihan berisiko dan persediaan di jalan, tulis nilai harapan dan jumlah minimalnya. Turunkan dari rasa yang diinginkan (tinggi lompat, waktu ke puncak, jarak rem) memakai matematika.md, lalu tulis angka turunannya juga supaya yang mustahil langsung kelihatan. Untuk simulator, tambahkan tabel **uji kelulusan fisika** dengan rentang angka seperti di kendaraan.md
-8. **Level dan misi**: jenis, struktur, penilaian
-9. **Karakter**: sifat, daftar animasi, tampak belakang
-10. **Rasa memuaskan** (tabel di bawah)
-11. **Dunia dan arah visual**
-12. **Progres dan ekonomi**
-13. **Monetisasi**: iklan berhadiah atas pilihan pemain, paket kostum yang isinya terlihat. Tanpa loot box berbayar, hitung mundur palsu, tombol tutup yang disamarkan, atau iklan di sesi pertama
-14. **Alur layar**, 60 detik pertama, aksesibilitas
-15. **Kebutuhan fungsional**: P0 / P1 / P2, tiap baris bisa diuji
-16. **Kebutuhan teknis**: anggaran kinerja dan kepatuhan toko (cek aturan terbaru di web, jangan dari ingatan)
-17. **Kalau dua aturan bertemu**: tabel semua pertemuan yang mungkin, tiap baris jadi tes (aturan-dan-layar.md). Wajib begitu ada lebih dari tiga aturan yang bisa aktif bersamaan
-18. **Metrik**
-19. **Keputusan final**: diisi dari revisi pengguna, dan bagian ini menang atas bagian lain
-20. **Keputusan terbuka**
-21. **Tahapan, urutan pemangkasan, risiko**
+1. **Summary**: one core sentence, three pillars. Proposals that break a pillar are refused.
+2. **References and what sets us apart**
+3. **Target players** and play situations (one hand, often muted, poor signal, so it must work offline). If children are part of the audience, the rules on ads and children's data apply; decide here
+4. **Goals and non-goals** of version 1.0
+5. **Game flow**: the loops of seconds, levels and sessions. When the user states a play duration, write the rules that **guarantee** it (when to stop offering, a hard limit, the longest route) and prove it with a small simulation before building the game (motorbike-and-city.md)
+6. **Controls**: one rule that holds everywhere, with acceptance criteria
+7. **Motion model**: every parameter with a starting value, camera included. For risky choices and supplies along the way, write the expected value and the minimum count. Derive them from the feel you want (jump height, time to the peak, braking distance) using math.md, and write down the derived numbers too so impossible ones show up at once. For simulators, add a **physics pass test** table with number ranges like the one in vehicles.md
+8. **Levels and missions**: types, structure, scoring
+9. **Characters**: personality, list of animations, view from behind
+10. **Satisfaction** (table below)
+11. **World and visual direction**
+12. **Progress and economy**
+13. **Monetization**: rewarded ads the player chooses, costume packs whose contents are visible. No paid loot boxes, fake countdowns, disguised close buttons, or ads in the first session
+14. **Screen flow**, the first 60 seconds, accessibility
+15. **Functional requirements**: P0 / P1 / P2, every row testable
+16. **Technical requirements**: performance budget and store compliance (check the latest rules on the web, not from memory)
+17. **When two rules meet**: a table of every possible meeting, each row becomes a test (rules-and-screens.md). Required as soon as more than three rules can be active at once
+18. **Metrics**
+19. **Final decisions**: filled from the user's revisions; this section wins over the others
+20. **Open decisions**
+21. **Phases, order of cuts, risks**
 
-## Tabel rasa memuaskan
+## The satisfaction table
 
-Isi untuk setiap kejadian penting; sebuah kejadian belum selesai sebelum barisnya lengkap.
+Fill it in for every important event; an event is not finished until its row is complete.
 
-| Kejadian | Visual | Suara | Getar |
+| Event | Visual | Sound | Vibration |
 |---|---|---|---|
-| Melaju kencang | buih memanjang, garis angin, sudut pandang melebar | desir naik mengikuti laju | - |
-| Lepas landas | tirai air pecah jadi butiran | air hilang, tersisa angin | ringan |
-| Boost / portal | sudut pandang melebar, kamera bergetar tipis, jejak cahaya | dorongan rendah | sedang |
-| Ambil koin | koin terbang ke pemain | satu tangga nada naik per koin (pentatonik) | sangat ringan |
-| Mendarat mulus | sayap buih simetris, riak | akor harmonis | lembut |
-| Jatuh keras | mahkota air, tetes di lensa | "byur" | tegas |
-| Terbentur | bintang berputar, benjol | "tuk" lucu | tegas |
-| Selesai | gerak melambat, konfeti atau kelopak | melodi penutup | dua ketuk |
+| Going fast | foam stretches, wind lines, field of view widens | a rush that rises with speed | - |
+| Takeoff | a curtain of water breaks into droplets | the water fades, wind remains | light |
+| Boost / portal | field of view widens, a slight camera shake, light trails | a low thrust | medium |
+| Coin | the coin flies to the player | one step up the scale per coin (pentatonic) | very light |
+| Smooth landing | symmetrical foam wings, ripples | a harmonious chord | soft |
+| Hard fall | a crown of water, drops on the lens | "splash" | firm |
+| A hit | circling stars, a bump | a funny "bonk" | firm |
+| Finish | slow motion, confetti or petals | a closing melody | two taps |
 
-## Anggaran kinerja awal
+## Starting performance budget
 
-60 fps di HP kelas menengah dan minimal 30 fps stabil di HP RAM 4 GB; unduhan di bawah 150 MB; mulai bermain dalam 5 detik. Sluncur akhirnya memakai sekitar 125-175 draw call dan 200-480 ribu segitiga. Angka itu lancar 60 fps di emulator dengan GPU Mac, tetapi **belum pernah diukur di HP sungguhan**, jadi jangan dijadikan bukti aman.
+60 fps on mid-range phones and at least a steady 30 fps on 4 GB RAM phones; download under 150 MB; playing within 5 seconds. Sluncur ended up using about 125-175 draw calls and 200-480 thousand triangles. Those numbers run at a smooth 60 fps on an emulator with a Mac GPU, but **have never been measured on a real phone**, so do not use them as proof of safety.

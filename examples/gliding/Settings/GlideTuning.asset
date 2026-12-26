@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5881ebb6931eb4fcfafe1f804a5dc2e5, type: 3}
+  m_Name: GlideTuning
+  m_EditorClassIdentifier: Example.Core::Example.Core.GlideTuning
+  gravity: 14
+  minSpeed: 5
+  turnRate: 68
+  alignRate: 16
+  steerResponse: 9
+  maxBank: 40
+  surfCruise: 17
+  surfMax: 36
+  pressGravity: 2.2
+  slopePull: 1
+  surfDrag: 0.06
+  jumpBoost: 6.5
+  jumpWindow: 0.15
+  jumpBuffer: 0.3
+  glideSpeed: 18
+  glideSink: 1.2
+  diveMaxSpeed: 44
+  diveAngle: 48
+  climbAngle: 42
+  swoopEfficiency: 0.7
+  pitchRate: 85
+  canopyMinAirTime: 1.2
+  canopyMinDrop: 7
+  canopyLongAirTime: 2.1
+  canopyDeployTime: 0.35
+  ceiling: 95
+  smoothAngle: 20
+  splashAngle: 45
+  smoothKeep: 0.95
+  okayKeep: 0.8
+  splashKeep: 0.6
+  splashStun: 0.6
+  boostSpeed: 48
+  boostSeconds: 4
+  ringSeconds: 1.6
+  boostMinEnergy: 0.25
+  startEnergy: 0.5
+  fishEnergy: 0.025
+  landingEnergy: 0.12
+  smashEnergy: 0.08
+  crashStun: 0.9
+  lives: 6
+  softKeep: 0.55
+  rampLift: 15

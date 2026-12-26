@@ -14,7 +14,7 @@ namespace __NS__.Core
     }
 
     /// <summary>
-    /// Simulasi gerak murni: tanpa GameObject, langkah tetap. Karena itu bisa dites, diramal, dan dimainkan autopilot.
+    /// Pure motion simulation: no GameObject, fixed step. That makes it testable, predictable, and playable by the autopilot.
     /// </summary>
     public sealed class Motor
     {
@@ -45,15 +45,15 @@ namespace __NS__.Core
             if (s.boost > 0f) { s.boost -= dt; s.energy = Mathf.Max(0f, s.energy - dt / t.boostSeconds); }
             s.steer = Mathf.Lerp(s.steer, input.steer, 1f - Mathf.Exp(-t.steerResponse * dt));
 
-            // Bantuan belok: jalur ikut diputar otomatis, pemain hanya memilih lajur.
-            // Belokan jalur dihitung per meter z, jadi dikali laju ke arah z, bukan laju penuh.
+            // Turn assist: the route's own bend is steered automatically, the player only picks a lane.
+            // Route bend is computed per meter of z, so multiply by the speed along z, not the full speed.
             float z = s.position.z;
             float follow = Mathf.DeltaAngle(route.TangentYaw(z - 1f), route.TangentYaw(z + 3f)) / 4f * s.speed * s.Forward.z;
             float turn = s.steer * t.turnRate;
             if (Mathf.Abs(input.steer) < 0.05f)
                 turn += Mathf.Clamp(Mathf.DeltaAngle(s.yaw, route.TangentYaw(z)) * 2.5f, -t.alignRate, t.alignRate);
             s.yaw += (turn + follow) * dt;
-            // Tidak bisa berbalik arah.
+            // Cannot turn back.
             float off = Mathf.DeltaAngle(route.TangentYaw(z), s.yaw);
             if (Mathf.Abs(off) > 50f) s.yaw = route.TangentYaw(z) + Mathf.Sign(off) * 50f;
             s.bank = Mathf.Lerp(s.bank, -Mathf.Clamp((turn + follow) * 0.5f, -40f, 40f), 1f - Mathf.Exp(-6f * dt));
@@ -66,7 +66,7 @@ namespace __NS__.Core
         }
     }
 
-    /// <summary>Pemain otomatis untuk tes, tangkapan layar, dan video.</summary>
+    /// <summary>Automatic player for tests, screenshots, and video.</summary>
     public sealed class Autopilot
     {
         readonly Route route;

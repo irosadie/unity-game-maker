@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace __NS__.Core
 {
-    /// <summary>Satu ruas jalan dari simpul from ke simpul to. Titiknya berjarak sama, jadi posisi mana pun cukup satu pembagian.</summary>
+    /// <summary>One road segment from node from to node to. Its points are evenly spaced, so any position is a single division.</summary>
     public sealed class Road
     {
         public readonly int from, to; public readonly float halfWidth, speed, length, step; public readonly Vector3[] points;
@@ -24,28 +24,28 @@ namespace __NS__.Core
         }
     }
 
-    /// <summary>Posisi di jaringan jalan: meter dari awal ruas, dan meter ke kanan garis tengah menurut arah from ke to.</summary>
+    /// <summary>A position on the road network: meters from the start of the edge, and meters right of the center line in the from-to direction.</summary>
     public struct RoadSpot { public int road; public float along, side, distance; public bool Found => road >= 0; }
 
     /// <summary>
-    /// Jaringan jalan bercabang untuk peta bebas. Satu-satunya sumber data jalan: mesh, lalu lintas, GPS, peta mini, dan
-    /// letak bangunan semua membaca dari sini, jadi tidak mungkin berselisih.
+    /// Branching road network for an open map. The only source of road data: meshes, traffic, GPS, minimap, and
+    /// building placement all read from here, so they can never disagree.
     /// </summary>
     public sealed class RoadGraph
     {
         const float Cell = 24f, TurnSeconds = 1.5f;
         public readonly List<Vector3> nodes = new List<Vector3>(); public readonly List<Road> roads = new List<Road>(); public readonly List<List<int>> links = new List<List<int>>();
-        /// <summary>Ruas yang sedang ditutup (longsor, pohon tumbang). Rute memutar, kecuali berangkat atau berakhir di ruas itu.</summary>
+        /// <summary>Edges that are currently closed (landslide, fallen tree). Routes go around, unless they start or end on that edge.</summary>
         public readonly HashSet<int> closed = new HashSet<int>();
         readonly Dictionary<Vector2Int, List<(int road, int piece)>> grid = new Dictionary<Vector2Int, List<(int, int)>>();
 
         public int AddNode(Vector3 at) { nodes.Add(at); links.Add(new List<int>()); return nodes.Count - 1; }
 
-        /// <summary>via = titik di antara kedua simpul. speed = laju wajar (m/dtk), dipakai menghitung rute tercepat.</summary>
+        /// <summary>via = points between the two nodes. speed = reasonable speed (m/s), used to compute the fastest route.</summary>
         public int AddRoad(int from, int to, IEnumerable<Vector3> via, float halfWidth, float speed, float spacing = 2f)
         {
             var stops = new List<Vector3> { nodes[from] }; if (via != null) stops.AddRange(via); stops.Add(nodes[to]);
-            var road = new Road(from, to, Rumus.Through(stops), halfWidth, speed, spacing); int id = roads.Count;
+            var road = new Road(from, to, Formulas.Through(stops), halfWidth, speed, spacing); int id = roads.Count;
             roads.Add(road); links[from].Add(id); if (to != from) links[to].Add(id);
             for (int i = 0; i < road.points.Length - 1; i++)
             {
@@ -55,7 +55,7 @@ namespace __NS__.Core
         }
 
         static Vector2Int CellOf(Vector3 p) => new Vector2Int(Mathf.FloorToInt(p.x / Cell), Mathf.FloorToInt(p.z / Cell));
-        /// <summary>Kanan dari sebuah arah, di bidang datar.</summary>
+        /// <summary>The right-hand side of a direction, in the horizontal plane.</summary>
         public static Vector3 Right(Vector3 direction) => new Vector3(direction.z, 0f, -direction.x).normalized;
 
         public Vector3 At(int road, float along)
@@ -68,10 +68,10 @@ namespace __NS__.Core
             var r = roads[road]; float reach = Mathf.Min(r.step, r.length / 2f), at = Mathf.Clamp(along, reach, r.length - reach);
             return (At(road, at + reach) - At(road, at - reach)).normalized;
         }
-        /// <summary>Titik di lajur. heading +1 = arah from ke to, -1 = sebaliknya. right positif = kanan pengemudi, jadi di Indonesia negatif.</summary>
+        /// <summary>A point in a lane. heading +1 = from-to direction, -1 = the reverse. Positive right = the driver's right, so it is negative in Indonesia (left-hand traffic).</summary>
         public Vector3 Lane(int road, float along, int heading, float right) => At(road, along) + Right(Direction(road, along) * heading) * right;
 
-        /// <summary>Tempat terdekat di jalan, dihitung mendatar supaya bukit tidak mengganggu. Hanya memeriksa petak sekitar, aman dipanggil tiap langkah.</summary>
+        /// <summary>Nearest place on the road, measured horizontally so hills do not interfere. Only checks nearby cells, safe to call every step.</summary>
         public RoadSpot Nearest(Vector3 p, float within = 48f)
         {
             var best = new RoadSpot { road = -1, distance = within }; var centre = CellOf(p); int reach = Mathf.CeilToInt(within / Cell);
@@ -93,8 +93,8 @@ namespace __NS__.Core
         float Seconds(int road, float metres) => metres / roads[road].speed;
 
         /// <summary>
-        /// Rute tercepat (Dijkstra). line diisi titik di garis tengah jalan dari awal sampai tujuan. Mengembalikan lama tempuh,
-        /// atau float.PositiveInfinity bila tujuan tidak terjangkau; saat itu tawarkan jalan lain, jangan biarkan pemain buntu.
+        /// Fastest route (Dijkstra). line is filled with center line points from start to destination. Returns the travel time,
+        /// or float.PositiveInfinity if the destination is unreachable; offer another road then, never leave the player stuck.
         /// </summary>
         public float Plan(RoadSpot start, RoadSpot goal, List<Vector3> line)
         {

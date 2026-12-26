@@ -10,13 +10,13 @@ using UnityEngine;
 namespace __NS__.Gameplay
 {
     /// <summary>
-    /// Perekam dari game asli: bermain sendiri dengan waktu tetap, menyimpan gambar, lalu keluar.
-    ///   --capture DIR [--level ID] [--from Z] [--times 1,3,6]        foto pada detik tertentu
-    ///   --fps 60 --seconds 20 [--jpg] [--audio]                      bingkai video (audio.f32 = stereo float)
-    /// Tanpa suara di pengeras kecuali --audio diminta; --senyap mematikan suara saat bermain biasa.
-    /// Setiap foto juga memeriksa tulisan yang saling menimpa dan mencatatnya sebagai "CAPTURE TUMPANG".
-    ///   --no-hud                                                     tanpa tombol dan tulisan
-    ///   --cam samping,tinggi,z,arah,tunduk                           kamera diam, samping dihitung dari tengah jalur
+    /// Recorder built from the real game: plays by itself on a fixed clock, saves images, then quits.
+    ///   --capture DIR [--level ID] [--from Z] [--times 1,3,6]        photos at the given seconds
+    ///   --fps 60 --seconds 20 [--jpg] [--audio]                      video frames (audio.f32 = stereo float)
+    /// No speaker output unless --audio is requested; --silent mutes a normal play session.
+    /// Every photo is also checked for overlapping text, which is logged as "CAPTURE OVERLAP".
+    ///   --no-hud                                                     without buttons and text
+    ///   --cam side,height,z,heading,pitch                            fixed camera, side is measured from the route center
     /// </summary>
     public sealed class CaptureTool : MonoBehaviour
     {
@@ -27,7 +27,7 @@ namespace __NS__.Gameplay
         static void Install()
         {
             string dir = Arg("--capture");
-            muted = Has("--senyap") || dir != null && !Has("--audio");
+            muted = Has("--silent") || dir != null && !Has("--audio");
             if (muted) AudioListener.volume = 0f;
             if (dir == null) { if (Has("--autoplay")) GameDirector.Autoplay = true; return; }
             GameDirector.Autoplay = true; Time.captureFramerate = 60;
@@ -51,7 +51,7 @@ namespace __NS__.Gameplay
 
         void LateUpdate()
         {
-            if (muted) AudioListener.volume = 0f; // pengaturan game boleh mengubahnya, foto tetap senyap
+            if (muted) AudioListener.volume = 0f; // game settings may change it, photos stay silent
             if (Has("--no-hud")) foreach (var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None)) c.enabled = false;
         }
 
@@ -68,7 +68,7 @@ namespace __NS__.Gameplay
             float t0 = Time.time;
             if (Arg("--fps") != null)
             {
-                // Catatan momen (detik video) untuk memilih potongan promo. Tambahkan kejadian lain di sini.
+                // Moment log (video seconds) for picking promo clips. Add other events here.
                 GameEvents.Boosted += () => Debug.Log(string.Format(CultureInfo.InvariantCulture, "EV {0:0.00} boost", Time.time - t0));
                 int step = Mathf.Max(1, 60 / int.Parse(Arg("--fps"))); float seconds = Number(Arg("--seconds") ?? "20");
                 if (Has("--audio")) { audio = File.Create(Path.Combine(dir, "audio.f32")); Debug.Log($"CAPTURE audio rate={AudioSettings.outputSampleRate} mode={AudioSettings.speakerMode}"); AudioRenderer.Start(); }
@@ -78,7 +78,7 @@ namespace __NS__.Gameplay
             else foreach (var part in (Arg("--times") ?? "1,4,8").Split(','))
             {
                 float at = Number(part); while (Time.time - t0 < at) yield return null;
-                var s = game.Motor.State; Debug.Log(string.Format(CultureInfo.InvariantCulture, "CAPTURE t={0} z={1:0} v={2:0.0} layar={3}", at, s.position.z, s.speed, game.Screen));
+                var s = game.Motor.State; Debug.Log(string.Format(CultureInfo.InvariantCulture, "CAPTURE t={0} z={1:0} v={2:0.0} screen={3}", at, s.position.z, s.speed, game.Screen));
                 yield return Shot($"t{at:000.0}");
             }
             Debug.Log("CAPTURE DONE"); Application.Quit();
@@ -88,7 +88,7 @@ namespace __NS__.Gameplay
         {
             while (true)
             {
-                yield return new WaitForEndOfFrame(); // menang atas kamera pengikut mulai bingkai berikutnya
+                yield return new WaitForEndOfFrame(); // wins over the follow camera from the next frame on
                 GameDirector.Instance.enabled = false;
                 var cam = GameDirector.Instance.cam; cam.fieldOfView = 62f;
                 cam.transform.SetPositionAndRotation(new Vector3(route.CenterX(c[2]) + c[0], c[1], c[2]), Quaternion.Euler(c[4], c[3], 0f));
@@ -98,7 +98,7 @@ namespace __NS__.Gameplay
         IEnumerator Shot(string name)
         {
             yield return new WaitForEndOfFrame();
-            if (Arg("--fps") == null) foreach (string clash in TextOverlap.Find()) Debug.Log($"CAPTURE TUMPANG {name}: {clash}");
+            if (Arg("--fps") == null) foreach (string clash in TextOverlap.Find()) Debug.Log($"CAPTURE OVERLAP {name}: {clash}");
             var tex = ScreenCapture.CaptureScreenshotAsTexture(); bool jpg = Has("--jpg");
             File.WriteAllBytes(Path.Combine(dir, name + (jpg ? ".jpg" : ".png")), jpg ? tex.EncodeToJPG(95) : tex.EncodeToPNG()); Destroy(tex);
         }

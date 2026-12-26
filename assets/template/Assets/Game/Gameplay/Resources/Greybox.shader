@@ -1,6 +1,6 @@
 Shader "Game/Greybox"
 {
-    Properties { _BaseColor ("Warna", Color) = (1,1,1,1) }
+    Properties { _BaseColor ("Color", Color) = (1,1,1,1) }
     SubShader
     {
         Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace __NS__.Core
 {
-    /// <summary>Satu level, satu berkas JSON di Resources/Levels.</summary>
+    /// <summary>One level, one JSON file in Resources/Levels.</summary>
     [Serializable]
     public sealed class LevelDefinition
     {
@@ -25,7 +25,7 @@ namespace __NS__.Core
         static void Clear() => all = null;
     }
 
-    /// <summary>Bentuk jalur dari data level. Deterministik: dipakai fisika, tampilan, dan tes.</summary>
+    /// <summary>Route shape built from level data. Deterministic: shared by physics, visuals, and tests.</summary>
     public sealed class Route
     {
         public readonly LevelDefinition Level;
@@ -38,7 +38,7 @@ namespace __NS__.Core
 
         public float Length => Level.length;
         public float HalfWidth(float z) => Level.halfWidth;
-        /// <summary>Lurus di awal dan akhir supaya pemain siap dan tujuan terlihat.</summary>
+        /// <summary>Straight at the start and end so the player is ready and the goal is visible.</summary>
         public float CenterX(float z)
         {
             float fade = Mathf.SmoothStep(0f, 1f, (z - 60f) / 200f) * Mathf.SmoothStep(0f, 1f, (Length - 60f - z) / 200f);

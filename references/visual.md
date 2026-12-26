@@ -1,104 +1,104 @@
-# Visual
+# Visuals
 
-Isi: [Urutan kerja](#urutan-kerja) · [Aset CC0](#aset-cc0) · [Tumbuhan dan hamparan](#tumbuhan-dan-hamparan) · [Air](#air) · [Air terjun](#air-terjun) · [Lensa basah](#lensa-basah) · [Warna](#warna-dan-kontras) · [Dunia realistis](#dunia-realistis) · [Anggaran](#anggaran) · [Peta kode](#peta-kode-acuan)
+Contents: [Order of work](#order-of-work) · [CC0 assets](#cc0-assets) · [Plants and fields](#plants-and-fields) · [Water](#water) · [Waterfalls](#waterfalls) · [Wet lens](#wet-lens) · [Colour](#colour-and-contrast) · [Realistic worlds](#realistic-worlds) · [Budget](#budget) · [Code map](#example-code-map)
 
-## Urutan kerja
+## Order of work
 
-Pilih suasana (waktu, cuaca, warna langit), lalu kerjakan: langit dan kabut, air atau tanah, tepi jalur, tumbuhan, landmark, baru detail. Kabut menyembunyikan ujung dunia dan membuat jauh-dekat terasa. Langit, laut, dan kabut memakai fungsi warna cakrawala yang sama supaya tidak ada garis sambungan.
+Choose the mood (time, weather, sky colour), then work on: sky and fog, water or ground, path edges, plants, landmarks, and only then details. Fog hides the end of the world and makes near and far felt. Sky, sea and fog use the same horizon colour function so there is no seam.
 
-Karakter boleh bergaya kartun halus; batu, kayu, tanah, dan air dibuat realistis. Campuran itu yang disetujui untuk Sluncur. Bila game-nya diminta realistis (Antar Ompreng), orangnya juga harus realistis: lihat [Dunia realistis](#dunia-realistis).
+Characters may have a soft cartoon style; rocks, wood, ground and water are made realistic. That mix is what was approved for Sluncur. When the game is asked to be realistic (Antar Ompreng), the people must be realistic too: see [Realistic worlds](#realistic-worlds).
 
-## Aset CC0
+## CC0 assets
 
-1. Cari dan pastikan lisensinya di halaman aset itu sendiri. Yang pernah dipakai: [Poly Haven](https://polyhaven.com) (semua CC0) dan satu balon udara dari mint.gg (CC0). Marketplace seperti CGTrader dan TurboSquid memakai lisensi sendiri atau "editorial"; jangan dipakai tanpa membaca syaratnya dan izin pengguna.
-2. Poly Haven punya API publik: `https://api.polyhaven.com/assets?type=models` untuk daftar, `https://api.polyhaven.com/files/NAMA` untuk alamat berkas. Ambil glTF dan tekstur 1K (warna dan normal OpenGL).
-3. Sederhanakan dengan Blender tanpa jendela (`/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python skrip.py -- masuk keluar`): gabungkan titik kembar, sesuaikan ukuran dengan kotak tabrakan, kurangi segitiga, ekspor OBJ (`up_axis='Y'`, `forward_axis='NEGATIVE_Z'`). Patokan: rintangan dekat 2.400-3.600 segitiga, hiasan tepi 600-900 dengan versi jauh 160-260.
-4. Hasil scan biasanya terlalu gelap dan kecokelatan di samping warna game. Beri pengaturan terang, netralkan warna, lumut, dan garis basah di shader (`World/Shaders/Scan.shader`).
-5. Catat nama, sumber, dan lisensi di `SUMBER.md` di folder aset.
+1. Search, and confirm the license on the asset's own page. Used so far: [Poly Haven](https://polyhaven.com) (all CC0) and one hot-air balloon from mint.gg (CC0). Marketplaces such as CGTrader and TurboSquid use their own or "editorial" licenses; do not use them without reading the terms and getting the user's permission.
+2. Poly Haven has a public API: `https://api.polyhaven.com/assets?type=models` for the list, `https://api.polyhaven.com/files/NAME` for file addresses. Take the glTF and 1K textures (colour and OpenGL normal).
+3. Simplify with windowless Blender (`/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python script.py -- in out`): merge duplicate points, fit the size to the collision box, reduce triangles, export OBJ (`up_axis='Y'`, `forward_axis='NEGATIVE_Z'`). Guide: near obstacles 2,400-3,600 triangles, edge decorations 600-900 with a far version of 160-260.
+4. Scans are usually too dark and brownish next to the game's colours. Provide brightness, colour neutralizing, moss and a wet line in the shader (`World/Shaders/Scan.shader`).
+5. Record name, source and license in `SOURCES.md` in the asset folder.
 
-**Aset bernuansa Indonesia:** [Asia 3D Assets](https://github.com/PandhuWibowo/asia-3d-assets) (glTF, CC BY 4.0, wajib kredit) berisi motor bebek dan maxi, angkot, bus, pikap, MPV, becak, pengendara, penumpang, warung, ruko, rumah kampung, joglo, masjid, SPBU, minimarket, sawah. Dipakai di NARIK; unduh dari alamat itu (sekitar 500 MB), katalog dan jumlah segitiganya di `acuan/motor/ASET.md`, cara menyiapkannya di `acuan/motor/tools/siapkan_aset.py`. Repo itu baru (Desember 2026) dan dibuat satu orang, jadi asal-usulnya belum teruji: simpan salinan dan sebutkan ini sebelum rilis.
+**Assets with an Indonesian feel:** [Asia 3D Assets](https://github.com/PandhuWibowo/asia-3d-assets) (glTF, CC BY 4.0, credit required) contains underbone and maxi motorbikes, minibuses, buses, pickups, MPVs, pedicabs, riders, passengers, food stalls, shophouses, village houses, joglo houses, mosques, petrol stations, minimarkets, rice fields. Used in NARIK; download from that address (about 500 MB), its catalogue and triangle counts are in `examples/motorbike/ASSETS.md`, how to prepare them in `examples/motorbike/tools/prepare_assets.py`. The repo is new (December 2026) and made by one person, so its provenance is untested: keep a copy and mention this before release.
 
-- Baca lewat paket `com.unity.cloud.gltfast`, lalu panggang jadi mesh dan prefab sendiri. Lihat jumlah segitiga per tingkat: MPV 200 ribu / 70 ribu / 24 ribu, bebek 72 / 25 / 9 ribu. Kendaraan pemain tingkat 1, lalu lintas tingkat 2.
-- Sederhanakan **per bagian** dan bandingkan luas permukaannya sebelum dan sesudah; di bawah 92 % ulangi dengan tepi dipertahankan. Rok, kerudung, dan ikat pinggang pernah hilang tanpa pesan.
-- Setelah memanggang, bandingkan daftar bagian dengan aslinya. Bagian tembus pandang gampang terbuang: visor helm pernah hilang begitu.
-- Ganti warna yang mengingatkan ke merek (jaket hijau ojek online).
+- Read it through the `com.unity.cloud.gltfast` package, then bake your own meshes and prefabs. Look at triangle counts per level: MPV 200 / 70 / 24 thousand, underbone 72 / 25 / 9 thousand. The player's vehicle uses level 1, traffic level 2.
+- Simplify **per part** and compare surface area before and after; below 92 %, repeat with edges preserved. Skirts, headscarves and belts once vanished without a message.
+- After baking, compare the list of parts with the original. Transparent parts are easily dropped: a helmet visor once vanished that way.
+- Change colours that recall a brand (the green jacket of online ojek drivers).
 
-Untuk benda yang dilihat dari dekat (mobil, kabin, senjata) dan untuk memeriksa lubang serta serpihan, baca [model3d.md](model3d.md).
+For objects seen up close (cars, cabins, weapons) and for finding holes and fragments, read [3d-models.md](3d-models.md).
 
-Tidak ada aset CC0 yang cocok? Buat dengan kode, tetapi beri lekuk, ketebalan, variasi warna, dan ukuran wajar. Potret dari dekat sebelum dianggap selesai.
+No suitable CC0 asset? Make it in code, but give it curves, thickness, colour variation and a natural size. Capture it up close before calling it done.
 
-## Tumbuhan dan hamparan
+## Plants and fields
 
-- Gambar dengan `Graphics.RenderMeshInstanced`, dua sampai tiga tingkat detail, dan jarak tampil terbatas. Dunia Sluncur memuat 25-77 ribu tumbuhan dengan cara ini.
-- Hamparan (contoh: `Core/LotusPlan.cs`): tebar dari yang besar ke yang kecil, tolak yang menyentuh jalur, makin ke tepi makin jarang supaya tidak tampak seperti lingkaran potongan. Tata letaknya di Core supaya jalur bebasnya bisa dites.
-- Hiasan yang bisa dilindas menyibak dan tenggelam lewat shader (posisi pemain dikirim sebagai nilai global), tanpa tabrakan.
-- Pohon mulai beberapa meter dari tepi air supaya tidak menutupi kamera.
+- Draw with `Graphics.RenderMeshInstanced`, two to three levels of detail and a limited view distance. Sluncur's worlds hold 25-77 thousand plants this way.
+- Fields (sample: `Core/LotusPlan.cs`): scatter from large to small, refuse whatever touches the lane, thinner towards the edge so it does not look like a cut-out circle. The layout is in Core so its open lane can be tested.
+- Decorations that can be run over part and sink through the shader (the player's position is sent as a global value), without collision.
+- Trees start a few metres from the water's edge so they do not cover the camera.
 
-## Air
+## Water
 
-Buram, bukan tembus pandang, supaya murah di HP; kedalaman dibaca dari peta yang dibuat per level. Lapisannya: gradasi dalam-dangkal, tiga lapis riak, pantulan langit dan tepi hutan, kilau matahari, buih di tepi dan arus deras.
+Opaque, not transparent, so it is cheap on phones; depth is read from a map made per level. The layers: a deep-shallow gradient, three layers of ripples, reflections of sky and forest edge, sun glints, foam at the edges and in fast currents.
 
-Geseran tekstur arus harus **sama di semua titik**. `waktu * laju` dengan laju yang berbeda per titik tampak bagus di detik pertama, lalu berubah jadi garis-garis setelah beberapa menit. Simpan panjang arus sebagai waktu tempuh di uv, lalu geser seragam.
+The scrolling of the current texture must be **the same at every point**. `time * speed` with a different speed per point looks fine for the first seconds, then turns into streaks after a few minutes. Store the length of the current as travel time in the uv, then scroll uniformly.
 
-## Air terjun
+## Waterfalls
 
-Butuh lima putaran sampai diterima. Yang akhirnya berhasil:
-1. Bibir digeser tidak rata ke hulu (teluk sampai sekitar 16 m di sungai lebar) dan mesh airnya rapat di situ (97 kolom per potongan).
-2. Batu diletakkan di bibir, di bawah bibir, dan di kolam bawah, dengan tata letak deterministik.
-3. Air dihitung mengelilingi batu itu: garis arus menyimpang, buih di depan dan belakang batu, tirai menipis di bawah batu sampai dindingnya terlihat, dan menebal di celah.
-4. Uap dan cipratan kecil di titik jatuh. Gumpalan kabut besar terpotong lurus oleh permukaan air, jadi pakai yang kecil.
+It took five rounds to be accepted. What finally worked:
+1. The lip is shifted unevenly upstream (bays of up to about 16 m on a wide river) and the water mesh is dense there (97 columns per slice).
+2. Rocks are placed on the lip, below the lip and in the pool, with a deterministic layout.
+3. Water is computed around those rocks: flow lines bend, foam in front of and behind rocks, the curtain thins below a rock until the wall shows, and thickens in the gaps.
+4. Fine mist and splashes where the water lands. Big fog clumps are cut in a straight line by the water surface, so use small ones.
 
-Semua itu hanya tampilan; fisika dan titik jatuh pemain tidak berubah.
+All of this is only appearance; physics and the player's landing point do not change.
 
-## Lensa basah
+## Wet lens
 
-Aturan kapan dan berapa banyak ada di keputusan-final.md. Teknisnya: ambil `_CameraOpaqueTexture`, biaskan lewat bentuk tetes yang tidak beraturan, kabut sebagai gambar yang diburamkan (bukan warna putih), jejak yang meluncur turun. Nyalakan salinan layar kamera hanya selama efeknya aktif karena mahal di HP. Hormati opsi "Kurangi gerakan".
+The rules on when and how much are in final-decisions.md. Technically: take `_CameraOpaqueTexture`, refract it through irregular drop shapes, mist as a blurred picture (not white), trails sliding down. Turn on the camera's screen copy only while the effect is active because it is expensive on phones. Respect the "Reduce motion" option.
 
-## Warna dan kontras
+## Colour and contrast
 
-Pengolahan akhir yang disetujui (sudah dipasang `ProjectSetup` di kerangka): ACES, kontras +22, kejenuhan +22, pencahayaan +0,28, bloom 0,3-0,5, vinyet 0,2. Nilai itu disetel untuk cahaya Sluncur; ukur lagi di game baru. Untuk dunia realistis angkanya jauh lebih tenang, lihat [Dunia realistis](#dunia-realistis).
+The approved post-processing (already installed by `ProjectSetup` in the skeleton): ACES, contrast +22, saturation +22, exposure +0.28, bloom 0.3-0.5, vignette 0.2. Those values were tuned for Sluncur's light; measure again in a new game. For realistic worlds the numbers are far calmer, see [Realistic worlds](#realistic-worlds).
 
-`swift ~/.claude/skills/unity-game-maker/scripts/kontras.swift foto.png` memberi angka. Hasil yang disetujui pengguna:
+`swift ~/.claude/skills/unity-game-maker/scripts/contrast.swift photo.png` gives the numbers. The results the user approved:
 
-| Ukuran | Patokan |
+| Measure | Guide |
 |---|---|
-| Rentang gelap-terang p5-p95 seluruh gambar | 140-180 |
-| Hitam total / putih total | 0 % / paling banyak 1 % |
-| Terang tengah bagian air yang gelap | 62 ke atas (di bawah 57 terasa terlalu gelap) |
-| Kejenuhan hijau daun dari dekat | sekitar 85 %, bukan 99 % |
+| Dark-light range p5-p95 of the whole picture | 140-180 |
+| Pure black / pure white | 0 % / at most 1 % |
+| Median brightness of the dark part of the water | 62 and up (below 57 feels too dark) |
+| Saturation of leaf green up close | about 85 %, not 99 % |
 
-Kalau gambar terasa kurang, biasanya satu warna yang salah (air terlalu gelap, hijau menyala), bukan kontras seluruh layar. Menaikkan kontras global membuat air jadi hitam dan jalur sulit dilihat. Setelah mengubah, ukur lagi di foto yang sama: perubahan kecil di shader bisa nyaris tak terlihat karena pengolahan akhir (peredaman 18 % pernah hanya menghasilkan 3 %).
+When a picture feels lacking, usually one colour is wrong (water too dark, glaring green), not the contrast of the whole screen. Raising global contrast turns water black and the path hard to see. After a change, measure again in the same picture: a small shader change can be nearly invisible because of post-processing (an 18 % damping once yielded only 3 %).
 
-## Dunia realistis
+## Realistic worlds
 
-Dari Antar Ompreng: desa, sawah, pasar, jalan, kendaraan, dan orang. Semuanya dari skrip di `acuan/blender/dunia/`, jadi bisa dibuat ulang; yang diperbaiki skripnya, bukan FBX-nya.
+From Antar Ompreng: village, rice fields, market, roads, vehicles and people. All from the scripts in `examples/blender/world/`, so it can be rebuilt; the scripts are fixed, not the FBX files.
 
-- **Kendaraan dan bangunan**: Blender tanpa jendela dengan pustaka kecil sendiri (`kit.py`: loft, tabung, bubut, potong). Tekstur, langit, dan sebagian tumbuhan dari Poly Haven (`fetch.py`).
-- **Orang**: Microsoft Rocketbox (lisensi MIT; teks lisensinya ikut dikirim). Badan dan gerakannya terpisah, tulang dicocokkan lewat nama, sehingga satu gerakan dipakai semua orang (`people.py`, `acuan/jalan-raya/Editor/CharacterBuilder.cs`).
-- **Dunia ditaruh kode di sepanjang jalan** (`acuan/jalan-raya/Gameplay/World/`): lahan dibagi menjadi sawah, kampung, kebun, pasar. Suasana berganti tiap 200-300 m supaya tidak monoton.
-- **Pengolahan akhir**: ACES, pencahayaan +0,42, kontras +7, kejenuhan -4, bloom 0,28 (ambang 1,15), vinyet 0,16. Kontras dan kejenuhan +22 milik Sluncur membuat dunia nyata tampak seperti plastik.
-- **Mobile URP**: skala gambar 0,9, MSAA 4x, HDR, bayangan 75 m dengan dua tingkat 2048, tanpa salinan kedalaman dan layar. Bayangan sudut (SSAO) tidak dipakai: terlalu kuat tampak seperti jelaga di badan mobil. Bila memanggang bayangan sudut ke warna titik, jepit paling gelap 0,22.
-- **Pengaturan impor menurut nama berkas** (`acuan/jalan-raya/Editor/ArtImporter.cs`): ASTC 6x6, normal 5x5, tekstur ubin 1024 di HP, daun dan rambut `mipMapsPreserveCoverage` dengan ambang 0,4 supaya tidak menipis di kejauhan.
-- **Cuaca dan basah** lewat nilai shader global. Mengubah bahan satu per satu lambat dan meninggalkan sisa di Editor.
-- Setiap orang di mobil lain, warga, dan plang menambah kesan hidup lebih banyak daripada menambah segitiga.
+- **Vehicles and buildings**: windowless Blender with a small library of its own (`kit.py`: loft, tube, lathe, cut). Textures, skies and some plants from Poly Haven (`fetch.py`).
+- **People**: Microsoft Rocketbox (MIT license; the license text ships along). Bodies and motions are separate, bones are matched by name, so one motion serves everyone (`people.py`, `examples/road/Editor/CharacterBuilder.cs`).
+- **The world is placed by code along the road** (`examples/road/Gameplay/World/`): land is divided into rice fields, village, groves, market. The mood changes every 200-300 m so it is not monotonous.
+- **Post-processing**: ACES, exposure +0.42, contrast +7, saturation -4, bloom 0.28 (threshold 1.15), vignette 0.16. Sluncur's contrast and saturation of +22 make a real world look like plastic.
+- **Mobile URP**: render scale 0.9, MSAA 4x, HDR, shadows 75 m with two 2048 cascades, no depth or opaque copy. Corner shadows (SSAO) are not used: too strong looks like soot on car bodies. When baking corner shadows into vertex colours, clamp the darkest to 0.22.
+- **Import settings by file name** (`examples/road/Editor/ArtImporter.cs`): ASTC 6x6, normals 5x5, tiled textures 1024 on phones, leaves and hair with `mipMapsPreserveCoverage` at a threshold of 0.4 so they do not thin out in the distance.
+- **Weather and wetness** through global shader values. Changing materials one by one is slow and leaves residue in the Editor.
+- People in other cars, townspeople and signboards add more life than extra triangles.
 
-Ukuran akhir: karakter 64 MB, kendaraan 46, tekstur 45, alam 7,4; APK sekitar 116 MB. Di emulator 25-38 fps dan sekitar 419 MB memori. **Belum pernah diukur di HP.**
+Final sizes: characters 64 MB, vehicles 46, textures 45, nature 7.4; APK about 116 MB. On the emulator 25-38 fps and about 419 MB of memory. **Never measured on a phone.**
 
-## Anggaran
+## Budget
 
-Sekitar 125-175 draw call dan 200-480 ribu segitiga di layar. Bayangan 130 m dengan dua tingkat, MSAA 4x. Ruang Kemudi memakai 60 m dan MSAA 2x karena kabinnya dilihat dari dekat; cara menghitung kehalusan bayangan ada di matematika.md. APK Sluncur 52 MB. Periksa angka dengan pencatat seperti `WorldStats` di `World/WorldFactory.cs`.
+About 125-175 draw calls and 200-480 thousand triangles on screen. Shadows 130 m with two cascades, MSAA 4x. Ruang Kemudi uses 60 m and MSAA 2x because its cabin is seen up close; how to compute shadow fineness is in math.md. The Sluncur APK is 52 MB. Check the numbers with a logger such as `WorldStats` in `World/WorldFactory.cs`.
 
-## Peta kode acuan
+## Example code map
 
-Di `acuan/meluncur/`:
+In `examples/gliding/`:
 
-| Kebutuhan | Berkas |
+| Need | File |
 |---|---|
-| Suasana dan warna per dunia | `World/WorldLook.cs` |
-| Langit, kabut, cahaya bersama | `World/Shaders/AcuanWorld.hlsl`, `Sky.shader` |
-| Air, air terjun, arus mengelilingi batu | `World/Shaders/Water.shader`, `World/GroundBuilder.cs`, `World/Effects.cs`, `World/FallStream.cs` |
-| Tumbuhan berjumlah besar | `World/Vegetation.cs`, `World/Flora.cs` |
-| Aset scan | `World/Shaders/Scan.shader`, `World/Editor/ScanBaker.cs`, `World/Resources/World/Scan/SUMBER.md` |
-| Teratai dan hamparan | `World/Editor/LotusBaker.cs`, `World/Shaders/Lotus.shader`, `Core/LotusPlan.cs`, `Gameplay/LotusGarden.cs` |
-| Portal dan bola kabel | `Gameplay/Resources/AcuanPortal.shader`, `Gameplay/CourseView.PowerLine.cs` |
-| Lensa basah | `Feedback/Vfx/LensWater.cs`, `Feedback/Resources/Feedback/Shaders/FxLensWater.shader` |
+| Mood and colours per world | `World/WorldLook.cs` |
+| Shared sky, fog, light | `World/Shaders/ExampleWorld.hlsl`, `Sky.shader` |
+| Water, waterfalls, currents around rocks | `World/Shaders/Water.shader`, `World/GroundBuilder.cs`, `World/Effects.cs`, `World/FallStream.cs` |
+| Plants in large numbers | `World/Vegetation.cs`, `World/Flora.cs` |
+| Scanned assets | `World/Shaders/Scan.shader`, `World/Editor/ScanBaker.cs`, `World/Resources/World/Scan/SOURCES.md` |
+| Water lilies and fields | `World/Editor/LotusBaker.cs`, `World/Shaders/Lotus.shader`, `Core/LotusPlan.cs`, `Gameplay/LotusGarden.cs` |
+| Portals and cable balls | `Gameplay/Resources/ExamplePortal.shader`, `Gameplay/CourseView.PowerLine.cs` |
+| Wet lens | `Feedback/Vfx/LensWater.cs`, `Feedback/Resources/Feedback/Shaders/FxLensWater.shader` |

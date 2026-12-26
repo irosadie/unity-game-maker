@@ -1,128 +1,128 @@
 ---
 name: unity-game-maker
-description: Membuat game Unity 6 mobile dari nol sampai siap unggah (PRD, kerangka proyek, gerak, level, visual HD, aset CC0, efek, tes, tangkapan layar otomatis, emulator/HP, APK/AAB, video promo, rilis Play Store), memakai alur, rumus teruji, dan keputusan final pengguna dari game Sluncur, Ruang Kemudi, Antar Ompreng, dan simulator ojek NARIK. Pakai skill ini setiap kali pengguna minta dibuatkan game, "bikin game", "buatkan PRD game", "pakai unity", game satisfying/casual/runner/surfing/meluncur, game mobil/motor/ojek/truk/balap/parkir/mengemudi/simulator, peta terbuka, prototipe game dari screenshot atau iklan, atau minta menambah level, rintangan, boost, koin, air, kamera, efek, HUD, fisika, model 3D Blender, memperbaiki model yang bolong atau berserpihan, build APK, menjalankan game di emulator, merekam gameplay untuk promosi, atau menyiapkan rilis game Unity, walaupun skill ini tidak disebut. Also use for any request to build, extend, polish, capture or ship a Unity mobile game.
+description: Builds Unity 6 mobile games from zero to upload-ready (PRD, project skeleton, motion, levels, HD visuals, CC0 assets, effects, tests, automatic screenshots, emulator/phone, APK/AAB, promo video, Play Store release), using the workflow, tested formulas and final user decisions from the games Sluncur, Ruang Kemudi, Antar Ompreng and the NARIK motorbike-taxi simulator. Use this skill whenever the user asks for a game to be made, including in Indonesian ("bikin game", "buatkan game", "buatkan PRD game", "pakai unity"); satisfying/casual/runner/surfing/gliding ("meluncur") games; car, motorbike, ojek, truck, racing, parking, driving ("mengemudi") or simulator games; open maps; a game prototype from a screenshot or an ad; or asks to add levels, obstacles ("rintangan"), boost, coins ("koin"), water, camera, effects, HUD, physics or Blender 3D models, fix models with holes or stray fragments ("bolong", "serpihan"), build an APK, run a game on an emulator, record gameplay for promotion, or prepare a Unity game release, even when this skill is not named. Also use for any request to build, extend, polish, capture or ship a Unity mobile game.
 ---
 
 # Unity Game Maker
 
-Alur yang menghasilkan empat game, seluruhnya dari baris perintah: Sluncur (meluncur 3D, 30 level, tiga dunia), Ruang Kemudi (simulator mengemudi manual dan matic, Android + Windows), Antar Ompreng (mengantar makanan dengan truk di dunia realistis, lalu lintas, polisi, cuaca), dan NARIK (ojek online di peta berbukit yang jalannya bercabang, sesi 3-7 menit). Pengguna sudah mencoret-coret hasilnya lewat banyak putaran revisi. **Hasil revisi itu adalah standar awal game berikutnya**, bukan sesuatu yang perlu ditemukan ulang.
+The workflow behind four games, made entirely from the command line: Sluncur (3D gliding, 30 levels, three worlds), Ruang Kemudi (a manual and automatic driving simulator, Android + Windows), Antar Ompreng (delivering food by truck in a realistic world with traffic, police and weather), and NARIK (an online motorbike taxi on a hilly map with branching roads, 3-7 minute sessions). The user has marked up the results through many revision rounds. **Those revisions are the starting standard for the next game**, not something to rediscover.
 
-## Mulai dari sini
+## Start here
 
-1. Baca [references/keputusan-final.md](references/keputusan-final.md). Isinya keputusan pengguna yang sudah final beserta angkanya. Terapkan sejak versi pertama supaya pengguna tidak perlu meminta hal yang sama dua kali. Permintaan baru di percakapan ini selalu menang atas isi berkas itu.
-2. Tentukan posisi pekerjaan, lalu masuk ke tahap yang sesuai. Tidak semua permintaan mulai dari tahap 1.
+1. Read [references/final-decisions.md](references/final-decisions.md). It holds the user's final decisions and their numbers. Apply them from the first version so the user never has to ask for the same thing twice. A new request in this conversation always wins over that file.
+2. Work out where the job stands, then enter the matching stage. Not every request starts at stage 1.
 
-| Permintaan | Mulai di |
+| Request | Start at |
 |---|---|
-| "Buatkan game / PRD ..." | Tahap 1 |
-| Sudah ada PRD atau konsep, "aplikasikan" | Tahap 2 |
-| Game sudah ada, minta fitur atau revisi | Putaran revisi (di bawah) |
-| Simulator mengemudi: kopling, parkir, belajar | Tahap yang sesuai, ditambah [references/kendaraan.md](references/kendaraan.md) |
-| Game mobil, truk, atau motor di jalan yang santai: antar barang, kejar waktu, polisi | Tahap yang sesuai, ditambah [references/jalan-raya.md](references/jalan-raya.md) |
-| Game motor, ojek, peta bebas bercabang dengan GPS, order, sesi berdurasi tetap | Tahap yang sesuai, ditambah [references/motor-dan-kota.md](references/motor-dan-kota.md) |
-| Koin, garasi, pencapaian, HUD, menu, bahasa, aturan yang bertabrakan | [references/aturan-dan-layar.md](references/aturan-dan-layar.md) |
-| "Detailkan", "cek serpihan", model rusak atau bolong | [references/model3d.md](references/model3d.md) |
-| "Buka di emulator", "coba di HP" | [references/perangkat.md](references/perangkat.md) |
-| "Siap upload", "rekam buat promosi", "commit" | [references/rilis.md](references/rilis.md) |
+| "Make a game / PRD ..." | Stage 1 |
+| A PRD or concept already exists, "build it" | Stage 2 |
+| The game exists, a feature or revision is wanted | Revision rounds (below) |
+| Driving simulator: clutch, parking, learning | The matching stage, plus [references/vehicles.md](references/vehicles.md) |
+| Relaxed car, truck or motorbike game on a road: deliveries, racing the clock, police | The matching stage, plus [references/road-driving.md](references/road-driving.md) |
+| Motorbike or ojek game, free branching map with GPS, orders, fixed-length sessions | The matching stage, plus [references/motorbike-and-city.md](references/motorbike-and-city.md) |
+| Coins, garage, achievements, HUD, menus, languages, rules that collide | [references/rules-and-screens.md](references/rules-and-screens.md) |
+| "Add detail", "check for fragments", broken models or models with holes | [references/3d-models.md](references/3d-models.md) |
+| "Open it in the emulator", "try it on a phone" | [references/devices.md](references/devices.md) |
+| "Ready to upload", "record a promo", "commit" | [references/release.md](references/release.md) |
 
-Baca berkas referensi hanya saat tahapnya tiba:
+Read a reference file only when its stage arrives:
 
-| Berkas | Isi |
+| File | Contents |
 |---|---|
-| [keputusan-final.md](references/keputusan-final.md) | Standar pengguna: rasa main, level, visual, efek, cara kerja |
-| [prd.md](references/prd.md) | Kerangka PRD dan cara membaca screenshot referensi |
-| [gameplay.md](references/gameplay.md) | Arsitektur, simulasi, level, rintangan, hadiah, autopilot, tes |
-| [matematika.md](references/matematika.md) | Rumus gerak, lompatan, jalur, rem, input, kamera, bayangan, acak, keseimbangan, dan cara memeriksanya. Baca sebelum menulis atau menyetel gerak |
-| [kendaraan.md](references/kendaraan.md) | Mesin, kopling, ban, parkir, lalu lintas, spion, tes fisika |
-| [jalan-raya.md](references/jalan-raya.md) | Setir tombol yang pas, mode mudah, lalu lintas tanpa tembus, lampu, polisi, cuaca, bukit, peta mini, tes |
-| [motor-dan-kota.md](references/motor-dan-kota.md) | Gerak motor, kaki dan tangan pengendara, kamera drone dan mata, jaringan jalan, GPS, tanah berbukit, lalu lintas bercabang, sesi pas waktu, kejadian acak, bot |
-| [aturan-dan-layar.md](references/aturan-dan-layar.md) | Aturan yang bertemu, peluang, ekonomi, pencapaian, simpanan, HUD, dua bahasa, online, MVVM |
-| [model3d.md](references/model3d.md) | Blender ke Unity, mencari lubang dan serpihan, kaca, HUD dari 3D, lisensi |
-| [visual.md](references/visual.md) | Dunia, air, air terjun, aset CC0, efek kamera, warna, anggaran gambar |
-| [perangkat.md](references/perangkat.md) | Emulator, HP, mengukur kelancaran |
-| [rilis.md](references/rilis.md) | Git, cek APK, AAB, Play Store, video promo |
-| [jebakan.md](references/jebakan.md) | Masalah yang pernah terjadi dan penyebab sebenarnya. Baca saat ada yang aneh |
+| [final-decisions.md](references/final-decisions.md) | The user's standards: feel, levels, visuals, effects, way of working |
+| [prd.md](references/prd.md) | PRD outline and how to read reference screenshots |
+| [gameplay.md](references/gameplay.md) | Architecture, simulation, levels, obstacles, rewards, autopilot, tests |
+| [math.md](references/math.md) | Formulas for motion, jumps, paths, braking, input, camera, shadows, randomness and balance, and how to check them. Read before writing or tuning motion |
+| [vehicles.md](references/vehicles.md) | Engine, clutch, tires, parking, traffic, mirrors, physics tests |
+| [road-driving.md](references/road-driving.md) | Button steering that feels right, easy mode, traffic without clipping, lights, police, weather, hills, minimap, tests |
+| [motorbike-and-city.md](references/motorbike-and-city.md) | Motorbike motion, rider feet and hands, drone and eye cameras, road network, GPS, hilly ground, branching traffic, sessions that fit the clock, random events, bot |
+| [rules-and-screens.md](references/rules-and-screens.md) | Rules that meet, chances, economy, achievements, saves, HUD, two languages, online, MVVM |
+| [3d-models.md](references/3d-models.md) | Blender to Unity, finding holes and fragments, glass, a HUD from 3D, licenses |
+| [visual.md](references/visual.md) | Worlds, water, waterfalls, CC0 assets, camera effects, colour, draw budget |
+| [devices.md](references/devices.md) | Emulator, phones, measuring smoothness |
+| [release.md](references/release.md) | Git, APK checks, AAB, Play Store, promo video |
+| [pitfalls.md](references/pitfalls.md) | Problems that really happened and their real causes. Read when something looks strange |
 
-**Kode acuan.** Ada di dalam skill ini, folder `acuan/` (petanya [acuan/PETA.md](acuan/PETA.md)), jadi tidak perlu folder proyek lain. Ambil dan sesuaikan bagian yang cocok alih-alih menulis dari nol; buka hanya berkas yang disebut peta kode di references. `acuan/meluncur` untuk game kasual, dunia, air, dan efek; `acuan/simulator` untuk kendaraan dan HUD 3D; `acuan/jalan-raya` untuk mengemudi santai, dunia realistis, MVVM dengan UI Toolkit, garasi, dan pencapaian; `acuan/motor` untuk peta bebas dan order; `acuan/blender`, `acuan/audio`, dan `acuan/prd` untuk skrip model, suara, dan contoh PRD. Ganti awalan `Acuan` dengan nama ruang proyek. Cerita, nama, dan tokoh game sebelumnya tidak ikut disalin kecuali diminta: yang diwariskan adalah mutu dan cara kerjanya.
+**Example code.** It ships inside this skill in `examples/` (map: [examples/MAP.md](examples/MAP.md)), so no other project folder is needed. Take and adapt the parts that fit instead of writing from scratch; open only the files named in the code maps in references. `examples/gliding` for casual games, worlds, water and effects; `examples/simulator` for vehicles and a 3D HUD; `examples/road` for relaxed driving, realistic worlds, MVVM with UI Toolkit, garage and achievements; `examples/motorbike` for open maps and orders; `examples/blender`, `examples/audio` and `examples/prd` for model scripts, sound and sample PRDs. Replace the `Example` prefix with the project's namespace. The stories, names and characters of earlier games are not copied unless asked for: what carries over is the quality and the way of working.
 
-## Tahap
+## Stages
 
-### 1. Konsep dan PRD
-Pahami referensi (screenshot, iklan, nama game), lalu tulis `PRD.md` mengikuti prd.md. Pisahkan yang terlihat di gambar dari yang ditebak. Tiru rasanya, bukan aset, karakter, nama, atau logonya.
+### 1. Concept and PRD
+Understand the reference (screenshot, ad, game title), then write `PRD.md` following prd.md. Separate what the picture shows from what you are guessing. Copy the feel, not the assets, characters, names or logos.
 
-Kalau pengguna hanya minta PRD, berhenti di sini dan tunjukkan keputusan yang masih terbuka. Kalau pengguna minta game-nya, lanjut tanpa menunggu persetujuan untuk hal yang punya jawaban wajar; sebut pilihanmu di laporan.
+If the user only asked for a PRD, stop here and list the open decisions. If the user asked for the game, carry on without waiting for approval on anything that has a sensible answer; name your choices in the report.
 
-### 2. Kerangka yang bisa jalan
+### 2. A skeleton that runs
 ```
-~/.claude/skills/unity-game-maker/scripts/buat_proyek.sh FOLDER NamaRuang "Judul Game" com.nama.game [tegak|mendatar]
-cd FOLDER && tools/unity.sh setup && tools/unity.sh test && tools/unity.sh mac && tools/unity.sh shot Captures/awal --times 1,4,8
+~/.claude/skills/unity-game-maker/scripts/create_project.sh FOLDER Namespace "Game Title" com.name.game [portrait|landscape]
+cd FOLDER && tools/unity.sh setup && tools/unity.sh test && tools/unity.sh mac && tools/unity.sh shot Captures/first --times 1,4,8
 ```
-Hasilnya game kotak abu-abu yang sudah bisa dimainkan: jalur berkelok, bantuan belok, boost, autopilot, tes, dan perekam. Perekam dan autopilot ada sejak hari pertama karena dari situlah semua pemeriksaan berikutnya berasal; tanpa itu kamu menebak-nebak tampilan. Kerangka ini cocok untuk game bergerak maju. Untuk genre lain, pertahankan pembagian modul, `tools/`, `Editor/`, dan `CaptureTool`, lalu ganti `Motor`, `Level`, dan `Autopilot`.
+The result is a grey-box game that is already playable: a winding path, turn assist, boost, autopilot, tests and a recorder. The recorder and autopilot exist from day one because every later check depends on them; without them you are guessing at what the screen looks like. This skeleton suits games that move forward. For other genres keep the module split, `tools/`, `Editor/` and `CaptureTool`, and replace `Motor`, `Level` and `Autopilot`.
 
-ID aplikasi tidak bisa diganti setelah unggahan pertama ke Play Store. Usulkan satu dan sebutkan hal itu ke pengguna.
+The application ID cannot change after the first Play Store upload. Propose one and tell the user so.
 
-### 3. Rasa main
-Kerjakan gerak, kamera, boost, dan rintangan dengan kotak abu-abu sampai enak dan semua level bisa diselesaikan autopilot. Kotak abu-abu ini untuk pemeriksaanmu; jangan disodorkan ke pengguna untuk dinilai, karena yang ia nilai pasti tampilannya. Lihat gameplay.md. **Hitung dulu, baru setel:** turunkan angka dari rasa yang diinginkan lewat matematika.md, pakai fungsi di `Core/Rumus.cs`, dan cek tabel keseimbangannya setiap kali angka berubah. Grafis bagus tidak menolong gerak yang membosankan; kritik pertama pengguna justru soal ini.
+### 3. Feel
+Work on motion, camera, boost and obstacles with grey boxes until it feels good and the autopilot can finish every level. The grey boxes are for your own checks; do not hand them to the user to judge, because what they will judge is the look. See gameplay.md. **Calculate first, tune second:** derive numbers from the feel you want using math.md, use the functions in `Core/Formulas.cs`, and check the balance table every time a number changes. Good graphics do not rescue boring motion; the user's very first criticism was about exactly this.
 
-### 4. Isi dan dunia
-Level dari data JSON, dunia dari kode ditambah aset CC0. Lihat visual.md. Satu dunia dulu sampai bagus, baru gandakan.
+### 4. Content and world
+Levels from JSON data, worlds from code plus CC0 assets. See visual.md. One world first, until it is good, and only then more.
 
-### 5. Rasa memuaskan
-Setiap kejadian penting (melompat, mendarat, mengambil koin, boost, tabrakan, selesai) punya gambar, suara, dan getar. Tabelnya ada di prd.md. Suara dan musik dibuat skrip sendiri, jadi bebas lisensi: contoh di `acuan/audio/`.
+### 5. Satisfaction
+Every important event (jump, land, collect a coin, boost, crash, finish) has a picture, a sound and a vibration. The table is in prd.md. Sounds and music come from your own scripts, so they are free of licenses: examples in `examples/audio/`.
 
-### 6. Tampilan layar, simpanan, ekonomi
-HUD, peta level, hasil, gagal, jeda, pengaturan, dua bahasa (Indonesia dan Inggris). Simpanan ditulis aman (berkas sementara lalu ganti nama, plus cadangan). Iklan dan toko palsu hanya dikompilasi di build pengembangan; di build rilis tombolnya hilang sampai SDK asli dipasang.
+### 6. Screens, saves, economy
+HUD, level map, results, fail, pause, settings, two languages (Indonesian and English). Saves are written safely (temporary file then rename, plus a backup). Fake ads and a fake store are compiled into development builds only; in release builds their buttons are gone until a real SDK is installed.
 
-### 7. Perangkat, lalu rilis
-Emulator berjendela untuk memastikan jalan, HP sungguhan untuk menilai kelancaran (pengguna belum punya HP Android; pilihannya di perangkat.md). Lihat perangkat.md dan rilis.md.
+### 7. Devices, then release
+A windowed emulator to confirm it runs, a real phone to judge smoothness (the user does not own an Android phone yet; the options are in devices.md). See devices.md and release.md.
 
-## Putaran revisi
+## Revision rounds
 
-Sebagian besar umur proyek ada di sini. Pola yang terbukti:
+Most of a project's life happens here. The proven pattern:
 
-1. **Tangkap maksudnya.** Pesan pengguna pendek dan santai, sering disertai gambar dengan tanda panah atau kotak merah. Buka gambarnya dan cari benda yang ditandai. Kalau ia menyebut game lain ("kaya koin di Sonic"), ikuti cara kerja game itu persis. Kalau permintaan punya dua tafsiran yang hasilnya jauh berbeda, tanyakan satu kalimat; selebihnya kerjakan.
-2. **Lihat keadaan sekarang** dengan `tools/unity.sh shot` di tempat yang dikeluhkan. Temukan penyebab, bukan cuma gejalanya.
-3. **Ubah** sekecil yang cukup. Bila ada aset atau kode yang digantikan, buang yang lama supaya proyek tidak menumpuk sisa.
-4. **Build, tes, potret** (lihat Pemeriksaan). Buka fotonya dan nilai jujur: apakah pengguna akan mengeluhkan hal yang sama lagi? Kalau iya, ulangi sebelum melapor.
-5. **Lapor** singkat dengan gambar sebelum/sesudah.
-6. **Catat.** Permintaan revisi = keputusan final. Tulis ke bagian "Keputusan final" di `PRD.md` proyek (keputusan, angka, alasan) supaya tidak terbalik di putaran berikutnya. Kalau keputusannya berlaku untuk game mana pun, tawarkan menambahkannya ke keputusan-final.md skill ini.
+1. **Catch the intent.** The user's messages are short and casual, often with a picture carrying an arrow or a red box. Open the picture and find the marked object. When they name another game ("like the coins in Sonic"), follow exactly how that game works. If a request has two readings with very different outcomes, ask one sentence; otherwise just do it.
+2. **Look at the current state** with `tools/unity.sh shot` at the spot being complained about. Find the cause, not just the symptom.
+3. **Change** as little as is enough. When an asset or some code is replaced, remove the old one so the project does not pile up leftovers.
+4. **Build, test, capture** (see Checks). Open the pictures and judge honestly: would the user complain about the same thing again? If so, go again before reporting.
+5. **Report** briefly with before/after pictures.
+6. **Record.** A revision request = a final decision. Write it in the "Final decisions" section of the project's `PRD.md` (decision, number, reason) so it is not undone in a later round. If the decision holds for any game, offer to add it to this skill's final-decisions.md.
 
-Angka dari pengguna dipakai apa adanya ("kurangi 35 %" berarti dikali 0,65), dan hanya pada hal yang ia sebut. Pujian seperti "waktunya udah pas" berarti bagian itu dikunci.
+Numbers from the user are used as they are ("reduce by 35 %" means multiply by 0.65), and only on the thing they named. Praise such as "the timing is just right" means that part is locked.
 
-Saat pengguna bertanya ("apa dihapus aja?", "kontras udah bagus?"), jawab dengan pendapat dan alasan, ukur bila bisa (`scripts/kontras.swift`), beri gambar perbandingan, lalu tunggu pilihannya sebelum mengubah game.
+When the user asks a question ("should we just remove it?", "is the contrast good?"), answer with an opinion and a reason, measure when you can (`scripts/contrast.swift`), show a comparison picture, then wait for their choice before changing the game.
 
-## Pemeriksaan
+## Checks
 
-Sesudah perubahan apa pun yang terlihat atau terasa:
+After any change that can be seen or felt:
 
 ```
-tools/unity.sh mac                               # build cepat, 10-30 detik setelah yang pertama
-tools/unity.sh test &                            # boleh bersamaan dengan foto, karena foto memakai build
+tools/unity.sh mac                               # quick build, 10-30 seconds after the first one
+tools/unity.sh test &                            # may run alongside captures, because captures use the build
 tools/unity.sh shot Captures/x/a --level w1_01 --from 800 --times 1,3 &
 tools/unity.sh shot Captures/x/b --level w1_01 --cam 0,30,760,0,30 --times 1 &
 wait
-swift ~/.claude/skills/unity-game-maker/scripts/lembar.swift Captures/x/semua.png Captures/x/a/*.png Captures/x/b/*.png
+swift ~/.claude/skills/unity-game-maker/scripts/contact_sheet.swift Captures/x/all.png Captures/x/a/*.png Captures/x/b/*.png
 ```
 
-- Buka lembar gambarnya. Kode yang lolos kompilasi belum berarti tampilannya benar.
-- Baris `CAPTURE TUMPANG` di hasil `shot` = ada tulisan yang saling menimpa. Perbaiki sebelum melapor, lalu potret layar yang sama di 16:9, 20:9, dan mode kidal bila ada.
-- Model baru atau berubah: jalankan `scripts/cek_mesh.py` lebih dulu (model3d.md), 10 detik, menemukan bagian yang akan bolong di Unity.
-- Semua pemeriksaan senyap (perangkat.md). `shot` tidak bersuara kecuali diberi `--audio`.
-- Aturan baru: periksa pertemuannya dengan aturan lain (aturan-dan-layar.md) dan tambahkan barisnya di PRD.
-- Rumus baru: tambahkan tes yang membandingkannya dengan simulasi langkah kecil, bukan dengan dirinya sendiri.
-- Potret dari sudut pemain **dan** sudut dekat. Banyak cacat hanya terlihat di salah satunya.
-- Efek yang bergerak dipotret juga setelah waktu lama (lihat `--clock` di jebakan.md): ada bug yang baru muncul setelah beberapa menit.
-- Satu proyek hanya bisa dibuka satu Unity. Jalankan build dan tes berurutan; yang paralel adalah fotonya, maksimal empat sekaligus.
-- Kode sementara (log, pemicu paksa) dihapus dan build terakhir diulang sebelum melapor. APK uji pernah tertinggal di emulator dan membuat pengguna mengira game-nya rusak.
+- Open the contact sheet. Code that compiles does not mean the picture is right.
+- A `CAPTURE OVERLAP` line in the `shot` output = some text covers other text. Fix it before reporting, then capture the same screen at 16:9, 20:9, and in left-handed mode if there is one.
+- New or changed models: run `scripts/check_mesh.py` first (3d-models.md); 10 seconds, and it finds parts that will show holes in Unity.
+- All checks are silent (devices.md). `shot` makes no sound unless given `--audio`.
+- A new rule: check how it meets the other rules (rules-and-screens.md) and add its row to the PRD.
+- A new formula: add a test that compares it with a small-step simulation, not with itself.
+- Capture from the player's angle **and** from close up. Many flaws show in only one of them.
+- Moving effects are also captured after a long time (see `--clock` in pitfalls.md): some bugs only appear after a few minutes.
+- One project can be open in only one Unity. Run builds and tests one after another; what runs in parallel is the captures, four at most.
+- Temporary code (logs, forced triggers) is removed and the final build repeated before reporting. A test APK was once left on the emulator and made the user think the game was broken.
 
-## Cara melapor
+## How to report
 
-Bahasa Indonesia santai, singkat, tanpa istilah teknis yang tidak perlu. Kalimat pertama adalah hasilnya, lalu gambar, lalu yang berubah. Sebutkan apa yang diuji dan apa yang **belum**, terutama kelancaran di HP sungguhan, suara, dan rasa kontrol di tangan, karena itu tidak bisa dibuktikan dari Mac. Jangan menyebut sesuatu jadi kalau cuma mirip: pengguna akan bertanya ("airnya udah ngalir lewat batu?") dan jawabannya harus sama dengan laporan.
+Report to the user in the language they use, which is casual Indonesian: short, with no unnecessary technical terms. The first sentence is the result, then pictures, then what changed. Say what was tested and what was **not**, especially smoothness on a real phone, sound, and how the controls feel in the hand, because those cannot be proven from a Mac. Do not call something done when it is merely similar: the user will ask ("does the water flow around the rocks yet?") and the answer must match the report.
 
-## Batas
+## Limits
 
-- Commit dan push hanya bila diminta. Kata sandi kunci rilis tidak pernah masuk ke git, chat, atau log; satu-satunya tempat di proyek adalah folder `keystore/` yang diabaikan git, bila pengguna mau build tanpa mengetik (rilis.md).
-- Jangan mengunduh aset sebelum lisensinya jelas; utamakan CC0 dan catat sumbernya di `SUMBER.md`.
-- Hentikan hanya proses yang kamu jalankan sendiri, lewat PID-nya. Jangan pernah `pkill` atau `killall`.
-- Jangan mengambil alih emulator yang sedang dipakai pekerjaan lain, dan jangan membuka kunci HP pengguna.
-- Agen paralel hanya bila pengguna memintanya. Caranya ada di gameplay.md, bagian "Membagi kerja".
+- Commit and push only when asked. The release key password never goes into git, chat or logs; its only place in a project is the `keystore/` folder, which git ignores, when the user wants to build without typing it (release.md).
+- Do not download an asset before its license is clear; prefer CC0 and record the source in `SOURCES.md`.
+- Stop only processes you started yourself, by PID. Never `pkill` or `killall`.
+- Do not take over an emulator that other work is using, and do not unlock the user's phone.
+- Parallel agents only when the user asks for them. How to do it is in gameplay.md, section "Splitting the work".

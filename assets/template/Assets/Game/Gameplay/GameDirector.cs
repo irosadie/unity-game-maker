@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace __NS__.Gameplay
 {
-    /// <summary>Alur game. Tampilan di sini masih kotak abu-abu: ganti lewat modul World dan Characters.</summary>
+    /// <summary>Game flow. Visuals here are still a grey box: replace them through the World and Characters modules.</summary>
     public sealed class GameDirector : MonoBehaviour
     {
         public static GameDirector Instance { get; private set; }
@@ -27,14 +27,14 @@ namespace __NS__.Gameplay
             route = new Route(level); Motor = new Motor(route, tuning); pilot = new Autopilot(route); carry = 0f;
             Motor.Boosted += GameEvents.RaiseBoosted;
             Motor.Finished += () => { SetScreen(GameScreen.Results); GameEvents.RaiseLevelFinished(); };
-            stage = new GameObject("Panggung").transform;
+            stage = new GameObject("Stage").transform;
             BuildGreybox();
             before = Motor.State.position; SnapCamera();
             SetScreen(GameScreen.Playing); GameEvents.RaiseLevelStarted(level);
-            Debug.Log($"GAME LEVEL {id} panjang {route.Length:0}");
+            Debug.Log($"GAME LEVEL {id} length {route.Length:0}");
         }
 
-        /// <summary>Memajukan simulasi tanpa menggambar, untuk memotret bagian mana pun dari level.</summary>
+        /// <summary>Advances the simulation without drawing, to photograph any part of the level.</summary>
         public void FastForward(float z)
         {
             for (int guard = 0; Motor.State.position.z < z && !Motor.State.finished && guard < 400000; guard++) Motor.Step(pilot.Decide(Motor.State), Motor.StepSize);
@@ -66,7 +66,7 @@ namespace __NS__.Gameplay
         Quaternion CameraAim() => Quaternion.LookRotation(body.position + Motor.State.Forward * 6f + Vector3.up * 0.6f - cam.transform.position);
         void SnapCamera() { body.position = Motor.State.position + Vector3.up; cam.transform.position = CameraSpot(); cam.transform.rotation = CameraAim(); }
 
-        /// <summary>Tahan = kencang, geser = belok, Spasi / dua jari = boost. Geseran relatif: jempol boleh mulai di mana saja.</summary>
+        /// <summary>Hold = go fast, drag = turn, Space / two fingers = boost. Dragging is relative: the thumb may start anywhere.</summary>
         ControlInput ReadInput()
         {
             var k = Keyboard.current; var p = Pointer.current; var input = new ControlInput();
@@ -87,7 +87,7 @@ namespace __NS__.Gameplay
             return input;
         }
 
-        // ---------- kotak abu-abu ----------
+        // ---------- grey box ----------
         void BuildGreybox()
         {
             var shader = Resources.Load<Shader>("Greybox");
@@ -100,12 +100,12 @@ namespace __NS__.Gameplay
                 if (q > 0) t.AddRange(new[] { q - 2, q, q - 1, q - 1, q, q + 1 });
             }
             var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 }; mesh.SetVertices(v); mesh.SetTriangles(t, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
-            var road = new GameObject("Jalur", typeof(MeshFilter), typeof(MeshRenderer)); road.transform.SetParent(stage);
+            var road = new GameObject("Route", typeof(MeshFilter), typeof(MeshRenderer)); road.transform.SetParent(stage);
             road.GetComponent<MeshFilter>().sharedMesh = mesh; road.GetComponent<MeshRenderer>().sharedMaterial = Mat(new Color(0.25f, 0.55f, 0.6f));
             var post = Mat(new Color(0.85f, 0.75f, 0.5f));
             for (float z = 0f; z < route.Length; z += 25f)
                 foreach (float side in new[] { -1f, 1f }) Box(post, new Vector3(route.CenterX(z) + side * (route.HalfWidth(z) + 1f), 1f, z), new Vector3(0.6f, 2f, 0.6f));
-            body = new GameObject("Pemain").transform; body.SetParent(stage);
+            body = new GameObject("Player").transform; body.SetParent(stage);
             Box(Mat(new Color(1f, 0.55f, 0.15f)), Vector3.zero, new Vector3(1.2f, 1.2f, 1.8f)).SetParent(body, false);
         }
 

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace __NS__.Tests
 {
-    /// <summary>Berlaku untuk semua level, jadi level baru otomatis ikut dites.</summary>
+    /// <summary>Applies to every level, so new levels are tested automatically.</summary>
     public class MotorTests
     {
         static float Play(Route route, System.Func<PlayerState, ControlInput> decide, float limit, out float worstEdge)

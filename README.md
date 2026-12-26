@@ -1,23 +1,23 @@
 # unity-game-maker
 
-Skill Claude Code untuk membuat game Unity 6 mobile dari nol sampai siap unggah: PRD, kerangka proyek, gerak, level, visual, aset CC0, efek, tes, tangkapan layar otomatis, emulator/HP, APK/AAB, dan rilis Play Store.
+A Claude Code skill for building Unity 6 mobile games from zero to upload-ready: PRD, project skeleton, motion, levels, visuals, CC0 assets, effects, tests, automatic screenshots, emulator/phone, APK/AAB and Play Store release.
 
-## Pasang
+## Install
 
 ```bash
 gh repo clone irosadie/unity-game-maker ~/.claude/skills/unity-game-maker
 ```
 
-Lalu panggil `/unity-game-maker` di Claude Code.
+Then call `/unity-game-maker` in Claude Code.
 
-## Isi
+## Contents
 
-| Folder | Isi |
+| Folder | Contents |
 |---|---|
-| `SKILL.md` | Alur utama, tahap kerja, pemeriksaan, batas |
-| `references/` | Keputusan final, PRD, gameplay, matematika, kendaraan, visual, model 3D, rilis, jebakan |
-| `scripts/` | Pembuat proyek, cek APK, cek mesh, kontras, lembar gambar, video promo |
-| `acuan/` | Kode, skrip Blender, skrip suara, dan PRD yang sudah pernah jalan; petanya di `acuan/PETA.md` |
-| `assets/template/` | Kerangka proyek Unity (kode, tes, alat build) |
+| `SKILL.md` | Main workflow, stages, checks, limits |
+| `references/` | Final decisions, PRD, gameplay, math, vehicles, visuals, 3D models, release, pitfalls |
+| `scripts/` | Project creator, APK check, mesh check, contrast, contact sheet, promo video |
+| `examples/` | Code, Blender scripts, sound scripts and PRDs that have been used for real; the map is `examples/MAP.md` |
+| `assets/template/` | Unity project skeleton (code, tests, build tools) |
 
-Skrip ditulis untuk macOS. Semua acuan ada di dalam repo ini.
+The scripts are written for macOS. All examples live inside this repo.

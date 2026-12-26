@@ -1,106 +1,106 @@
-# Gameplay, arsitektur, dan tes
+# Gameplay, architecture and tests
 
-Isi: [Susunan](#susunan-modul) · [Simulasi](#simulasi-murni) · [Bantuan belok](#bantuan-belok) · [Level](#level-dari-data) · [Rintangan dan koin](#menaruh-rintangan-dan-koin) · [Kamera](#kamera) · [Tes](#tes) · [Membagi kerja](#membagi-kerja) · [Peta kode acuan](#peta-kode-acuan)
+Contents: [Structure](#module-structure) · [Simulation](#pure-simulation) · [Turn assist](#turn-assist) · [Levels](#levels-from-data) · [Obstacles and coins](#placing-obstacles-and-coins) · [Camera](#camera) · [Tests](#tests) · [Splitting the work](#splitting-the-work) · [Example code map](#example-code-map)
 
-## Susunan modul
+## Module structure
 
-Satu scene; semua isi dibangun saat berjalan dari data. Alasannya: semua bisa dibuat, dites, dan dipotret dari baris perintah tanpa membuka Editor, dan tidak ada scene besar yang rusak saat digabung.
+One scene; everything is built at runtime from data. The reason: all of it can be made, tested and captured from the command line without opening the Editor, and there is no big scene to break when merging.
 
-| Assembly | Isi | Bergantung pada |
+| Assembly | Contents | Depends on |
 |---|---|---|
-| Core | simulasi, data level, kejadian, kontrak antar modul | - |
-| Gameplay | alur game, input, kamera, koin, perekam | Core |
-| Characters / World / Feedback | karakter, dunia, suara dan efek | Core |
-| Meta | simpanan, ekonomi, bahasa, iklan/toko | Core |
-| UI | semua layar | Core, Meta |
+| Core | simulation, level data, events, contracts between modules | - |
+| Gameplay | game flow, input, camera, coins, recorder | Core |
+| Characters / World / Feedback | characters, world, sound and effects | Core |
+| Meta | saves, economy, languages, ads/store | Core |
+| UI | all screens | Core, Meta |
 
-- Modul mendaftar ke `Modules` lewat `[RuntimeInitializeOnLoadMethod(BeforeSceneLoad)]` dan bicara lewat `GameEvents`. Sediakan pengganti sederhana bila sebuah modul belum ada, supaya game selalu bisa dijalankan.
-- Kosongkan semua variabel statis di `SubsystemRegistration`; kalau tidak, sisa sesi sebelumnya terbawa di Editor.
-- Shader dan material yang dimuat dengan nama harus berada di folder `Resources`, kalau tidak ia hilang di build walau tampil di Editor.
-- Untuk game berlayar banyak dan rencana lintas platform, pengguna lebih suka Domain murni + MVVM: lihat bagian Arsitektur di [aturan-dan-layar.md](aturan-dan-layar.md).
-- Satuan meter dan detik, +Z ke tujuan. Komentar Bahasa Indonesia, nama simbol Bahasa Inggris.
+- Modules register with `Modules` through `[RuntimeInitializeOnLoadMethod(BeforeSceneLoad)]` and talk through `GameEvents`. Provide a simple stand-in when a module does not exist yet, so the game always runs.
+- Clear every static variable in `SubsystemRegistration`; otherwise leftovers of the previous session carry over in the Editor.
+- Shaders and materials loaded by name must sit in a `Resources` folder, or they vanish in the build even though they show in the Editor.
+- For games with many screens and cross-platform plans, the user prefers a pure Domain + MVVM: see the Architecture section in [rules-and-screens.md](rules-and-screens.md).
+- Units are metres and seconds, +Z towards the destination. Comments, symbol names and file names are in English.
 
-## Simulasi murni
+## Pure simulation
 
-Rumus lompatan, tikungan, rem, dan penghalusan ada di [matematika.md](matematika.md); fungsinya sudah siap di `Core/Rumus.cs`.
+Formulas for jumps, bends, braking and smoothing are in [math.md](math.md); the functions are ready in `Core/Formulas.cs`.
 
-`Motor` tidak mengenal GameObject dan maju dengan langkah tetap 1/120 detik. Keuntungannya besar:
-- ribuan detik permainan bisa dites dalam hitungan detik,
-- lintasan bisa diramal (untuk menaruh koin di busur lompatan yang benar-benar dilalui),
-- autopilot memainkan level apa pun untuk tes, foto, dan video.
+`Motor` knows no GameObject and advances in fixed steps of 1/120 second. The gains are large:
+- thousands of seconds of play can be tested in a few seconds,
+- the path can be predicted (to place coins on the jump arc that is really travelled),
+- the autopilot plays any level for tests, captures and video.
 
-Semua angka rasa ada di ScriptableObject `Tuning`. Nilai final Sluncur ada di `acuan/meluncur/Settings/GlideTuning.asset`; yang terpenting: belok 68 derajat/dtk, respons kemudi 9, gravitasi 14, sudut menukik 48, mengayun naik 42, dorongan papan loncat 15, lompat ombak 6,5.
+All feel numbers live in the `Tuning` ScriptableObject. The final Sluncur values are in `examples/gliding/Settings/GlideTuning.asset`; the most important: turning 68 degrees/s, steering response 9, gravity 14, dive angle 48, upswing 42, jump ramp push 15, wave jump 6.5.
 
-Beri kelonggaran waktu pada input (sekitar 0,15 detik) dan ingat lompatan yang ditekan sedikit terlalu awal (0,3 detik). Pemain merasa "jago", bukan "telat".
+Give input some timing slack (about 0.15 seconds) and remember a jump pressed slightly too early (0.3 seconds). The player feels "skilled", not "late".
 
-Peta yang jalannya bercabang tidak memakai `Route` satu arah, tetapi `Core/RoadGraph.cs` (tempat terdekat, lajur, rute tercepat, jalan ditutup). Cara memakainya ada di [motor-dan-kota.md](motor-dan-kota.md).
+A map with branching roads does not use the one-way `Route` but `Core/RoadGraph.cs` (nearest place, lanes, fastest route, closed roads). How to use it is in [motorbike-and-city.md](motorbike-and-city.md).
 
-## Bantuan belok
+## Turn assist
 
-Jalur diikuti dengan putaran umpan-maju: `(arah jalur di z+3 - arah di z-1) / 4 * laju * cos(yaw)`, dijumlahkan dengan kemudi pemain. `cos(yaw)` ada karena belokannya dihitung per meter z; tanpa itu pemain terlempar lebih jauh di jalur yang serong. Karena itu tikungan terasa mengalir dan pemain hanya memilih lajur. Saat tidak disentuh, tambahkan pelurusan lembut. Batasi selisih arah sekitar 35-55 derajat supaya pemain tidak bisa berbalik. Semua posisi benda dihitung **relatif terhadap garis tengah**, kalau tidak jaraknya kacau di tikungan. Sudah ada di `Motor.cs` kerangka.
+The path is followed with a feed-forward rotation: `(path heading at z+3 - heading at z-1) / 4 * speed * cos(yaw)`, added to the player's steering. `cos(yaw)` is there because the bend is measured per metre of z; without it the player is thrown further out on a skewed path. This is why bends flow and the player only picks a lane. When untouched, add gentle straightening. Limit the heading difference to about 35-55 degrees so the player cannot turn around. All object positions are computed **relative to the centre line**, otherwise distances fall apart in bends. Already in the skeleton's `Motor.cs`.
 
-## Level dari data
+## Levels from data
 
-Satu JSON per level: potongan jalur (tenang, sungai, air terjun, danau) dengan panjang, lebar, belokan, ombak, turun; lalu titik penting (sasaran, landmark, koleksi) dalam `z` dan `offset` -1..1 terhadap lebar. Bentuk jalur dihitung deterministik dari data dan `seed`, sehingga fisika, gambar, dan tes melihat jalur yang sama.
+One JSON per level: path segments (calm, river, waterfall, lake) with length, width, bend, waves, drop; then important points (target, landmark, collectibles) in `z` and `offset` -1..1 relative to the width. The path shape is computed deterministically from the data and `seed`, so physics, drawing and tests see the same path.
 
-Memperpanjang semua level sekaligus dilakukan saat memuat (`MissionStretch.cs`), bukan dengan menulis ulang 30 berkas. Kalau itu dilakukan, **target jumlah ikut berubah** (koin x3, pendaratan x2), dan posisi `z` di JSON tidak lagi sama dengan posisi di game. Hitung posisi sebenarnya sebelum memotret.
+Lengthening all levels at once is done at load time (`MissionStretch.cs`), not by rewriting 30 files. When you do, **count targets change along** (coins x3, landings x2), and the `z` positions in the JSON no longer equal the positions in the game. Compute the real position before capturing.
 
-## Menaruh rintangan dan koin
+## Placing obstacles and coins
 
-Urutan perencana (`CoursePlanner`): portal di lintasan autopilot, papan loncat, bola kabel, lalu rintangan air. Aturannya:
-- tidak ada rintangan 45 m di sekitar titik penting, 25-45 m di sekitar portal dan papan, dan di bibir serta kaki air terjun;
-- tidak pernah menutup jejak koin;
-- papan loncat ditaruh tanpa peduli autopilot sedang terbang atau tidak. Dulu ikut autopilot dan papan pertama baru muncul di 3,4 km;
-- kotak pemicu papan dibuat tinggi (sekitar 4 m) supaya pemain yang sedang memantul tetap terpicu.
+The planner's order (`CoursePlanner`): portals on the autopilot's path, jump ramps, cable balls, then water obstacles. The rules:
+- no obstacle within 45 m of an important point, 25-45 m of portals and ramps, or at the lip and foot of a waterfall;
+- never block the coin trail;
+- jump ramps are placed without caring whether the autopilot is flying. They once followed the autopilot and the first ramp only appeared at 3.4 km;
+- the ramp's trigger box is made tall (about 4 m) so a player who is bouncing still triggers it.
 
-Koin hadiah (`RewardFish.cs`): letakkan `Motor` 2 m sebelum papan atau portal, jalankan ke depan, dan tebar koin di lintasannya. Saat pemicu berhasil, koin kelompok itu ditandai dan tersedot otomatis ketika pemain mendekat.
+Reward coins (`RewardFish.cs`): put the `Motor` 2 m before a ramp or portal, run it forward, and scatter coins on its path. When the trigger succeeds, that group is marked and pulled in automatically as the player gets close.
 
-## Kamera
+## Camera
 
-Jarak ikut 7 m, sudut pandang 60 melebar sampai 75 pada laju tertinggi, miring paling banyak 8 derajat, dan opsi "Kurangi gerakan" mematikan keduanya. Kalau daun atau benda menutupi karakter di tepi, **mundurkan bendanya**, jangan menjepit kamera: penjepitan pernah mendorong karakter keluar layar.
+Follow distance 7 m, field of view 60 widening to 75 at top speed, at most 8 degrees of bank, and a "Reduced motion" option that turns both off. When leaves or objects cover the character at the edge, **move the objects back**, do not clamp the camera: clamping once pushed the character off screen.
 
-## Tes
+## Tests
 
-Tes berlaku untuk semua level, sehingga level baru otomatis ikut diperiksa. Yang paling berguna:
+Tests apply to all levels, so a new level is checked automatically. The most useful ones:
 
-| Tes | Menangkap |
+| Test | Catches |
 |---|---|
-| Autopilot menyelesaikan setiap level dalam rentang waktu wajar | level mustahil atau kepanjangan |
-| Pemain tanpa sentuhan tetap di dalam 75 % lebar jalur | bantuan belok rusak |
-| Pemain yang menghindar bertahan (paling banyak 3 benturan) | rintangan tidak adil |
-| Target tambahan bisa dicapai pemain mahir, dan tidak tercapai oleh pemain pasif | target mustahil atau terlalu mudah |
-| Setiap papan dan portal punya minimal 9 koin | hadiah kosong |
-| Hadiah rata-rata per dunia sesuai rencana ekonomi | ekonomi bergeser |
-| Jalur terbuka benar-benar bebas hiasan | pemain terhalang |
-| Simpanan rusak bisa dipulihkan dari cadangan | kehilangan progres |
-| Simulasi ribuan sesi (Python atau tes): lama sesi dan saldo pemain lemah, sedang, mahir | sesi kepanjangan, ekonomi buntu |
+| The autopilot finishes every level within a reasonable time range | impossible or overlong levels |
+| An untouched player stays within 75 % of the path width | broken turn assist |
+| A dodging player survives (at most 3 hits) | unfair obstacles |
+| Extra goals can be reached by a skilled player, and are not reached by a passive one | impossible or too easy goals |
+| Every ramp and portal has at least 9 coins | empty rewards |
+| Average rewards per world match the economy plan | a drifting economy |
+| Open lanes really are free of decorations | a blocked player |
+| A corrupt save can be restored from the backup | lost progress |
+| Simulation of thousands of sessions (Python or a test): session length and the balance of weak, average and skilled players | overlong sessions, a dead-end economy |
 
-Tes yang dijalankan bersamaan: EditMode di proyek utama, PlayMode di salinan proyek (`cp -c -R`, lalu `rsync` folder `Assets`, `Packages`, `ProjectSettings` sebelum tiap kali jalan). Build Android dan Windows bisa jalan berbarengan di dua salinan yang sama.
+Tests run side by side: EditMode in the main project, PlayMode in a copy of it (`cp -c -R`, then `rsync` the `Assets`, `Packages` and `ProjectSettings` folders before every run). Android and Windows builds can run at the same time in the same two copies.
 
-Kalau tes gagal karena keputusan baru pengguna (misalnya level jadi 3x lebih panjang), ubah batas tesnya dan sebutkan di laporan. Kalau gagal karena sebab lain, perbaiki game-nya.
+If a test fails because of a new decision by the user (for example levels becoming 3x longer), change the test's limit and mention it in the report. If it fails for any other reason, fix the game.
 
-Salinan untuk jalan paralel: pertama `cp -c -R proyek salinan`, berikutnya `rsync -a --delete --exclude Library --exclude Temp --exclude Builds --exclude Logs proyek/ salinan/`. Hapus berkas hasil tes lama sebelum menjalankan; kalau kode gagal dikompilasi, hasil kemarin terbaca sebagai lulus.
+A copy for parallel runs: first `cp -c -R project copy`, afterwards `rsync -a --delete --exclude Library --exclude Temp --exclude Builds --exclude Logs project/ copy/`. Delete old test result files before running; if the code fails to compile, yesterday's results read as a pass.
 
-PlayMode dipakai untuk hal yang hanya ada di scene: fisika roda, tombol di layar, urutan adegan. Sopir otomatis mengisi antarmuka input yang sama dengan pemain. Contoh 40-an tes ada di `acuan/jalan-raya/Tests/PlayMode/PrototypeDriveTests.cs`.
+PlayMode is for things that only exist in a scene: wheel physics, on-screen buttons, scene order. An automatic driver fills the same input interface as the player. A sample of some 40 tests is in `examples/road/Tests/PlayMode/PrototypeDriveTests.cs`.
 
-## Membagi kerja
+## Splitting the work
 
-Hanya bila pengguna meminta agen paralel. Tulis dulu Core dan kontrak antar modul sampai bisa dijalankan dengan pengganti sederhana, baru bagi per modul: Karakter, Dunia, Meta+UI, Suara+Efek, Level. Tiap agen bekerja di **salinan proyeknya sendiri** (`cp -c -R` di Mac nyaris tanpa ruang tambahan) karena satu proyek tidak bisa dibuka dua Unity. Kamu yang menggabungkan, menjalankan tes, dan memotret hasil gabungannya.
+Only when the user asks for parallel agents. First write Core and the contracts between modules until it runs with simple stand-ins, then split by module: Characters, World, Meta+UI, Sound+Effects, Levels. Each agent works in **its own copy of the project** (`cp -c -R` on a Mac takes almost no extra space) because one project cannot be opened by two Unity instances. You are the one who merges, runs the tests and captures the merged result.
 
-## Peta kode acuan
+## Example code map
 
-Di `acuan/meluncur/`:
+In `examples/gliding/`:
 
-| Kebutuhan | Berkas |
+| Need | File |
 |---|---|
-| Gerak lengkap: selancar, terbang, boost, tabrakan, nyawa | `Core/GlideMotor.cs`, `Core/GlideTuning.cs` |
-| Bentuk jalur, memperpanjang level | `Core/RouteProfile.cs`, `Core/MissionStretch.cs` |
-| Rintangan, papan, portal, koin hadiah | `Core/Course.cs`, `Core/RewardFish.cs`, `Gameplay/CourseView.cs`, `Gameplay/PickupField.cs` |
-| Autopilot, koin biasa | `Core/RoutePilot.cs` |
-| Satu jempol untuk menahan dan menggeser | `Core/GestureReader.cs` |
-| Bintang dan benjol saat terbentur | `Characters/TokohView.Bonk.cs` |
-| Karakter dari rumus (SDF) tanpa aset luar | `Core/Art/SdfMesher.cs`, `Characters/Editor/Sculpt.cs`, contoh pendek `Characters/Editor/ContohTokoh.cs` |
-| Simpanan aman, ekonomi, iklan/toko yang aman untuk rilis | `Meta/SaveStore.cs`, `Meta/Economy.cs`, `Meta/Monetization.cs` |
-| Layar dan komponen UI, dua bahasa | `UI/Kit.cs`, `UI/Widgets.cs`, `UI/Str.cs`, `UI/Screens/` |
-| Suara, musik berlapis, efek | `Feedback/`, dan pembuatnya `acuan/audio/` |
-| Tes isi level | `Tests/EditMode/MissionSim.cs`, `MissionAudit.cs`, contoh level `Core/Resources/Missions/` |
+| Full motion: surfing, flying, boost, collisions, lives | `Core/GlideMotor.cs`, `Core/GlideTuning.cs` |
+| Path shape, lengthening levels | `Core/RouteProfile.cs`, `Core/MissionStretch.cs` |
+| Obstacles, ramps, portals, reward coins | `Core/Course.cs`, `Core/RewardFish.cs`, `Gameplay/CourseView.cs`, `Gameplay/PickupField.cs` |
+| Autopilot, ordinary coins | `Core/RoutePilot.cs` |
+| One thumb for holding and sliding | `Core/GestureReader.cs` |
+| Stars and bump after a hit | `Characters/HeroView.Bonk.cs` |
+| Characters from formulas (SDF) without external assets | `Core/Art/SdfMesher.cs`, `Characters/Editor/Sculpt.cs`, short example `Characters/Editor/ExampleCharacter.cs` |
+| Safe saves, economy, ads/store that are safe for release | `Meta/SaveStore.cs`, `Meta/Economy.cs`, `Meta/Monetization.cs` |
+| Screens and UI components, two languages | `UI/Kit.cs`, `UI/Widgets.cs`, `UI/Str.cs`, `UI/Screens/` |
+| Sound, layered music, effects | `Feedback/`, and what makes them `examples/audio/` |
+| Level content tests | `Tests/EditMode/MissionSim.cs`, `MissionAudit.cs`, sample levels `Core/Resources/Missions/` |
