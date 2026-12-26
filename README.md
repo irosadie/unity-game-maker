@@ -1,6 +1,6 @@
 # unity-game-maker
 
-A Claude Code skill for building Unity 6 mobile games from zero to upload-ready: PRD, project skeleton, motion, levels, visuals, CC0 assets, effects, tests, automatic screenshots, emulator/phone, APK/AAB, promo video and Play Store release.
+A skill for Claude Code, Codex, Antigravity, OpenCode and other coding agents, for building Unity 6 mobile games from zero to upload-ready: PRD, project skeleton, motion, levels, visuals, CC0 assets, effects, tests, automatic screenshots, emulator/phone, APK/AAB, promo video and Play Store release.
 
 It carries the workflow, tested formulas and example code from four real games: a casual glider, a driving simulator, a relaxed delivery-truck game and a motorbike-taxi game.
 
@@ -39,11 +39,25 @@ gh repo clone irosadie/unity-game-maker ~/.claude/skills/unity-game-maker
 git -C ~/.claude/skills/unity-game-maker pull     # update later
 ```
 
-Use one method, not both. Installing with npx over a git clone replaces the folder, and unpushed changes can be lost.
+### Other agents (Codex, Antigravity, OpenCode, ...)
+
+Keep the skill in `~/.claude/skills` with either method above, then link the other agents to it. One update then reaches all of them, and the script paths in the docs stay valid:
+
+```bash
+mkdir -p ~/.agents/skills ~/.gemini/config/skills
+ln -s ~/.claude/skills/unity-game-maker ~/.agents/skills/unity-game-maker          # Codex, OpenCode, Gemini CLI, Cursor, Copilot
+ln -s ~/.claude/skills/unity-game-maker ~/.gemini/config/skills/unity-game-maker   # Antigravity
+```
+
+Start a new session in the agent afterwards.
+
+### One method only
+
+Use npx or git, not both. Installing with npx over a git clone replaces the folder, and unpushed changes can be lost.
 
 ## Use
 
-Open Claude Code and describe the game, or call the skill by name:
+Open your agent and describe the game, or call the skill by name (`/unity-game-maker` in Claude Code, `$unity-game-maker` in Codex):
 
 ```
 /unity-game-maker make a casual surfing game for Android, 3 minutes per level
@@ -51,7 +65,7 @@ Open Claude Code and describe the game, or call the skill by name:
 
 It also picks up requests such as "write a PRD for this game", "add a boost", "the water looks wrong", "build the APK" or "is it ready to upload?".
 
-To create only the project skeleton, without Claude:
+To create only the project skeleton, without an agent:
 
 ```bash
 ~/.claude/skills/unity-game-maker/scripts/create_project.sh my-game MyGame "My Game" com.example.mygame portrait
