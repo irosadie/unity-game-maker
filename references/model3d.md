@@ -1,6 +1,6 @@
 # Model 3D: dari Blender ke Unity tanpa serpihan
 
-Untuk benda yang dilihat dari dekat: mobil, kabin, senjata, karakter, tombol HUD. Pengguna memeriksa dengan memperbesar layar, dan putaran revisi Ruang Kemudi sebagian besar soal ini ("lampu bening", "detailkan", "cek semua serpihan"). Contoh lengkap: `~/license-simulator/Art/pipeline/` (`lib.py`, `car_ext.py`, `car_int.py`).
+Untuk benda yang dilihat dari dekat: mobil, kabin, senjata, karakter, tombol HUD. Pengguna memeriksa dengan memperbesar layar, dan putaran revisi Ruang Kemudi sebagian besar soal ini ("lampu bening", "detailkan", "cek semua serpihan"). Contoh lengkap: `acuan/blender/kendaraan/` (`lib.py`, `car_ext.py`, `car_int.py`).
 
 Isi: [Alur](#alur) · [Memeriksa](#memeriksa) · [Gejala dan sebab](#gejala-dan-sebab) · [Sumbu dan ukuran](#sumbu-dan-ukuran) · [Kaca](#kaca) · [HUD dari 3D](#hud-dari-3d) · [Lisensi](#lisensi)
 
@@ -24,7 +24,7 @@ Mobil Ruang Kemudi: badan 117 ribu dan kabin 88 ribu segitiga. Itu lancar di emu
 ```
 Warna rata tanpa cahaya. Magenta terang = bolong di Unity (hanya ada sisi belakang). Mencetak jumlah piksel bolong, pulau 1-2 muka, dan tepi terbuka. `--dari` untuk melihat dari dalam. Tepi terbuka tidak selalu salah; piksel bolong di tempat yang terlihat pemain selalu salah. Garis satu piksel di sambungan dua benda biasanya wajar bila benda pasangannya ada di berkas lain.
 
-**Di Unity**, sapuan foto (contoh `Editor/PhotoBooth.cs`): mobil dipindah ke tempat kosong dengan latar magenta, lalu dipotret dari mata pemain di semua arah yang bisa ditoleh (5 arah × 3 tinggi), dari luar berkeliling (8 × 2), dan dari dekat di tiap roda dan bumper. Magenta yang bukan lewat jendela = lubang.
+**Di Unity**, sapuan foto (contoh `acuan/simulator/Editor/PhotoBooth.cs`): mobil dipindah ke tempat kosong dengan latar magenta, lalu dipotret dari mata pemain di semua arah yang bisa ditoleh (5 arah × 3 tinggi), dari luar berkeliling (8 × 2), dan dari dekat di tiap roda dan bumper. Magenta yang bukan lewat jendela = lubang.
 
 **Di game**, dari tiap kamera, lalu perbesar potongannya. Beberapa cacat hanya muncul di sini karena cahaya, MSAA, dan resolusinya berbeda: garis putus-putus di bumper lolos dari sapuan dan baru ketahuan di kamera belakang.
 
@@ -73,7 +73,7 @@ Memperbaiki satu bagian sering membuka yang lain (lantai dipersempit, muncul cel
 
 ## HUD dari 3D
 
-Tombol, setir, pedal, dan tuas dirender di Blender (latar tembus, cahaya sama untuk semua) menjadi sprite, lalu disusun dengan uGUI. Hasilnya menyatu dengan kabin. Contoh: `Art/pipeline/hud_sprites.py`, `hud_post.py`, `Presentation/HudKit.cs`. Pastikan area sentuh lebih besar dari gambarnya dan tombol bisa ditahan bersamaan (rem + tuas).
+Tombol, setir, pedal, dan tuas dirender di Blender (latar tembus, cahaya sama untuk semua) menjadi sprite, lalu disusun dengan uGUI. Hasilnya menyatu dengan kabin. Contoh: `acuan/blender/kendaraan/hud_sprites.py`, `hud_post.py`, `acuan/simulator/Presentation/HudKit.cs`. Pastikan area sentuh lebih besar dari gambarnya dan tombol bisa ditahan bersamaan (rem + tuas).
 
 ## Lisensi
 

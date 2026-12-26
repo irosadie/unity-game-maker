@@ -1,6 +1,6 @@
 # Game mengemudi dan simulator
 
-Hasil dari Ruang Kemudi (Android + Windows, Unity 6.3, URP). Kode acuan: `~/license-simulator/Assets/Driving/`; hanya baca. Rumus umum (rem, jalur, kamera) ada di [matematika.md](matematika.md). Untuk game mengemudi yang santai (kejar waktu, polisi, cuaca, mode mudah, setir tombol), pakai [jalan-raya.md](jalan-raya.md); di sana juga ada cara lalu lintas tidak saling menembus.
+Hasil dari Ruang Kemudi (Android + Windows, Unity 6.3, URP). Kode acuan: `acuan/simulator/`. Rumus umum (rem, jalur, kamera) ada di [matematika.md](matematika.md). Untuk game mengemudi yang santai (kejar waktu, polisi, cuaca, mode mudah, setir tombol), pakai [jalan-raya.md](jalan-raya.md); di sana juga ada cara lalu lintas tidak saling menembus.
 
 Isi: [Yang diminta pengguna](#yang-diminta-pengguna) · [Susunan](#susunan) · [Mesin sampai roda](#mesin-sampai-roda) · [Setir dan ban](#setir-dan-ban) · [Diam dan tanjakan](#diam-dan-tanjakan) · [Parkir](#parkir) · [Lalu lintas](#lalu-lintas) · [Kabin dan spion](#kabin-dan-spion) · [Tes](#tes) · [Peta kode](#peta-kode)
 
@@ -101,6 +101,8 @@ Bukti fisika benar adalah angka, bukan rasa. Semua lulus di Ruang Kemudi:
 | Rute berpandu penuh | selesai tanpa pelanggaran |
 
 ## Peta kode
+
+Di `acuan/simulator/`:
 
 | Kebutuhan | Berkas |
 |---|---|

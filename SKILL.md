@@ -43,7 +43,7 @@ Baca berkas referensi hanya saat tahapnya tiba:
 | [rilis.md](references/rilis.md) | Git, cek APK, AAB, Play Store, video promo |
 | [jebakan.md](references/jebakan.md) | Masalah yang pernah terjadi dan penyebab sebenarnya. Baca saat ada yang aneh |
 
-**Kode acuan.** Bila `~/game-sluncur` ada, itu contoh lengkap yang bekerja (commit acuan `260d64b`; salinan di GitHub: repo private `game-sluncur` milik pengguna). Ambil dan sesuaikan bagian yang cocok alih-alih menulis dari nol; peta berkasnya ada di gameplay.md dan visual.md. Untuk kendaraan, alur Blender, dan HUD 3D, acuannya `~/license-simulator` (bukan repo git; petanya di kendaraan.md dan model3d.md). Untuk mengemudi di jalan, dunia realistis, MVVM dengan UI Toolkit, garasi, dan pencapaian, acuannya `~/mbg2` (bukan repo git; petanya di jalan-raya.md). Untuk motor, peta bebas, dan order, acuannya `~/ojek-simulator` (bukan repo git; petanya di motor-dan-kota.md). Hanya baca, jangan ubah proyek itu ketika sedang membuat game lain. Identitas Sluncur (kucing Moci, nama, dunia, cerita) tidak ikut disalin kecuali diminta: yang diwariskan adalah mutu dan cara kerjanya.
+**Kode acuan.** Ada di dalam skill ini, folder `acuan/` (petanya [acuan/PETA.md](acuan/PETA.md)), jadi tidak perlu folder proyek lain. Ambil dan sesuaikan bagian yang cocok alih-alih menulis dari nol; buka hanya berkas yang disebut peta kode di references. `acuan/meluncur` untuk game kasual, dunia, air, dan efek; `acuan/simulator` untuk kendaraan dan HUD 3D; `acuan/jalan-raya` untuk mengemudi santai, dunia realistis, MVVM dengan UI Toolkit, garasi, dan pencapaian; `acuan/motor` untuk peta bebas dan order; `acuan/blender`, `acuan/audio`, dan `acuan/prd` untuk skrip model, suara, dan contoh PRD. Ganti awalan `Acuan` dengan nama ruang proyek. Cerita, nama, dan tokoh game sebelumnya tidak ikut disalin kecuali diminta: yang diwariskan adalah mutu dan cara kerjanya.
 
 ## Tahap
 
@@ -68,7 +68,7 @@ Kerjakan gerak, kamera, boost, dan rintangan dengan kotak abu-abu sampai enak da
 Level dari data JSON, dunia dari kode ditambah aset CC0. Lihat visual.md. Satu dunia dulu sampai bagus, baru gandakan.
 
 ### 5. Rasa memuaskan
-Setiap kejadian penting (melompat, mendarat, mengambil koin, boost, tabrakan, selesai) punya gambar, suara, dan getar. Tabelnya ada di prd.md. Suara dan musik dibuat skrip sendiri, jadi bebas lisensi: contoh di `~/game-sluncur/tools/audio/`.
+Setiap kejadian penting (melompat, mendarat, mengambil koin, boost, tabrakan, selesai) punya gambar, suara, dan getar. Tabelnya ada di prd.md. Suara dan musik dibuat skrip sendiri, jadi bebas lisensi: contoh di `acuan/audio/`.
 
 ### 6. Tampilan layar, simpanan, ekonomi
 HUD, peta level, hasil, gagal, jeda, pengaturan, dua bahasa (Indonesia dan Inggris). Simpanan ditulis aman (berkas sementara lalu ganti nama, plus cadangan). Iklan dan toko palsu hanya dikompilasi di build pengembangan; di build rilis tombolnya hilang sampai SDK asli dipasang.

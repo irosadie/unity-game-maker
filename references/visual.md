@@ -16,7 +16,7 @@ Karakter boleh bergaya kartun halus; batu, kayu, tanah, dan air dibuat realistis
 4. Hasil scan biasanya terlalu gelap dan kecokelatan di samping warna game. Beri pengaturan terang, netralkan warna, lumut, dan garis basah di shader (`World/Shaders/Scan.shader`).
 5. Catat nama, sumber, dan lisensi di `SUMBER.md` di folder aset.
 
-**Aset bernuansa Indonesia:** [Asia 3D Assets](https://github.com/PandhuWibowo/asia-3d-assets) (glTF, CC BY 4.0, wajib kredit) berisi motor bebek dan maxi, angkot, bus, pikap, MPV, becak, pengendara, penumpang, warung, ruko, rumah kampung, joglo, masjid, SPBU, minimarket, sawah. Dipakai di NARIK; salinannya di `~/ojek-simulator/ArtSource/` dan katalognya di `docs/ASET.md`. Repo itu baru (Desember 2026) dan dibuat satu orang, jadi asal-usulnya belum teruji: simpan salinan dan sebutkan ini sebelum rilis.
+**Aset bernuansa Indonesia:** [Asia 3D Assets](https://github.com/PandhuWibowo/asia-3d-assets) (glTF, CC BY 4.0, wajib kredit) berisi motor bebek dan maxi, angkot, bus, pikap, MPV, becak, pengendara, penumpang, warung, ruko, rumah kampung, joglo, masjid, SPBU, minimarket, sawah. Dipakai di NARIK; unduh dari alamat itu (sekitar 500 MB), katalog dan jumlah segitiganya di `acuan/motor/ASET.md`, cara menyiapkannya di `acuan/motor/tools/siapkan_aset.py`. Repo itu baru (Desember 2026) dan dibuat satu orang, jadi asal-usulnya belum teruji: simpan salinan dan sebutkan ini sebelum rilis.
 
 - Baca lewat paket `com.unity.cloud.gltfast`, lalu panggang jadi mesh dan prefab sendiri. Lihat jumlah segitiga per tingkat: MPV 200 ribu / 70 ribu / 24 ribu, bebek 72 / 25 / 9 ribu. Kendaraan pemain tingkat 1, lalu lintas tingkat 2.
 - Sederhanakan **per bagian** dan bandingkan luas permukaannya sebelum dan sesudah; di bawah 92 % ulangi dengan tepi dipertahankan. Rok, kerudung, dan ikat pinggang pernah hilang tanpa pesan.
@@ -71,14 +71,14 @@ Kalau gambar terasa kurang, biasanya satu warna yang salah (air terlalu gelap, h
 
 ## Dunia realistis
 
-Dari Antar Ompreng: desa, sawah, pasar, jalan, kendaraan, dan orang. Semuanya dari skrip di `~/mbg2/ArtSource/`, jadi bisa dibuat ulang; yang diperbaiki skripnya, bukan FBX-nya.
+Dari Antar Ompreng: desa, sawah, pasar, jalan, kendaraan, dan orang. Semuanya dari skrip di `acuan/blender/dunia/`, jadi bisa dibuat ulang; yang diperbaiki skripnya, bukan FBX-nya.
 
 - **Kendaraan dan bangunan**: Blender tanpa jendela dengan pustaka kecil sendiri (`kit.py`: loft, tabung, bubut, potong). Tekstur, langit, dan sebagian tumbuhan dari Poly Haven (`fetch.py`).
-- **Orang**: Microsoft Rocketbox (lisensi MIT; teks lisensinya ikut dikirim). Badan dan gerakannya terpisah, tulang dicocokkan lewat nama, sehingga satu gerakan dipakai semua orang (`people.py`, `Editor/CharacterBuilder.cs`).
-- **Dunia ditaruh kode di sepanjang jalan** (`Gameplay/World/`): lahan dibagi menjadi sawah, kampung, kebun, pasar. Suasana berganti tiap 200-300 m supaya tidak monoton.
+- **Orang**: Microsoft Rocketbox (lisensi MIT; teks lisensinya ikut dikirim). Badan dan gerakannya terpisah, tulang dicocokkan lewat nama, sehingga satu gerakan dipakai semua orang (`people.py`, `acuan/jalan-raya/Editor/CharacterBuilder.cs`).
+- **Dunia ditaruh kode di sepanjang jalan** (`acuan/jalan-raya/Gameplay/World/`): lahan dibagi menjadi sawah, kampung, kebun, pasar. Suasana berganti tiap 200-300 m supaya tidak monoton.
 - **Pengolahan akhir**: ACES, pencahayaan +0,42, kontras +7, kejenuhan -4, bloom 0,28 (ambang 1,15), vinyet 0,16. Kontras dan kejenuhan +22 milik Sluncur membuat dunia nyata tampak seperti plastik.
 - **Mobile URP**: skala gambar 0,9, MSAA 4x, HDR, bayangan 75 m dengan dua tingkat 2048, tanpa salinan kedalaman dan layar. Bayangan sudut (SSAO) tidak dipakai: terlalu kuat tampak seperti jelaga di badan mobil. Bila memanggang bayangan sudut ke warna titik, jepit paling gelap 0,22.
-- **Pengaturan impor menurut nama berkas** (`Editor/ArtImporter.cs`): ASTC 6x6, normal 5x5, tekstur ubin 1024 di HP, daun dan rambut `mipMapsPreserveCoverage` dengan ambang 0,4 supaya tidak menipis di kejauhan.
+- **Pengaturan impor menurut nama berkas** (`acuan/jalan-raya/Editor/ArtImporter.cs`): ASTC 6x6, normal 5x5, tekstur ubin 1024 di HP, daun dan rambut `mipMapsPreserveCoverage` dengan ambang 0,4 supaya tidak menipis di kejauhan.
 - **Cuaca dan basah** lewat nilai shader global. Mengubah bahan satu per satu lambat dan meninggalkan sisa di Editor.
 - Setiap orang di mobil lain, warga, dan plang menambah kesan hidup lebih banyak daripada menambah segitiga.
 
@@ -90,15 +90,15 @@ Sekitar 125-175 draw call dan 200-480 ribu segitiga di layar. Bayangan 130 m den
 
 ## Peta kode acuan
 
-Di `~/game-sluncur/Assets/Sluncur/`:
+Di `acuan/meluncur/`:
 
 | Kebutuhan | Berkas |
 |---|---|
 | Suasana dan warna per dunia | `World/WorldLook.cs` |
-| Langit, kabut, cahaya bersama | `World/Shaders/SluncurWorld.hlsl`, `Sky.shader` |
+| Langit, kabut, cahaya bersama | `World/Shaders/AcuanWorld.hlsl`, `Sky.shader` |
 | Air, air terjun, arus mengelilingi batu | `World/Shaders/Water.shader`, `World/GroundBuilder.cs`, `World/Effects.cs`, `World/FallStream.cs` |
 | Tumbuhan berjumlah besar | `World/Vegetation.cs`, `World/Flora.cs` |
 | Aset scan | `World/Shaders/Scan.shader`, `World/Editor/ScanBaker.cs`, `World/Resources/World/Scan/SUMBER.md` |
 | Teratai dan hamparan | `World/Editor/LotusBaker.cs`, `World/Shaders/Lotus.shader`, `Core/LotusPlan.cs`, `Gameplay/LotusGarden.cs` |
-| Portal dan bola kabel | `Gameplay/Resources/SluncurPortal.shader`, `Gameplay/CourseView.PowerLine.cs` |
+| Portal dan bola kabel | `Gameplay/Resources/AcuanPortal.shader`, `Gameplay/CourseView.PowerLine.cs` |
 | Lensa basah | `Feedback/Vfx/LensWater.cs`, `Feedback/Resources/Feedback/Shaders/FxLensWater.shader` |

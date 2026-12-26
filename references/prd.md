@@ -1,6 +1,6 @@
 # Menulis PRD
 
-Tujuannya satu dokumen yang bisa langsung dikerjakan. Bahasa Indonesia, tabel untuk angka, kalimat untuk alasan. Contoh lengkap: `~/game-sluncur/PRD.md` (588 baris) untuk game kasual, `~/license-simulator/docs/PRD.md` untuk simulator, `~/mbg2/PRD.md` untuk mengemudi di jalan, `~/ojek-simulator/docs/PRD.md` untuk sesi berdurasi tetap, kejadian acak, dan ekonomi 30 hari, dan `~/mbg2/PRD_FITUR_STANDAR.md` untuk daftar fitur wajar (akun, pencapaian, pengaturan, suara, privasi). Ingat, sebagian angka di sana sudah dikalahkan revisi; yang berlaku adalah keputusan-final.md.
+Tujuannya satu dokumen yang bisa langsung dikerjakan. Bahasa Indonesia, tabel untuk angka, kalimat untuk alasan. Contoh lengkap di `acuan/prd/`: `kasual-meluncur.md` (588 baris) untuk game kasual, `simulator-mengemudi.md` untuk simulator, `jalan-raya.md` untuk mengemudi di jalan, `sesi-dan-ekonomi.md` untuk sesi berdurasi tetap, kejadian acak, dan ekonomi 30 hari, dan `fitur-standar.md` untuk daftar fitur wajar (akun, pencapaian, pengaturan, suara, privasi). Ingat, sebagian angka di sana sudah dikalahkan revisi; yang berlaku adalah keputusan-final.md.
 
 ## Membaca referensi
 

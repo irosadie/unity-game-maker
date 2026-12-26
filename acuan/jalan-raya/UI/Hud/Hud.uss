@@ -1,0 +1,240 @@
+.hud {
+    flex-grow: 1;
+    padding: 28px 36px;
+}
+
+.row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.hud__top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.hud__cargo {
+    width: 400px;
+    padding: 16px 22px;
+    border-radius: 18px;
+    background-color: var(--panel);
+}
+
+.hud__text {
+    margin: 0;
+    padding: 0;
+    font-size: 30px;
+    color: white;
+}
+
+.hud__cargo .hud__text { margin-left: 14px; }
+.hud__muted { color: rgba(255, 255, 255, 0.78); }
+
+.hud__small {
+    margin-top: 6px;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.hud__stars { margin-top: 12px; }
+.hud__stars .icon { margin-right: 8px; transition-property: opacity; transition-duration: 0.5s; }
+
+.bar {
+    height: 14px;
+    margin-top: 10px;
+    border-radius: 7px;
+    background-color: rgba(255, 255, 255, 0.20);
+    overflow: hidden;
+}
+
+.bar__fill {
+    height: 100%;
+    border-radius: 7px;
+}
+
+.hud__route {
+    min-width: 420px;
+    align-items: center;
+    padding: 10px 34px 14px 34px;
+    border-radius: 18px;
+    background-color: var(--panel);
+}
+
+.hud__times { align-items: center; }
+.hud__clock { font-size: 48px; margin: 0 16px 0 0; padding: 0; }
+
+.hud__coins {
+    margin-right: 116px;
+    padding: 12px 8px 12px 22px;
+    border-radius: 18px;
+    background-color: var(--panel);
+}
+
+.hud__coins .hud__clock { margin-left: 14px; }
+
+.hud__drive {
+    position: absolute;
+    left: 540px;
+    bottom: 34px;
+    align-items: center;
+    width: 320px;
+    padding: 4px 24px 14px 24px;
+    border-radius: 22px;
+    background-color: var(--panel);
+}
+
+.hud__speed-row { align-items: flex-end; }
+.hud__speed { margin: 0; padding: 0; font-size: 76px; }
+.hud__unit { margin: 0 0 16px 12px; }
+.hud__fuel { width: 100%; margin-top: 8px; }
+.hud__fuel-name { margin: 0 14px 0 0; padding: 0; }
+.hud__fuel-bar { flex-grow: 1; margin-top: 0; }
+
+.hud__notice {
+    position: absolute;
+    top: 230px;
+    align-self: center;
+    margin: 0;
+    padding: 12px 34px;
+    border-radius: 16px;
+    font-size: 36px;
+    color: white;
+    -unity-font-style: bold;
+}
+
+.result {
+    position: absolute;
+    top: 9%;
+    align-self: center;
+    align-items: center;
+    padding: 36px 72px;
+    border-radius: 28px;
+    background-color: rgba(12, 16, 22, 0.90);
+}
+
+.result__star { width: 104px; height: 104px; margin: 18px 10px 0 10px; }
+.result__star--middle { width: 132px; height: 132px; margin-top: 0; }
+.result__title { margin-top: 10px; font-size: 56px; }
+.result .hud__text { -unity-text-align: middle-center; }
+.result__reward { margin: 14px 0 10px 0; font-size: 36px; color: var(--accent); }
+.result__summary { margin: 0 0 8px 0; font-size: 28px; color: white; -unity-text-align: middle-center; }
+.result__button { width: 520px; }
+
+/* On the passenger side of the screen, clear of the officer and the driver's window. */
+.ticket {
+    position: absolute;
+    right: 48px;
+    top: 150px;
+    width: 620px;
+    align-items: center;
+    padding: 30px 40px;
+    border-radius: 24px;
+    background-color: rgb(250, 244, 226);
+    border-top-width: 14px;
+    border-top-color: rgb(180, 32, 28);
+}
+
+.ticket__title { margin: 0; font-size: 56px; color: rgb(150, 24, 20); }
+.ticket__violation { margin-top: 6px; font-size: 30px; color: rgb(40, 34, 28); white-space: normal; -unity-text-align: middle-center; }
+.ticket__fine { margin: 14px 0; font-size: 42px; color: rgb(150, 24, 20); -unity-font-style: bold; }
+
+.ticket__row {
+    flex-direction: row;
+    align-items: center;
+    align-self: stretch;
+    padding: 6px 0;
+    border-bottom-width: 2px;
+    border-bottom-color: rgba(40, 34, 28, 0.25);
+}
+
+.ticket__name { flex-grow: 1; margin-left: 8px; font-size: 34px; color: rgb(40, 34, 28); }
+.ticket__value { margin: 0; font-size: 46px; color: rgb(40, 34, 28); }
+.ticket__lost { margin: 12px 0; font-size: 30px; color: rgb(90, 70, 50); }
+
+/* Reaches past the safe area on every side. */
+.film { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.film__bar { position: absolute; left: -400px; right: -400px; height: 520px; background-color: black; }
+.film__bar--top { top: -424px; }
+.film__bar--bottom { bottom: -424px; }
+
+/* Inside the lower bar, clear of the picture. */
+.film__words {
+    position: absolute;
+    left: 220px;
+    right: 220px;
+    bottom: 0;
+    height: 96px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    transition-property: opacity;
+    transition-duration: 0.25s;
+}
+
+.film__speaker { margin: 0 18px 0 0; padding: 0; font-size: 36px; color: var(--accent); }
+
+.film__line {
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    font-size: 36px;
+    color: white;
+    white-space: normal;
+}
+
+.film__skip {
+    position: absolute;
+    right: 36px;
+    bottom: 14px;
+    height: 68px;
+    margin: 0;
+    padding: 0 34px;
+    border-width: 0;
+    border-radius: 34px;
+    font-size: 30px;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.film__skip:hover { background-color: rgba(255, 255, 255, 0.28); }
+
+.blackout {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: black;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+}
+
+/* The small map of the route, between the thumbs. */
+.hud__map {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    align-items: center;
+}
+
+.map {
+    width: 500px;
+    height: 116px;
+    border-radius: 18px;
+    background-color: rgba(10, 14, 20, 0.55);
+}
+
+/* From the driver's seat: the cab has its own dials, and the map moves up so the steering wheel stays in view. */
+.hud--dashboard .hud__drive { visibility: hidden; }
+
+.hud--dashboard .hud__map {
+    left: 36px;
+    right: auto;
+    top: 200px;
+    bottom: auto;
+}
+
+.hud--dashboard .map { width: 400px; }

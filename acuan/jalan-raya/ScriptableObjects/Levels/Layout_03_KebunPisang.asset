@@ -1,0 +1,297 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc97a871426b48f8b08ba35fdca91ff2, type: 3}
+  m_Name: Layout_03_KebunPisang
+  m_EditorClassIdentifier: Acuan.Gameplay::Acuan.Gameplay.Levels.LevelLayout
+  road:
+  - surface: {fileID: 11400000, guid: 799bfa9b065ae4acd8c4fb4166a7819d, type: 2}
+    length: 70
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 35
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 40
+    turnDegrees: 45.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 35
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 45
+    turnDegrees: -72.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 25
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 45
+    turnDegrees: 72.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 48
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 52.5
+    turnDegrees: -70.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 24.5
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 45
+    turnDegrees: 72.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 25
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 45
+    turnDegrees: -72.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 27
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 45
+    turnDegrees: 60.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 23
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 120
+    turnDegrees: -30.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 124
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 41.2
+    turnDegrees: -55.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 24.8
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 799bfa9b065ae4acd8c4fb4166a7819d, type: 2}
+    length: 45
+    turnDegrees: 72.0
+  - surface: {fileID: 11400000, guid: 799bfa9b065ae4acd8c4fb4166a7819d, type: 2}
+    length: 25
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 799bfa9b065ae4acd8c4fb4166a7819d, type: 2}
+    length: 45
+    turnDegrees: -72.0
+  - surface: {fileID: 11400000, guid: 799bfa9b065ae4acd8c4fb4166a7819d, type: 2}
+    length: 65
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 35
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 40
+    turnDegrees: -45.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 35
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 45
+    turnDegrees: 72.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 25
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 45
+    turnDegrees: -72.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 48
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 52.5
+    turnDegrees: 70.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 24.5
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 142
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 45
+    turnDegrees: -60.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 23
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 120
+    turnDegrees: 30.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 50
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 799bfa9b065ae4acd8c4fb4166a7819d, type: 2}
+    length: 70
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 35
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 40
+    turnDegrees: 45.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 35
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 45
+    turnDegrees: -72.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 25
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 45
+    turnDegrees: 72.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 48
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 52.5
+    turnDegrees: -70.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 24.5
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 45
+    turnDegrees: 72.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 25
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 45
+    turnDegrees: -72.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 27
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 45
+    turnDegrees: 60.0
+  - surface: {fileID: 11400000, guid: ba34880caaa064eab8395c6e27c3d42c, type: 2}
+    length: 23
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3e6e20ca518e947b38d7a7dcee7acd8a, type: 2}
+    length: 70
+    turnDegrees: -17.5
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 74
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 41.2
+    turnDegrees: 55.0
+  - surface: {fileID: 11400000, guid: 3397f74af73794c28a59ae7a371c26ec, type: 2}
+    length: 24.8
+    turnDegrees: 0.0
+  - surface: {fileID: 11400000, guid: 799bfa9b065ae4acd8c4fb4166a7819d, type: 2}
+    length: 110
+    turnDegrees: 0.0
+  roadSeed: 1
+  hills:
+  - start: 540
+    length: 170
+    height: 7
+  - start: 1400
+    length: 240
+    height: 7
+  lights:
+  - 770
+  speedBumps:
+  - 60
+  - 990
+  - 1110
+  - 1910
+  - 2740
+  floods:
+  - start: 200
+    length: 16
+    from: -5
+    to: 5
+  - start: 350
+    length: 14
+    from: -4.8
+    to: 0.4
+  - start: 450
+    length: 18
+    from: -5
+    to: 5
+  - start: 870
+    length: 14
+    from: -4.6
+    to: 0.6
+  - start: 1250
+    length: 16
+    from: -5
+    to: 5
+  - start: 1750
+    length: 16
+    from: -5
+    to: 5
+  - start: 2050
+    length: 16
+    from: -5
+    to: 5
+  - start: 2200
+    length: 14
+    from: -4.8
+    to: 0.4
+  - start: 2300
+    length: 18
+    from: -5
+    to: 5
+  - start: 2620
+    length: 14
+    from: -4.6
+    to: 0.6
+  turbos:
+  - 250
+  - 650
+  - 1300
+  - 1700
+  - 2100
+  - 2500
+  fuel:
+  - 480
+  - 1530
+  - 1550
+  - 2330
+  scenerySeed: 13
+  villages:
+  - from: -30
+    to: 80
+  - from: 740
+    to: 820
+  - from: 930
+    to: 1130
+  - from: 1790
+    to: 1930
+  - from: 2550
+    to: 2570
+  - from: 2680
+    to: 2830
+  gardens:
+  - from: 100
+    to: 380
+  - from: 430
+    to: 720
+  - from: 1150
+    to: 1430
+  - from: 1480
+    to: 1770
+  - from: 1950
+    to: 2230
+  - from: 2280
+    to: 2550
+  houseDensity: 0.8
+  mosque: -1
+  oncoming: 3
+  sameDirection: 1
+  trafficSeed: 5
+  turnEverySeconds: 35
+  maxTurns: 8
+  pickupSeed: 9
+  metersPerCoinGroup: 30

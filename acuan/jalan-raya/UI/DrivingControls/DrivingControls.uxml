@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Common.uss" />
+    <Style src="DrivingControls.uss" />
+    <ui:VisualElement class="controls" picking-mode="Ignore">
+        <!-- Behind the pedals, so a thumb on a pedal never steers. -->
+        <ui:VisualElement name="zone-left" class="zone zone--left"><ui:VisualElement class="icon icon--left zone__icon" picking-mode="Ignore" /></ui:VisualElement>
+        <ui:VisualElement name="zone-right" class="zone zone--right"><ui:VisualElement class="icon icon--right zone__icon" picking-mode="Ignore" /></ui:VisualElement>
+        <ui:VisualElement class="controls__side" picking-mode="Ignore">
+            <ui:VisualElement name="left" class="control"><ui:VisualElement class="icon icon--left control__icon" picking-mode="Ignore" /></ui:VisualElement>
+            <ui:VisualElement name="right" class="control"><ui:VisualElement class="icon icon--right control__icon" picking-mode="Ignore" /></ui:VisualElement>
+            <ui:VisualElement name="wheel" class="wheel"><ui:VisualElement name="wheel-art" class="wheel__art" picking-mode="Ignore" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="controls__side" picking-mode="Ignore">
+            <ui:VisualElement name="brake" class="control control--brake">
+                <ui:VisualElement class="icon icon--brake control__icon" picking-mode="Ignore" />
+                <ui:Label text="@controls.brake" class="control__text" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="controls__stack" picking-mode="Ignore">
+                <ui:VisualElement name="horn" class="control control--horn">
+                    <ui:VisualElement class="icon icon--horn" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="turbo" class="control control--turbo">
+                    <ui:VisualElement class="icon icon--bolt" picking-mode="Ignore" />
+                    <ui:Label class="control__text" picking-mode="Ignore">
+                        <Bindings><ui:DataBinding property="text" data-source-path="TurboText" binding-mode="ToTarget" /></Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="gas" class="control control--gas">
+                    <ui:VisualElement class="icon icon--gas control__icon" picking-mode="Ignore" />
+                    <ui:Label text="@controls.gas" class="control__text" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

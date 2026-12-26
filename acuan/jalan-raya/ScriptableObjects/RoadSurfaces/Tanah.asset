@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4372a02939abd48a3809170f0e5f21e7, type: 3}
+  m_Name: Tanah
+  m_EditorClassIdentifier: Acuan.Gameplay::Acuan.Gameplay.Road.RoadSurface
+  displayName: Jalan tanah
+  grip: 0.6
+  profile: 3
+  bumpHeight: 0.09
+  cruiseKmh: 38
+  material: {fileID: 2100000, guid: f4c831b1cb7114768b3de30f079572ca, type: 2}
+  looseSoil: 0
+  dust: {r: 0.84, g: 0.73, b: 0.6, a: 1}
+  rumble: 0.42

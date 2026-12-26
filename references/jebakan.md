@@ -36,7 +36,7 @@
 | Tangkapan layar Mac kosong | game berhenti saat jendela tidak di depan | `runInBackground = true` (sudah di kerangka) |
 | Teks tidak terlihat di layar UI Toolkit | tertutup elemen yang ditulis setelahnya, atau kalah aturan USS | urutkan UXML, periksa kekhususan aturan |
 | Pencapaian baru kosong untuk pemain lama | hitungannya mulai dari nol | hitung ulang dari catatan lama saat simpanan dibuka |
-| Tanah putih polos di Android, normal di Mac | shader Terrain bawaan URP di OpenGL ES (sebab pastinya belum dibuktikan) | shader tanah sendiri, 5 tekstur (`~/ojek-simulator`, `NarikGround.shader`) |
+| Tanah putih polos di Android, normal di Mac | shader Terrain bawaan URP di OpenGL ES (sebab pastinya belum dibuktikan) | shader tanah sendiri, 5 tekstur (`acuan/motor/Shaders/AcuanGround.shader`) |
 | Orang berdiri merentangkan tangan di build | nama yang diberikan ke `AddClip` berbeda dari nama aset klip, jadi Unity membuat salinan yang tidak ikut tersimpan | `AddClip(klip, klip.name)`, dan catat galat bila klip tidak ditemukan |
 | Rok, kerudung, atau visor hilang | penyederhanaan memakan bagian tipis, atau pemanggang membuang bahan tembus | bandingkan luas dan daftar bagian (visual.md) |
 | Pinggiran rambut atau kerudung kelabu | muka belakang helai tipis menerima cahaya terbalik | balik normalnya, samakan warna teksturnya |

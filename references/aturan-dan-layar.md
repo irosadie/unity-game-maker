@@ -1,12 +1,12 @@
 # Aturan, ekonomi, dan layar
 
-Pelajaran dari Antar Ompreng yang berlaku untuk game apa pun dengan beberapa aturan sekaligus, koin, dan menu. Kode acuan di `~/mbg2/Assets/_Project/Scripts/` (hanya baca).
+Pelajaran dari Antar Ompreng yang berlaku untuk game apa pun dengan beberapa aturan sekaligus, koin, dan menu. Kode acuan di `acuan/jalan-raya/`: aturan di `Domain/`, layar di `Presentation/` dan `UI/`.
 
 Isi: [Aturan yang bertemu](#aturan-yang-bertemu) · [Satu peringatan](#satu-peringatan-saja) · [Peluang](#peluang-dan-nilai-harapan) · [Koin dan garasi](#koin-dan-garasi) · [Pencapaian dan misi harian](#pencapaian-dan-misi-harian) · [Simpanan](#simpanan) · [HUD dan tombol](#hud-dan-tombol) · [Bahasa](#bahasa) · [Fitur online](#fitur-online) · [Arsitektur](#arsitektur)
 
 ## Aturan yang bertemu
 
-Pengguna meminta: "analisa flow game, pastikan tidak overlap aturan satu dan yang lain". Kerjakan sejak PRD: tulis semua aturan di baris dan kolom tabel, lalu jawab tiap pertemuan yang mungkin. Contoh lengkap ada di `~/mbg2/PRD.md`, "Kalau dua aturan bertemu".
+Pengguna meminta: "analisa flow game, pastikan tidak overlap aturan satu dan yang lain". Kerjakan sejak PRD: tulis semua aturan di baris dan kolom tabel, lalu jawab tiap pertemuan yang mungkin. Contoh lengkap ada di `acuan/prd/jalan-raya.md`, "Kalau dua aturan bertemu".
 
 Prinsip yang dipakai:
 1. **Satu kejadian dihukum satu kali.** Bensin tidak berkurang selama dikejar polisi, jadi tidak kena tilang dan derek sekaligus.
@@ -88,7 +88,7 @@ Urutan nilainya: bermain penuh tanpa akun dan tanpa sinyal lebih dulu, lalu peng
 - Semua lewat antarmuka (`IOnlineService`) dengan versi kosong. Tanpa berkas konfigurasi, tombolnya hilang dan build tetap jadi.
 - Masuk akun wajib disertai hapus akun. Yang dikirim ke server harus sama dengan formulir keamanan data.
 - Daftar level ada di dua sisi (game dan server); menambah level berarti mengubah keduanya.
-- Rancangan yang sudah jalan ada di `~/mbg2/ONLINE.md`. Kunci dan rahasianya tidak disalin ke proyek lain.
+- Rancangan yang sudah jalan ada di `acuan/prd/online.md`, kodenya di `acuan/jalan-raya/Data/Online/`. Kunci dan rahasia tidak disalin ke proyek lain.
 
 ## Arsitektur
 

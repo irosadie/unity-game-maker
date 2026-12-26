@@ -29,7 +29,7 @@ Rumus lompatan, tikungan, rem, dan penghalusan ada di [matematika.md](matematika
 - lintasan bisa diramal (untuk menaruh koin di busur lompatan yang benar-benar dilalui),
 - autopilot memainkan level apa pun untuk tes, foto, dan video.
 
-Semua angka rasa ada di ScriptableObject `Tuning`. Nilai final Sluncur ada di `~/game-sluncur/Assets/Sluncur/Settings/GlideTuning.asset`; yang terpenting: belok 68 derajat/dtk, respons kemudi 9, gravitasi 14, sudut menukik 48, mengayun naik 42, dorongan papan loncat 15, lompat ombak 6,5.
+Semua angka rasa ada di ScriptableObject `Tuning`. Nilai final Sluncur ada di `acuan/meluncur/Settings/GlideTuning.asset`; yang terpenting: belok 68 derajat/dtk, respons kemudi 9, gravitasi 14, sudut menukik 48, mengayun naik 42, dorongan papan loncat 15, lompat ombak 6,5.
 
 Beri kelonggaran waktu pada input (sekitar 0,15 detik) dan ingat lompatan yang ditekan sedikit terlalu awal (0,3 detik). Pemain merasa "jago", bukan "telat".
 
@@ -81,7 +81,7 @@ Kalau tes gagal karena keputusan baru pengguna (misalnya level jadi 3x lebih pan
 
 Salinan untuk jalan paralel: pertama `cp -c -R proyek salinan`, berikutnya `rsync -a --delete --exclude Library --exclude Temp --exclude Builds --exclude Logs proyek/ salinan/`. Hapus berkas hasil tes lama sebelum menjalankan; kalau kode gagal dikompilasi, hasil kemarin terbaca sebagai lulus.
 
-PlayMode dipakai untuk hal yang hanya ada di scene: fisika roda, tombol di layar, urutan adegan. Sopir otomatis mengisi antarmuka input yang sama dengan pemain. Contoh 40-an tes ada di `~/mbg2/Assets/_Project/Tests/PlayMode/PrototypeDriveTests.cs`.
+PlayMode dipakai untuk hal yang hanya ada di scene: fisika roda, tombol di layar, urutan adegan. Sopir otomatis mengisi antarmuka input yang sama dengan pemain. Contoh 40-an tes ada di `acuan/jalan-raya/Tests/PlayMode/PrototypeDriveTests.cs`.
 
 ## Membagi kerja
 
@@ -89,7 +89,7 @@ Hanya bila pengguna meminta agen paralel. Tulis dulu Core dan kontrak antar modu
 
 ## Peta kode acuan
 
-Di `~/game-sluncur/Assets/Sluncur/`:
+Di `acuan/meluncur/`:
 
 | Kebutuhan | Berkas |
 |---|---|
@@ -98,9 +98,9 @@ Di `~/game-sluncur/Assets/Sluncur/`:
 | Rintangan, papan, portal, koin hadiah | `Core/Course.cs`, `Core/RewardFish.cs`, `Gameplay/CourseView.cs`, `Gameplay/PickupField.cs` |
 | Autopilot, koin biasa | `Core/RoutePilot.cs` |
 | Satu jempol untuk menahan dan menggeser | `Core/GestureReader.cs` |
-| Bintang dan benjol saat terbentur | `Characters/MociView.Bonk.cs` |
-| Karakter dari rumus (SDF) tanpa aset luar | `Core/Art/SdfMesher.cs`, `Characters/Editor/Sculpt.cs`, `Characters/Editor/MociModel.cs` |
+| Bintang dan benjol saat terbentur | `Characters/TokohView.Bonk.cs` |
+| Karakter dari rumus (SDF) tanpa aset luar | `Core/Art/SdfMesher.cs`, `Characters/Editor/Sculpt.cs`, contoh pendek `Characters/Editor/ContohTokoh.cs` |
 | Simpanan aman, ekonomi, iklan/toko yang aman untuk rilis | `Meta/SaveStore.cs`, `Meta/Economy.cs`, `Meta/Monetization.cs` |
 | Layar dan komponen UI, dua bahasa | `UI/Kit.cs`, `UI/Widgets.cs`, `UI/Str.cs`, `UI/Screens/` |
-| Suara, musik berlapis, efek | `Feedback/`, dan pembuatnya `tools/audio/` |
-| Tes isi level | `Tests/EditMode/MissionSim.cs`, `MissionAudit.cs` |
+| Suara, musik berlapis, efek | `Feedback/`, dan pembuatnya `acuan/audio/` |
+| Tes isi level | `Tests/EditMode/MissionSim.cs`, `MissionAudit.cs`, contoh level `Core/Resources/Missions/` |

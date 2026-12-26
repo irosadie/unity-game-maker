@@ -1,0 +1,140 @@
+.menu { flex-grow: 1; }
+
+/* Under the pause button. */
+.menu__pause.menu__camera { top: 124px; }
+
+.menu__pause {
+    position: absolute;
+    top: 28px;
+    right: 36px;
+    width: 96px;
+    height: 84px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-width: 0;
+    border-radius: 18px;
+    background-color: var(--panel);
+}
+
+.start {
+    position: absolute;
+    left: 90px;
+    top: 0;
+    bottom: 0;
+    width: 760px;
+    justify-content: center;
+}
+
+.start__title { font-size: 116px; margin: 0; padding: 0; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55); }
+.start__text { margin: 0 0 24px 4px; padding: 0; font-size: 30px; color: white; white-space: normal; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75); }
+.start .button { margin: 8px 0 0 0; background-color: rgba(12, 16, 22, 0.70); }
+.start .button--main { background-color: var(--accent); }
+.start .choice--selected { background-color: var(--accent); }
+.start__hint { margin: 4px 0 6px 4px; padding: 0; font-size: 26px; color: rgba(255, 255, 255, 0.92); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); }
+.start__footer { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 32px; }
+.start__wallet { flex-direction: row; align-items: center; }
+.start .start__settings { margin: 0; height: 84px; font-size: 32px; }
+.start__coins { margin-left: 10px; font-size: 34px; color: white; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); }
+
+.shade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(6, 9, 14, 0.55);
+}
+
+.dialog {
+    width: 560px;
+    padding: 34px 48px;
+    border-radius: 28px;
+    background-color: rgba(12, 16, 22, 0.92);
+}
+
+.dialog__title { align-self: center; font-size: 60px; }
+.dialog--wide { width: 1080px; }
+/* Six weather buttons in one row, each with 32px or more beside its word. */
+.dialog--settings { width: 1240px; }
+.dialog__label { margin: 6px 0 0 4px; padding: 0; font-size: 32px; color: white; }
+.dialog__hint { margin: 0 0 10px 4px; padding: 0; font-size: 28px; color: rgba(255, 255, 255, 0.78); }
+.choices { flex-direction: row; }
+.choice { flex-grow: 1; flex-basis: 0; margin: 10px 6px; padding: 0; font-size: 32px; }
+.choice--selected, .choice--selected:hover { background-color: var(--accent); color: rgb(28, 22, 8); }
+.choice--small { margin: 10px 4px; font-size: 29px; }
+.choice--level { margin: 8px 4px; height: 76px; font-size: 30px; }
+.choice--level:disabled { opacity: 0.4; }
+/* The two rows of small buttons: 32px of air above and below, 16px between buttons. Each button keeps 8px on either
+   side and the row is pulled out by as much, so that its ends line up with the big buttons. The selectors have to be
+   stronger than ".start .button", which would otherwise take the side margins away. */
+.start__levels { margin: 32px -8px; }
+.start .start__levels .choice { margin: 0 8px; }
+.start__level { margin: 8px 0 0 4px; padding: 0; font-size: 40px; color: white; -unity-font-style: bold; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75); }
+
+.start__extras { margin: 26px -8px 0 -8px; }
+/* As wide as its words plus 32px on each side, then an equal share of what is left of the row. */
+.start .start__extras .choice { flex-basis: auto; margin: 0 8px; padding: 0 32px; height: 80px; font-size: 30px; }
+
+.side {
+    position: absolute;
+    left: 48px;
+    top: 0;
+    bottom: 0;
+    justify-content: center;
+}
+
+.side__panel { width: 800px; height: 92%; padding: 24px 32px; }
+.side__head { flex-direction: row; justify-content: space-between; align-items: center; }
+.side__list { flex-grow: 1; flex-shrink: 1; }
+.choice--tab { margin: 6px 3px; height: 72px; font-size: 28px; }
+/* Five words of different lengths: the same room beside each, not the same width. */
+.side__panel .choice--tab { flex-basis: auto; padding: 0 32px; }
+
+.dialog--full { width: 1720px; height: 92%; padding: 28px 36px; }
+.columns { flex-direction: row; flex-grow: 1; }
+.column { flex-grow: 1; flex-basis: 0; margin: 0 18px; }
+.spacer { flex-grow: 1; }
+.dialog__hint--wrap { white-space: normal; }
+
+.card {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 6px 0;
+    padding: 12px 18px;
+    border-radius: 18px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.card--selected { border-color: var(--accent); background-color: rgba(247, 184, 48, 0.14); }
+.card__words { flex-grow: 1; flex-shrink: 1; }
+.card__name { margin: 0; padding: 0; font-size: 32px; color: white; -unity-font-style: bold; white-space: normal; }
+.card__text { margin: 0 12px 0 0; padding: 0; font-size: 25px; color: rgba(255, 255, 255, 0.78); white-space: normal; }
+.card__button { width: 220px; height: 80px; margin: 0 0 0 12px; padding: 0; font-size: 29px; flex-shrink: 0; }
+.card__button:disabled { opacity: 0.55; }
+.card__side { align-items: flex-end; flex-shrink: 0; margin-left: 12px; }
+.card__progress { margin: 0; padding: 0; font-size: 30px; color: white; }
+.card__reward { margin: 0; padding: 0; font-size: 24px; color: var(--accent); }
+
+.rank__place { width: 56px; margin: 0; padding: 0; font-size: 34px; color: var(--accent); }
+.rank__name { flex-grow: 1; margin: 0; padding: 0; font-size: 32px; color: white; }
+.rank__time { width: 130px; margin: 0; padding: 0; font-size: 34px; color: white; -unity-text-align: middle-right; }
+
+.field { height: 84px; margin: 8px 0 14px 0; font-size: 38px; }
+.field > .unity-text-field__input {
+    padding: 0 22px;
+    border-width: 0;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: rgb(20, 24, 30);
+    -unity-text-align: middle-left;
+}
+
+.news { height: 92%; padding: 28px 40px; }
+.card--stacked { flex-direction: column; align-items: flex-start; }

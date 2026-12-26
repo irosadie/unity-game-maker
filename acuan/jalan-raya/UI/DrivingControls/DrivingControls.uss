@@ -1,0 +1,96 @@
+.controls {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 36px;
+}
+
+.controls__side {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.controls__stack { align-items: center; }
+
+.control {
+    width: 210px;
+    height: 210px;
+    margin: 0 12px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 105px;
+    border-width: 4px;
+    border-color: rgba(255, 255, 255, 0.35);
+    background-color: rgba(12, 16, 22, 0.42);
+    transition-property: scale;
+    transition-duration: 0.08s;
+}
+
+.control__icon { width: 104px; height: 104px; }
+.control__text { margin: 0; padding: 0; color: white; font-size: 30px; }
+
+.control--brake {
+    width: 180px;
+    height: 180px;
+    border-radius: 44px;
+    background-color: rgba(168, 38, 30, 0.55);
+}
+
+.control--gas {
+    width: 180px;
+    height: 250px;
+    border-radius: 44px;
+    background-color: rgba(28, 128, 66, 0.55);
+}
+
+.control--gas .control__icon { width: 140px; height: 140px; }
+
+.control--turbo {
+    flex-direction: row;
+    width: 180px;
+    height: 104px;
+    margin-bottom: 22px;
+    border-radius: 52px;
+    background-color: rgba(22, 84, 190, 0.65);
+}
+
+.control--horn {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 22px;
+    border-radius: 60px;
+    background-color: rgba(176, 118, 8, 0.65);
+}
+
+.control--pressed {
+    scale: 0.93;
+    border-color: white;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.wheel {
+    width: 360px;
+    height: 360px;
+}
+
+.wheel__art {
+    flex-grow: 1;
+    background-image: url("../Icons/Wheel.png");
+}
+
+.zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    justify-content: center;
+}
+
+.zone--left { left: 0; align-items: flex-start; }
+.zone--right { right: 0; align-items: flex-end; }
+.zone__icon { width: 120px; height: 120px; margin: 0 24px; opacity: 0.4; }
+
+/* A pressed half only lights up faintly; it must not shrink like a button. */
+.zone.control--pressed { scale: 1; background-color: rgba(255, 255, 255, 0.07); }
+.zone.control--pressed .zone__icon { opacity: 1; }

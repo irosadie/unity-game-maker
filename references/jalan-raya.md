@@ -1,6 +1,6 @@
 # Game mengemudi di jalan: mudah, menantang, bukan simulator
 
-Hasil dari Antar Ompreng (truk antar makanan, 5 level, Android mendatar, Unity 6.3, URP). Kode acuan: `~/mbg2/Assets/_Project/Scripts/` (bukan repo git, hanya baca). Untuk simulator dengan kopling, mesin mati, dan parkir, pakai [kendaraan.md](kendaraan.md). Rumus yang bertanda **R** ada di kerangka (`Core/Rumus.cs`, `Core/Footprint.cs`) beserta tesnya.
+Hasil dari Antar Ompreng (truk antar makanan, 5 level, Android mendatar, Unity 6.3, URP). Kode acuan: `acuan/jalan-raya/`. Untuk simulator dengan kopling, mesin mati, dan parkir, pakai [kendaraan.md](kendaraan.md). Rumus yang bertanda **R** ada di kerangka (`Core/Rumus.cs`, `Core/Footprint.cs`) beserta tesnya.
 
 Isi: [Yang diminta](#yang-diminta-pengguna) · [Setir](#setir-tidak-liar-tidak-kaku) · [Gas dan rem](#gas-dan-rem) · [Mode mudah](#mode-mudah) · [Bentuk jalan](#bentuk-jalan) · [Lalu lintas](#lalu-lintas-yang-tidak-saling-menembus) · [Lampu merah](#lampu-merah) · [Polisi](#polisi) · [Cuaca](#cuaca) · [Muatan dan bensin](#muatan-dan-bensin) · [Kamera](#kamera) · [Peta mini](#peta-mini) · [Level](#level) · [Tes](#tes) · [Peta kode](#peta-kode)
 
@@ -161,6 +161,8 @@ Aturan murni di EditMode; rasa mengemudi di PlayMode dengan sopir otomatis:
 Menguji setir dengan mengisi `linearVelocity` langsung tidak andal karena roda belum berputar. Percepat dulu lewat gas.
 
 ## Peta kode
+
+Di `acuan/jalan-raya/`:
 
 | Kebutuhan | Berkas |
 |---|---|

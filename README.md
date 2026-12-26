@@ -17,6 +17,7 @@ Lalu panggil `/unity-game-maker` di Claude Code.
 | `SKILL.md` | Alur utama, tahap kerja, pemeriksaan, batas |
 | `references/` | Keputusan final, PRD, gameplay, matematika, kendaraan, visual, model 3D, rilis, jebakan |
 | `scripts/` | Pembuat proyek, cek APK, cek mesh, kontras, lembar gambar, video promo |
+| `acuan/` | Kode, skrip Blender, skrip suara, dan PRD yang sudah pernah jalan; petanya di `acuan/PETA.md` |
 | `assets/template/` | Kerangka proyek Unity (kode, tes, alat build) |
 
-Skrip ditulis untuk macOS. Beberapa acuan di dokumen menunjuk proyek lokal pembuat skill yang tidak ikut di repo ini.
+Skrip ditulis untuk macOS. Semua acuan ada di dalam repo ini.

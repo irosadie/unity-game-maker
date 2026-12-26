@@ -1,6 +1,6 @@
 # Game motor dan peta bebas
 
-Hasil dari NARIK (simulator ojek online, Android mendatar, Unity 6.3, URP): naik motor di peta berbukit yang jalannya bercabang, terima order, jemput, antar, 3-7 menit sekali main. Kode acuan: `~/ojek-simulator/Narik/Assets/_Narik/` (bukan repo git, hanya baca; pengguna masih mengerjakannya). Setir tombol untuk mobil, polisi, dan cuaca ada di [jalan-raya.md](jalan-raya.md). Rumus bertanda **R** ada di kerangka (`Core/Rumus.cs`, `Core/RoadGraph.cs`) beserta tesnya.
+Hasil dari NARIK (simulator ojek online, Android mendatar, Unity 6.3, URP): naik motor di peta berbukit yang jalannya bercabang, terima order, jemput, antar, 3-7 menit sekali main. Kode acuan: `acuan/motor/`. Setir tombol untuk mobil, polisi, dan cuaca ada di [jalan-raya.md](jalan-raya.md). Rumus bertanda **R** ada di kerangka (`Core/Rumus.cs`, `Core/RoadGraph.cs`) beserta tesnya.
 
 Isi: [Yang diminta](#yang-diminta-pengguna) · [Gerak motor](#gerak-motor) · [Orang di atas motor](#orang-di-atas-motor) · [Dua kamera](#dua-kamera) · [Jaringan jalan dan GPS](#jaringan-jalan-dan-gps) · [Tanah berbukit](#tanah-berbukit) · [Lalu lintas](#lalu-lintas-di-jalan-bercabang) · [Sesi pas waktu](#sesi-yang-pasti-pas-waktunya) · [Kejadian](#kejadian-acak-yang-adil) · [Uang](#uang-tanpa-jalan-buntu) · [Bot](#bot-dan-skenario) · [Peta kode](#peta-kode)
 
@@ -86,7 +86,7 @@ Tinggi tanah mengikuti jalan, bukan sebaliknya:
 
 Fungsi validasi dijalankan tiap kali peta dibangun: tanjakan paling curam 17,5 %, jari-jari tikungan minimal 8 m, jarak ke penjual bensin, dan **semua tujuan tetap terhubung saat satu ruas mana pun ditutup**. Yang terakhir itu yang membuat longsor aman dari jalan buntu. Target 200 m ke penjual bensin belum tercapai (terjauh 338 m).
 
-Bahan tanah memakai shader sendiri (`Shaders/NarikGround.shader`: satu peta campuran + empat warna) karena shader Terrain bawaan URP tampil **putih** di OpenGL ES pada emulator.
+Bahan tanah memakai shader sendiri (`Shaders/AcuanGround.shader`: satu peta campuran + empat warna) karena shader Terrain bawaan URP tampil **putih** di OpenGL ES pada emulator.
 
 ## Lalu lintas di jalan bercabang
 
@@ -112,7 +112,7 @@ Hitungan menunggu harus **berkurang pelan** ketika mobil bergerak sedikit, bukan
 - Order baru berhenti ditawarkan di detik 225. Batas keras 379, ditambah layar pembuka dan hasil 41 detik = 7 menit.
 - Panjang rute paling jauh = `(379 - waktu - 60) × laju rata-rata × 0,8`. Di bawah 170 m tidak ada tawaran lagi.
 - Batas antar = `(panjang / laju × 1,25 + 14) × kesabaran pelanggan`. Laju diambil dari rata-rata pemain, bukan angka tetap.
-- Hitung sebarannya dengan simulasi kecil sebelum menulis game (`~/ojek-simulator/tools/sim_keseimbangan.py`, 20 ribu sesi per peta). Hasilnya 4:26 sampai 6:38. Permainan bot sungguhan 3:45-5:26 di luar layar pembuka dan hasil.
+- Hitung sebarannya dengan simulasi kecil sebelum menulis game (`acuan/motor/tools/sim_keseimbangan.py`, 20 ribu sesi per peta). Hasilnya 4:26 sampai 6:38. Permainan bot sungguhan 3:45-5:26 di luar layar pembuka dan hasil.
 
 Simpanan sesi: waktu dan uang shift disimpan, order yang sedang diantar tidak. Lebih baik simpan juga ordernya, karena pemain HP sering terpotong telepon.
 
@@ -142,6 +142,8 @@ Dijadwalkan di awal sesi oleh fungsi murni (`IncidentDirector`), bukan dadu tiap
 
 ## Peta kode
 
+Di `acuan/motor/`:
+
 | Kebutuhan | Berkas |
 |---|---|
 | Motor | `Scripts/Game/Bike.cs`, tes `Tests/BikeTests.cs` |
@@ -154,4 +156,5 @@ Dijadwalkan di awal sesi oleh fungsi murni (`IncidentDirector`), bukan dadu tiap
 | Badai, siang-malam | `Scripts/Game/Weather.cs` |
 | Suara dari kode tanpa berkas | `Scripts/Game/Sfx.cs` |
 | Perlengkapan rider, detail motor | `Editor/RiderGearBaker.cs`, `Editor/AssetBaker.Motor.cs` |
-| PRD, simulasi | `docs/PRD.md`, `tools/sim_keseimbangan.py` |
+| Simulasi keseimbangan, katalog dan lisensi aset | `tools/sim_keseimbangan.py`, `ASET.md`, `LISENSI.md` |
+| PRD | `acuan/prd/sesi-dan-ekonomi.md` |
