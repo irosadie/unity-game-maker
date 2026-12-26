@@ -20,7 +20,7 @@ The Ruang Kemudi car: body 117 thousand and cabin 88 thousand triangles. That ru
 **In Blender**, 10 seconds per model:
 ```
 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --disable-autoexec \
-  -P ~/.claude/skills/unity-game-maker/scripts/check_mesh.py -- Model.fbx Captures/mesh [--from x,y,z] [--hide Name]
+  -P ~/.agents/skills/unity-game-maker/scripts/check_mesh.py -- Model.fbx Captures/mesh [--from x,y,z] [--hide Name]
 ```
 Flat colour without lighting. Bright magenta = a hole in Unity (only the back side is there). It prints the number of hole pixels, islands of 1-2 faces, and open edges. `--from` looks from the inside. Open edges are not always wrong; hole pixels in a place the player sees always are. A one-pixel line at the joint of two objects is usually fine when its partner is in another file.
 

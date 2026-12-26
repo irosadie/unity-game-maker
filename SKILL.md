@@ -54,7 +54,7 @@ If the user only asked for a PRD, stop here and list the open decisions. If the 
 
 ### 2. A skeleton that runs
 ```
-~/.claude/skills/unity-game-maker/scripts/create_project.sh FOLDER Namespace "Game Title" com.name.game [portrait|landscape]
+~/.agents/skills/unity-game-maker/scripts/create_project.sh FOLDER Namespace "Game Title" com.name.game [portrait|landscape]
 cd FOLDER && tools/unity.sh setup && tools/unity.sh test && tools/unity.sh mac && tools/unity.sh shot Captures/first --times 1,4,8
 ```
 The result is a grey-box game that is already playable: a winding path, turn assist, boost, autopilot, tests and a recorder. The recorder and autopilot exist from day one because every later check depends on them; without them you are guessing at what the screen looks like. This skeleton suits games that move forward. For other genres keep the module split, `tools/`, `Editor/` and `CaptureTool`, and replace `Motor`, `Level` and `Autopilot`.
@@ -101,7 +101,7 @@ tools/unity.sh test &                            # may run alongside captures, b
 tools/unity.sh shot Captures/x/a --level w1_01 --from 800 --times 1,3 &
 tools/unity.sh shot Captures/x/b --level w1_01 --cam 0,30,760,0,30 --times 1 &
 wait
-swift ~/.claude/skills/unity-game-maker/scripts/contact_sheet.swift Captures/x/all.png Captures/x/a/*.png Captures/x/b/*.png
+swift ~/.agents/skills/unity-game-maker/scripts/contact_sheet.swift Captures/x/all.png Captures/x/a/*.png Captures/x/b/*.png
 ```
 
 - Open the contact sheet. Code that compiles does not mean the picture is right.

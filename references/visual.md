@@ -58,7 +58,7 @@ The rules on when and how much are in final-decisions.md. Technically: take `_Ca
 
 The approved post-processing (already installed by `ProjectSetup` in the skeleton): ACES, contrast +22, saturation +22, exposure +0.28, bloom 0.3-0.5, vignette 0.2. Those values were tuned for Sluncur's light; measure again in a new game. For realistic worlds the numbers are far calmer, see [Realistic worlds](#realistic-worlds).
 
-`swift ~/.claude/skills/unity-game-maker/scripts/contrast.swift photo.png` gives the numbers. The results the user approved:
+`swift ~/.agents/skills/unity-game-maker/scripts/contrast.swift photo.png` gives the numbers. The results the user approved:
 
 | Measure | Guide |
 |---|---|
