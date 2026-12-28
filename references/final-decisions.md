@@ -128,6 +128,10 @@ From NARIK. Numbers and formulas are in motorbike-and-city.md.
 
 - **The art style is asked for or read from the request at the start**, because two games had different answers: soft cartoon characters in Sluncur, real people in Antar Ompreng. When the user says "realistic", do not use cartoon characters.
 - **Do not ask the user to judge a game from grey boxes.** Grey boxes are for your own checks. What the user sees already looks like something, even if it is only one stretch.
+- **Detailed assets.** Photo textures with normal and roughness maps, light through leaves and cloth, wet floors that reflect, the same texture density everywhere. The 22 techniques, their cost and their proof are in visual-techniques.md.
+- **Graphics quality in Settings: Auto (default), Low, Medium, High, XHigh.** Tiers change the picture, never the rules.
+- **Folders, code and assets are named in English.** Text for the player stays in two languages.
+- **Nothing is called proven without evidence**: before/after pictures from the same camera, a video for movement, measured fps.
 - **Silent while checking.** Captures, tests and the emulator make no sound on the Mac. How to do it is in devices.md.
 - Game rules must not collide, and warnings appear one at a time (rules-and-screens.md).
 - Coins have a use from the moment they exist. The first play does not unlock many achievements at once.
@@ -143,6 +147,9 @@ From NARIK. Numbers and formulas are in motorbike-and-city.md.
 - When finished, install the latest APK on the emulator without being asked, as long as they are not playing.
 - Promo video: use the prettiest world, 9:16 portrait, and a satisfying combo number. See release.md.
 - The user often accepts advice that comes with a reason and a picture ("I'll follow your suggestion"), so give a clear recommendation, not a list of options without an opinion.
+- Before the code of a new game: a plan table of the visual techniques, then wait for approval. A technique the engine or Android does not support gets the nearest replacement straight away (table in visual-techniques.md), named in the plan with what it lacks; never swapped or skipped silently, and no separate question about it.
+- **The engine provides it, the numbers are still checked.** Graphics values are compared in code with calculated ones (`tools/unity.sh audit`, math-audit.md). An audit the user asks for only checks and reports; corrections wait for approval.
+- One step at a time (gameplay and camera, materials, light, reflections, motion, camera and colour, optimisation). No next step while the current one has errors.
 - Commit and push after the user says it is good.
 
 ## Not decided yet

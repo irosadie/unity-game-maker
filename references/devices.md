@@ -18,6 +18,9 @@ The Editor uses the same save as the user. For testing, switch to a copy and the
 - OpenGL ES 3 is the first choice because Vulkan once stopped at a dark screen on the emulator. Whether that happens on phones is not known. If it still stops (seen on Android 17, `UnityGfxDeviceW` using 100 % CPU), build a test APK with OpenGL ES only and let the store build choose by itself.
 - Vulkan also once hung for minutes on an Android 14 emulator while opening ASTC textures (NARIK, seen inside the driver). With OpenGL ES the same game ran at once. Open the APK **without extra arguments** before handing it over: a test with `-force-gles31` proves nothing for the user.
 - "App isn't responding" on first launch is usually an emulator without `-gpu host`, not the game.
+- **0.5 fps and "isn't responding" with `SwiftShader` in the log** (`SystemInfo.graphicsDeviceVersion`): this emulator draws with the processor. Its pictures count, its speed does not. The first start also covers the game with "Viewing full screen"; close that before taking pictures.
+- Look at the Mac's load first (`uptime`). With several emulators and a Unity build at once an emulator stops answering; then wait or shut down your own.
+- A locked emulator is not yours to unlock: make a new AVD.
 - `adb` disconnects by itself: `adb start-server`, repeat, and make sure the install prints "Success".
 
 ### Silent
@@ -50,6 +53,8 @@ An emulator proves the game runs, not that it runs smoothly. The user has no And
 4. Ask the user to judge what cannot be measured: control feel, vibration, sound, and whether thumbs cover the character.
 
 60 fps means 16.7 milliseconds per frame, 30 fps means 33.3. Compare milliseconds, not fps: dropping from 60 to 50 fps is only 3.3 milliseconds, from 30 to 25 already 6.7. Look at the worst frames (99th percentile) too, not the average.
+
+The debug panel (F1 or a four-finger tap in a test build) shows fps, the slowest 1 %, the tier, and switches off one technique at a time to find the heavy one. Write the results into the tiers in `EffectSettings` and into `CHECKLIST.md`.
 
 If it is heavy, reduce in this order: render scale (0.85), MSAA 4x to 2x, shadow distance and cascades, density of distant plants. Texture resolution and character shapes go last because they show the most.
 

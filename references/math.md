@@ -176,6 +176,8 @@ Compute these every time a number changes, before playing:
 
 ## Checking formulas
 
+Graphics values (texture density, reflections, blur, shadows, colour space, 30 against 120 fps) have their own auditor: [math-audit.md](math-audit.md).
+
 Formulas that look right often have a wrong sign or unit. For every new formula:
 1. **Units** on the left and right match. `v²/a` must be metres.
 2. **Edge cases**: zero, straight, still, very large, and the opposite direction (left/right, forward/reverse).

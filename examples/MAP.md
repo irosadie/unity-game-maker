@@ -10,6 +10,7 @@ Code, scripts and PRDs that have been used for real, copied and cleaned so this 
 | `simulator/` | serious driving: engine, clutch, parking, traffic, mirrors, instructor | vehicles.md |
 | `road/` | relaxed driving: easy mode, police, weather, rice fields, garage, daily quests, MVVM + UI Toolkit, online | road-driving.md, rules-and-screens.md |
 | `motorbike/` | motorbike on a branching map: GPS, orders, random events, bot, balance simulation | motorbike-and-city.md |
+| `techniques/` | reflections, fire from pictures, projected mural, backdrops, HDRI sky, light baking, shade baked into models placed while playing, and one courtyard that uses them all | visual-techniques.md |
 | `blender/vehicles/` | arranging, simplifying and baking models of cars, cabins, people and the HUD | 3d-models.md |
 | `blender/world/` | cars, buildings, nature and people; `kit.py` is the library, `fetch.py` downloads from Poly Haven | visual.md |
 | `audio/` | music and sound effects from formulas; start at `make.py` | SKILL.md stage 5 |
@@ -20,6 +21,7 @@ Code, scripts and PRDs that have been used for real, copied and cleaned so this 
 - Each C# folder compiles as one unit in Unity 6000.3, and all its shaders import cleanly. That does not mean it can be played right away: scenes, prefabs, models, textures, sounds and fonts are not included.
 - Packages beyond the skeleton: `motorbike/Editor/AssetBaker*.cs` uses glTFast (`com.unity.cloud.gltfast`) and UnityMeshSimplifier (MIT).
 - `gliding/Gameplay/Resources/ExampleTargetRing.shader` includes `Assets/Example/World/Shaders/ExampleWorld.hlsl` by full path; adjust it after moving. `Sculpt.cs` also writes its results to `Assets/Example/Characters/`.
+- `techniques/` builds on the skeleton (`Core/Effects.cs`, `GraphicsDirector`, `Surface.shader`), so it needs a project made with `create_project.sh`. To see it: copy the folder to `Assets/Game/Techniques`, replace `Example`, run `python3 make_assets.py Assets/Game/Courtyard`, `tools/unity.sh setup`, `tools/unity.sh method Example.Techniques.EditorTools.CourtyardBuilder.Build`, `tools/unity.sh mac`, `tools/unity.sh shot Captures/yard --scene Courtyard --times 1,3.5,6.5,9.5`.
 - The `blender/vehicles/` scripts read the project folder from the `PROJECT` variable (default: the current folder). Keys such as `open_blend("538a771b")` point to BlenderKit models that are not included; use them as an example of the steps, not to run as they are. The `blender/world/` scripts assume they sit one level below the project folder.
 - Server addresses, application IDs and product IDs here are samples. Keys and secrets have never been in this folder; do not add any.
 - The original character models are not included. `gliding/Characters/Editor/ExampleCharacter.cs` shows how to make one: a simple round creature with five bones. Animating it needs the bone names that `HeroView.Motion.cs` asks for.

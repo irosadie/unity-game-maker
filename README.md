@@ -2,6 +2,10 @@
 
 A skill for coding agents (Codex, Antigravity, OpenCode, Claude Code and others) that builds Unity 6 mobile games from zero to upload-ready: PRD, project skeleton, motion, levels, visuals, CC0 assets, effects, tests, automatic screenshots, emulator/phone, APK/AAB, promo video and Play Store release.
 
+It aims for detailed visuals: 22 techniques (photo textures, wet floors, light through leaves, reflections, baked light, bloom and more) with a plan table first, a switch per technique, before/after proof, and graphics quality from Low to XHigh with Auto as the default. A read-only auditor compares 29 graphics values (texture density, shadows, reflections, blur, colour space, frame rate independence and more) with calculated ones and writes a report.
+
+It knows what Android cannot do. Techniques that Unity's mobile pipeline lacks get the nearest working replacement, named in the plan together with what it lacks: ray-traced reflections in wet floors, one true mirror surface, and shade baked into models that are placed while the game runs. The table is in [references/visual-techniques.md](references/visual-techniques.md#android-the-nearest-that-works). Frame rates have only been measured on a Mac so far, not on a phone.
+
 It carries the workflow, tested formulas and example code from four real games: a casual glider, a driving simulator, a relaxed delivery-truck game and a motorbike-taxi game.
 
 ## Install
@@ -75,9 +79,12 @@ To create only the project skeleton, without an agent:
 cd my-game
 tools/unity.sh setup && tools/unity.sh test && tools/unity.sh mac
 tools/unity.sh shot Captures/first --times 1,4,8
+tools/unity.sh compare Captures/fx/bloom Bloom --times 3   # off | on | difference
+tools/unity.sh audit                                        # check the graphics maths, read only
+tools/unity.sh measure                                      # frame times of every quality tier
 ```
 
-The result is a playable grey-box game with an autopilot, tests and a screenshot recorder.
+The result is a playable grey-box game with an autopilot, tests, a screenshot recorder, quality tiers and a debug panel (F1).
 
 ## Requirements
 
@@ -98,9 +105,9 @@ Tested with Unity 6000.3.30f1.
 | Folder | Contents |
 |---|---|
 | `SKILL.md` | Main workflow, stages, checks, limits |
-| `references/` | Final decisions, PRD, gameplay, math, vehicles, visuals, 3D models, release, pitfalls |
+| `references/` | Final decisions, PRD, gameplay, math, vehicles, visuals, visual techniques, maths audit, 3D models, release, pitfalls |
 | `scripts/` | Project creator, APK check, mesh check, contrast, contact sheet, promo video |
-| `examples/` | Code, Blender scripts, sound scripts and PRDs that have been used for real; the map is [examples/MAP.md](examples/MAP.md) |
+| `examples/` | Code, Blender scripts, sound scripts and PRDs that have been used for real, plus a tested courtyard scene for the visual techniques; the map is [examples/MAP.md](examples/MAP.md) |
 | `assets/template/` | Unity project skeleton (code, tests, build tools) |
 
 All example code lives inside this repo. The 3D models, textures and fonts of the original games are not included.

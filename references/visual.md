@@ -25,6 +25,8 @@ Characters may have a soft cartoon style; rocks, wood, ground and water are made
 
 For objects seen up close (cars, cabins, weapons) and for finding holes and fragments, read [3d-models.md](3d-models.md).
 
+The checks before an asset counts as finished (texture density, three layers of detail, full texture set) are in [visual-techniques.md](visual-techniques.md#asset-detail).
+
 No suitable CC0 asset? Make it in code, but give it curves, thickness, colour variation and a natural size. Capture it up close before calling it done.
 
 ## Plants and fields
@@ -56,7 +58,7 @@ The rules on when and how much are in final-decisions.md. Technically: take `_Ca
 
 ## Colour and contrast
 
-The approved post-processing (already installed by `ProjectSetup` in the skeleton): ACES, contrast +22, saturation +22, exposure +0.28, bloom 0.3-0.5, vignette 0.2. Those values were tuned for Sluncur's light; measure again in a new game. For realistic worlds the numbers are far calmer, see [Realistic worlds](#realistic-worlds).
+The approved post-processing (already in the skeleton; the numbers are in `Settings/EffectSettings.asset`): ACES, contrast +22, saturation +22, exposure +0.28, bloom 0.3-0.5, vignette 0.2. Those values were tuned for Sluncur's light; measure again in a new game. For realistic worlds the numbers are far calmer, see [Realistic worlds](#realistic-worlds).
 
 `swift ~/.agents/skills/unity-game-maker/scripts/contrast.swift photo.png` gives the numbers. The results the user approved:
 
@@ -77,7 +79,7 @@ From Antar Ompreng: village, rice fields, market, roads, vehicles and people. Al
 - **People**: Microsoft Rocketbox (MIT license; the license text ships along). Bodies and motions are separate, bones are matched by name, so one motion serves everyone (`people.py`, `examples/road/Editor/CharacterBuilder.cs`).
 - **The world is placed by code along the road** (`examples/road/Gameplay/World/`): land is divided into rice fields, village, groves, market. The mood changes every 200-300 m so it is not monotonous.
 - **Post-processing**: ACES, exposure +0.42, contrast +7, saturation -4, bloom 0.28 (threshold 1.15), vignette 0.16. Sluncur's contrast and saturation of +22 make a real world look like plastic.
-- **Mobile URP**: render scale 0.9, MSAA 4x, HDR, shadows 75 m with two 2048 cascades, no depth or opaque copy. Corner shadows (SSAO) are not used: too strong looks like soot on car bodies. When baking corner shadows into vertex colours, clamp the darkest to 0.22.
+- **Mobile URP** (before quality tiers existed; new games use the tiers in visual-techniques.md): render scale 0.9, MSAA 4x, HDR, shadows 75 m with two 2048 cascades, no depth or opaque copy. Corner shadows (SSAO) are not used: too strong looks like soot on car bodies. When baking corner shadows into vertex colours, clamp the darkest to 0.22.
 - **Import settings by file name** (`examples/road/Editor/ArtImporter.cs`): ASTC 6x6, normals 5x5, tiled textures 1024 on phones, leaves and hair with `mipMapsPreserveCoverage` at a threshold of 0.4 so they do not thin out in the distance.
 - **Weather and wetness** through global shader values. Changing materials one by one is slow and leaves residue in the Editor.
 - People in other cars, townspeople and signboards add more life than extra triangles.
@@ -86,7 +88,7 @@ Final sizes: characters 64 MB, vehicles 46, textures 45, nature 7.4; APK about 1
 
 ## Budget
 
-About 125-175 draw calls and 200-480 thousand triangles on screen. Shadows 130 m with two cascades, MSAA 4x. Ruang Kemudi uses 60 m and MSAA 2x because its cabin is seen up close; how to compute shadow fineness is in math.md. The Sluncur APK is 52 MB. Check the numbers with a logger such as `WorldStats` in `World/WorldFactory.cs`.
+About 125-175 draw calls and 200-480 thousand triangles on screen. Shadows 130 m with two cascades, MSAA 4x (the High tier). Ruang Kemudi uses 60 m and MSAA 2x because its cabin is seen up close; how to compute shadow fineness is in math.md. The Sluncur APK is 52 MB. Check the numbers with a logger such as `WorldStats` in `World/WorldFactory.cs`.
 
 ## Example code map
 

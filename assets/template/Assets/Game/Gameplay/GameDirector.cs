@@ -10,6 +10,12 @@ namespace __NS__.Gameplay
     {
         public static GameDirector Instance { get; private set; }
         public static bool Autoplay;
+        /// <summary>Input as a function of time since the level started, for the audit: the same input at any frame rate.</summary>
+        public static System.Func<float, ControlInput> Script;
+        float played;
+        public float Played => played;
+        /// <summary>Where the player is drawn: between the last two steps, so it moves smoothly at any frame rate.</summary>
+        public Vector3 Shown => Vector3.Lerp(before, Motor.State.position, carry / Motor.StepSize);
         public Tuning tuning;
         public Camera cam;
         public GameScreen Screen { get; private set; } = GameScreen.Boot;
@@ -24,7 +30,7 @@ namespace __NS__.Gameplay
         {
             if (stage != null) Destroy(stage.gameObject);
             var level = LevelCatalog.Get(id);
-            route = new Route(level); Motor = new Motor(route, tuning); pilot = new Autopilot(route); carry = 0f;
+            route = new Route(level); Motor = new Motor(route, tuning); pilot = new Autopilot(route); carry = played = 0f;
             Motor.Boosted += GameEvents.RaiseBoosted;
             Motor.Finished += () => { SetScreen(GameScreen.Results); GameEvents.RaiseLevelFinished(); };
             stage = new GameObject("Stage").transform;
@@ -46,8 +52,8 @@ namespace __NS__.Gameplay
         void Update()
         {
             if (Screen != GameScreen.Playing) return;
-            var input = Autoplay ? pilot.Decide(Motor.State) : ReadInput();
-            carry += Mathf.Min(Time.deltaTime, 0.1f);
+            var input = Script != null ? Script(played) : Autoplay ? pilot.Decide(Motor.State) : ReadInput();
+            carry += Mathf.Min(Time.deltaTime, 0.1f); played += Time.deltaTime;
             while (carry >= Motor.StepSize) { before = Motor.State.position; Motor.Step(input, Motor.StepSize); carry -= Motor.StepSize; }
         }
 
@@ -55,7 +61,7 @@ namespace __NS__.Gameplay
         {
             if (Motor == null || body == null) return;
             var s = Motor.State;
-            body.SetPositionAndRotation(Vector3.Lerp(before, s.position, carry / Motor.StepSize) + Vector3.up, Quaternion.Euler(0f, s.yaw, s.bank));
+            body.SetPositionAndRotation(Shown + Vector3.up, Quaternion.Euler(0f, s.yaw, s.bank));
             float follow = 1f - Mathf.Exp(-7f * Time.deltaTime);
             cam.transform.position = Vector3.Lerp(cam.transform.position, CameraSpot(), follow);
             cam.transform.rotation = Quaternion.Slerp(cam.transform.rotation, CameraAim(), follow);
@@ -90,7 +96,7 @@ namespace __NS__.Gameplay
         // ---------- grey box ----------
         void BuildGreybox()
         {
-            var shader = Resources.Load<Shader>("Greybox");
+            var shader = Resources.Load<Shader>("Surface");
             Material Mat(Color c) { var m = new Material(shader); m.SetColor("_BaseColor", c); return m; }
             var v = new List<Vector3>(); var t = new List<int>();
             for (float z = -40f; z <= route.Length + 80f; z += 4f)

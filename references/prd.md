@@ -21,10 +21,10 @@ The goal is one document that can be worked from directly. Write it in the user'
 8. **Levels and missions**: types, structure, scoring
 9. **Characters**: personality, list of animations, view from behind
 10. **Satisfaction** (table below)
-11. **World and visual direction**
+11. **World and visual direction**, with the technique plan (technique, where, engine feature, cost, tier, risk) from visual-techniques.md
 12. **Progress and economy**
 13. **Monetization**: rewarded ads the player chooses, costume packs whose contents are visible. No paid loot boxes, fake countdowns, disguised close buttons, or ads in the first session
-14. **Screen flow**, the first 60 seconds, accessibility
+14. **Screen flow**, the first 60 seconds, settings (graphics quality with Auto as default), accessibility
 15. **Functional requirements**: P0 / P1 / P2, every row testable
 16. **Technical requirements**: performance budget and store compliance (check the latest rules on the web, not from memory)
 17. **When two rules meet**: a table of every possible meeting, each row becomes a test (rules-and-screens.md). Required as soon as more than three rules can be active at once

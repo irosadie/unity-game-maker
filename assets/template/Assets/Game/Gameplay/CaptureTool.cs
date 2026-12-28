@@ -15,6 +15,11 @@ namespace __NS__.Gameplay
     ///   --fps 60 --seconds 20 [--jpg] [--audio]                      video frames (audio.f32 = stereo float)
     /// No speaker output unless --audio is requested; --silent mutes a normal play session.
     /// Every photo is also checked for overlapping text, which is logged as "CAPTURE OVERLAP".
+    ///   --quality low|medium|high|xhigh                              picture tier, High when not given; Auto never runs in captures
+    ///   --off 12,Bloom                                             switches techniques off, for before/after pictures (numbers as in CHECKLIST.md)
+    ///   --measure 20                                                 no pictures: plays on the real clock without a frame cap and logs "FPS"
+    ///   --scene NAME                                                 another scene of the build, for example a photo booth; it needs no GameDirector
+    ///   --panel                                                      opens the debug panel
     ///   --no-hud                                                     without buttons and text
     ///   --cam side,height,z,heading,pitch                            fixed camera, side is measured from the route center
     /// </summary>
@@ -27,17 +32,27 @@ namespace __NS__.Gameplay
         static void Install()
         {
             string dir = Arg("--capture");
+            try
+            {
+                if (Arg("--quality") != null) GraphicsDirector.Forced = (QualityTier)Enum.Parse(typeof(QualityTier), Arg("--quality"), true);
+                else if (dir != null) GraphicsDirector.Forced = QualityTier.High;
+                foreach (string name in (Arg("--off") ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) Effects.Set(Effects.Parse(name), false);
+            }
+            catch (ArgumentException e) { Debug.Log("CAPTURE ERROR " + e.Message); Application.Quit(1); return; } // a typo must not look like proof
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            EffectsPanel.Open = Has("--panel");
+#endif
             muted = Has("--silent") || dir != null && !Has("--audio");
             if (muted) AudioListener.volume = 0f;
             if (dir == null) { if (Has("--autoplay")) GameDirector.Autoplay = true; return; }
-            GameDirector.Autoplay = true; Time.captureFramerate = 60;
+            GameDirector.Autoplay = true; if (Arg("--measure") == null) Time.captureFramerate = 60;
             var tool = new GameObject("CaptureTool").AddComponent<CaptureTool>(); DontDestroyOnLoad(tool.gameObject);
             tool.dir = dir; Directory.CreateDirectory(dir);
         }
 
         static string[] Args => Environment.GetCommandLineArgs();
         static bool Has(string n) => Args.Contains(n);
-        static string Arg(string n) { int i = Array.IndexOf(Args, n); return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null; }
+        internal static string Arg(string n) { int i = Array.IndexOf(Args, n); return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null; }
         static float Number(string s) => float.Parse(s, CultureInfo.InvariantCulture);
 
         void Update()
@@ -57,14 +72,17 @@ namespace __NS__.Gameplay
 
         IEnumerator Start()
         {
-            while (GameDirector.Instance == null || GameDirector.Instance.Screen == GameScreen.Boot) yield return null;
+            if (Arg("--scene") != null) { yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(Arg("--scene")); yield return null; }
+            else while (GameDirector.Instance == null || GameDirector.Instance.Screen == GameScreen.Boot) yield return null;
             var game = GameDirector.Instance;
+            if (game == null) { yield return Arg("--measure") != null ? Measure() : Photos(null); Debug.Log("CAPTURE DONE"); Application.Quit(); yield break; }
             if (Arg("--level") != null) game.StartLevel(Arg("--level"));
             yield return null;
             if (Arg("--from") != null) { game.FastForward(Number(Arg("--from"))); yield return null; }
             var route = new Route(LevelCatalog.Get(Arg("--level") ?? LevelCatalog.All[0].id));
             if (Arg("--cam") != null) StartCoroutine(FixedCamera(route, Array.ConvertAll(Arg("--cam").Split(','), Number)));
 
+            if (Arg("--measure") != null) { yield return Measure(); Debug.Log("CAPTURE DONE"); Application.Quit(); yield break; }
             float t0 = Time.time;
             if (Arg("--fps") != null)
             {
@@ -75,13 +93,30 @@ namespace __NS__.Gameplay
                 for (int f = 0; Time.time - t0 < seconds; f++) { if (f % step == 0) yield return Shot($"f{f / step:00000}"); else yield return null; }
                 if (audio != null) { AudioRenderer.Stop(); audio.Dispose(); audio = null; }
             }
-            else foreach (var part in (Arg("--times") ?? "1,4,8").Split(','))
+            else yield return Photos(game);
+            Debug.Log("CAPTURE DONE"); Application.Quit();
+        }
+
+        IEnumerator Photos(GameDirector game)
+        {
+            float t0 = Time.time;
+            foreach (var part in (Arg("--times") ?? "1,4,8").Split(','))
             {
                 float at = Number(part); while (Time.time - t0 < at) yield return null;
-                var s = game.Motor.State; Debug.Log(string.Format(CultureInfo.InvariantCulture, "CAPTURE t={0} z={1:0} v={2:0.0} screen={3}", at, s.position.z, s.speed, game.Screen));
+                if (game != null) { var s = game.Motor.State; Debug.Log(string.Format(CultureInfo.InvariantCulture, "CAPTURE t={0} z={1:0} v={2:0.0} screen={3}", at, s.position.z, s.speed, game.Screen)); }
                 yield return Shot($"t{at:000.0}");
             }
-            Debug.Log("CAPTURE DONE"); Application.Quit();
+        }
+
+        /// <summary>Measured, not estimated: real clock, no cap, first two seconds ignored. Only says something about the machine it ran on.</summary>
+        IEnumerator Measure()
+        {
+            Application.targetFrameRate = -1; QualitySettings.vSyncCount = 0; float seconds = Number(Arg("--measure"));
+            yield return new WaitForSecondsRealtime(2f);
+            var stats = new FrameStats(200000); for (float end = Time.realtimeSinceStartup + seconds; Time.realtimeSinceStartup < end;) { yield return null; stats.Add(Time.unscaledDeltaTime * 1000f); }
+            var r = stats.Read(); var g = GraphicsDirector.Instance;
+            Debug.Log(string.Format(CultureInfo.InvariantCulture, "FPS quality={0} average={1:0.0} fps ({2:0.00} ms) slowest-1%={3:0.00} ms worst={4:0.00} ms frames={5} size={6}x{7} device={8}",
+                g != null ? g.Active.ToString() : "?", 1000f / r.average, r.average, r.p99, r.worst, stats.Count, UnityEngine.Screen.width, UnityEngine.Screen.height, SystemInfo.graphicsDeviceName));
         }
 
         IEnumerator FixedCamera(Route route, float[] c)
