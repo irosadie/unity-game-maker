@@ -6,7 +6,7 @@ Contents: [Rules that meet](#rules-that-meet) · [One warning](#only-one-warning
 
 ## Rules that meet
 
-The user asked: "analyse the game flow, make sure no rule overlaps another". Do it from the PRD on: write all rules in the rows and columns of a table, then answer every meeting that can happen. A complete sample is in `examples/prd/road-driving.md`, "When two rules meet".
+The user asked: "analyse the game flow, make sure no rule overlaps another". Do it from the PRD on: write all rules in the rows and columns of a table, then answer every meeting that can happen. The table to fill in is section 17 of `examples/prd/template.md`, "When two rules meet".
 
 The principles used:
 1. **One event is punished once.** Fuel does not drop during a police chase, so nobody gets a ticket and a tow at the same time.

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Example.Core
 {
-    /// <summary>All balance numbers. Reference: examples/prd/timed-sessions-and-economy.md chapters 5, 7, 12, 13, 14.</summary>
+    /// <summary>All balance numbers.</summary>
     public static class Balance
     {
         // Session length (shift seconds)
