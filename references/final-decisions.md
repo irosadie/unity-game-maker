@@ -131,6 +131,7 @@ From motorbike work. Numbers and formulas are in motorbike-and-city.md.
 - **Detailed assets.** Photo textures with normal and roughness maps, light through leaves and cloth, wet floors that reflect, the same texture density everywhere. The 22 techniques, their cost and their proof are in visual-techniques.md.
 - **Graphics quality in Settings: Auto (default), Low, Medium, High, XHigh.** Tiers change the picture, never the rules.
 - **Folders, code and assets are named in English.** Text for the player stays in two languages.
+- **Every game draws less from the start**: frustum culling, level of detail, object pooling and baked light, with the flow and formulas in performance.md. They must not change the picture or the rules.
 - **Nothing is called proven without evidence**: before/after pictures from the same camera, a video for movement, measured fps.
 - **Silent while checking.** Captures, tests and the emulator make no sound on the Mac. How to do it is in devices.md.
 - Game rules must not collide, and warnings appear one at a time (rules-and-screens.md).

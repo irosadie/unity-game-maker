@@ -36,6 +36,9 @@ Shader "Game/Surface"
 
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+        #if defined(LOD_FADE_CROSSFADE)
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl"
+        #endif
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap); TEXTURE2D(_NormalMap); SAMPLER(sampler_NormalMap); TEXTURE2D(_ArmMap); SAMPLER(sampler_ArmMap); TEXTURE2D(_Mural); SAMPLER(sampler_Mural);
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST; half4 _BaseColor, _Emission, _Through; half _NormalScale, _Roughness, _Metal, _Wetness, _Cutoff; float _MetersPerTile, _PuddleSize, _Turn; float4x4 _ProjectorMatrix; float4 _ProjectorForward;
@@ -85,8 +88,11 @@ Shader "Game/Surface"
             c.rgb = lerp(c.rgb, SAMPLE_TEXTURE2D_LOD(_BaseMap, sampler_BaseMap, uv, 12).rgb, _Off_PhotoTexture); // off = its average colour
             return c * _BaseColor;
         }
-        void Cut(half alpha)
+        void Cut(half alpha, float4 position)
         {
+            #if defined(LOD_FADE_CROSSFADE)
+                LODFadeCrossFade(position); // only while an object changes to a simpler model
+            #endif
             #if defined(_ALPHATEST_ON)
                 clip(max(alpha, _Off_AlphaCutout) - _Cutoff);
             #endif
@@ -121,6 +127,7 @@ Shader "Game/Surface"
             #pragma multi_compile _ DIRLIGHTMAP_COMBINED
             #pragma multi_compile_fog
             #pragma multi_compile_instancing
+            #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
             #if defined(_SCREEN_REFLECTION)
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
@@ -167,7 +174,7 @@ Shader "Game/Surface"
             {
                 UNITY_SETUP_INSTANCE_ID(i);
                 half3 n = normalize(i.normal) * (front ? 1 : -1), t, b; float2 uv; Mapping(i, n, uv, t, b);
-                half4 photo = Photo(uv); Cut(photo.a);
+                half4 photo = Photo(uv); Cut(photo.a, i.position);
                 half3 arm = SAMPLE_TEXTURE2D(_ArmMap, sampler_ArmMap, uv).rgb; half3 view = GetWorldSpaceNormalizeViewDir(i.world);
                 
                 #if defined(_MODEL_AO)
@@ -224,6 +231,7 @@ Shader "Game/Surface"
             #pragma fragment ShadowFrag
             #pragma shader_feature_local_fragment _ALPHATEST_ON
             #pragma multi_compile_instancing
+            #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
             float3 _LightDirection, _LightPosition;
@@ -237,7 +245,7 @@ Shader "Game/Surface"
                 #endif
                 o.position = ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(o.world, o.normal, l))); return o;
             }
-            half4 ShadowFrag(Varyings i):SV_Target { Cut(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a * _BaseColor.a); return 0; }
+            half4 ShadowFrag(Varyings i):SV_Target { Cut(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a * _BaseColor.a, i.position); return 0; }
             ENDHLSL
         }
 
@@ -249,7 +257,8 @@ Shader "Game/Surface"
             #pragma fragment DepthFrag
             #pragma shader_feature_local_fragment _ALPHATEST_ON
             #pragma multi_compile_instancing
-            half4 DepthFrag(Varyings i):SV_Target { Cut(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a * _BaseColor.a); return i.position.z; }
+            #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
+            half4 DepthFrag(Varyings i):SV_Target { Cut(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a * _BaseColor.a, i.position); return i.position.z; }
             ENDHLSL
         }
 
@@ -262,7 +271,8 @@ Shader "Game/Surface"
             #pragma fragment NormalFrag
             #pragma shader_feature_local_fragment _ALPHATEST_ON
             #pragma multi_compile_instancing
-            half4 NormalFrag(Varyings i, bool front:SV_IsFrontFace):SV_Target { Cut(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a * _BaseColor.a); return half4(NormalizeNormalPerPixel(i.normal) * (front ? 1 : -1), 0); }
+            #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
+            half4 NormalFrag(Varyings i, bool front:SV_IsFrontFace):SV_Target { Cut(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a * _BaseColor.a, i.position); return half4(NormalizeNormalPerPixel(i.normal) * (front ? 1 : -1), 0); }
             ENDHLSL
         }
 

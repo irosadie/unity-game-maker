@@ -1,6 +1,6 @@
 {
   "name": "__NS__.Tests.EditMode", "rootNamespace": "__NS__.Tests",
-  "references": ["__NS__.Core", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "references": ["__NS__.Core", "__NS__.Gameplay", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
   "autoReferenced": true, "includePlatforms": ["Editor"], "overrideReferences": true,
   "precompiledReferences": ["nunit.framework.dll"], "defineConstraints": ["UNITY_INCLUDE_TESTS"]
 }

@@ -21,14 +21,14 @@ namespace __NS__.Gameplay
         public GameScreen Screen { get; private set; } = GameScreen.Boot;
         public Motor Motor { get; private set; }
         Route route; Autopilot pilot; Transform stage, body; float carry; Vector2 touchStart; bool touching;
-        Vector3 before;
+        Vector3 before; readonly List<Object> made = new List<Object>();
 
         void Awake() { Instance = this; Application.targetFrameRate = 60; }
         void Start() => StartLevel(LevelCatalog.All[0].id);
 
         public void StartLevel(string id)
         {
-            if (stage != null) Destroy(stage.gameObject);
+            if (stage != null) Destroy(stage.gameObject); foreach (var m in made) Destroy(m); made.Clear(); // meshes made in code are not removed with their object
             var level = LevelCatalog.Get(id);
             route = new Route(level); Motor = new Motor(route, tuning); pilot = new Autopilot(route); carry = played = 0f;
             Motor.Boosted += GameEvents.RaiseBoosted;
@@ -97,20 +97,24 @@ namespace __NS__.Gameplay
         void BuildGreybox()
         {
             var shader = Resources.Load<Shader>("Surface");
-            Material Mat(Color c) { var m = new Material(shader); m.SetColor("_BaseColor", c); return m; }
-            var v = new List<Vector3>(); var t = new List<int>();
-            for (float z = -40f; z <= route.Length + 80f; z += 4f)
+            Material Mat(Color c) { var m = new Material(shader); m.SetColor("_BaseColor", c); made.Add(m); return m; }
+            // In pieces: the camera can only leave out whole objects, so one long mesh would always be drawn from start to finish.
+            var ground = Mat(new Color(0.25f, 0.55f, 0.6f)); const float step = 4f, piece = 80f;
+            for (float start = -40f; start < route.Length + 80f; start += piece)
             {
-                float x = route.CenterX(z), w = route.HalfWidth(z); int q = v.Count;
-                v.Add(new Vector3(x - w, 0f, z)); v.Add(new Vector3(x + w, 0f, z));
-                if (q > 0) t.AddRange(new[] { q - 2, q, q - 1, q - 1, q, q + 1 });
+                var v = new List<Vector3>(); var t = new List<int>();
+                for (float z = start; z <= start + piece; z += step)
+                {
+                    float x = route.CenterX(z), w = route.HalfWidth(z); int q = v.Count;
+                    v.Add(new Vector3(x - w, 0f, z)); v.Add(new Vector3(x + w, 0f, z));
+                    if (q > 0) t.AddRange(new[] { q - 2, q, q - 1, q - 1, q, q + 1 });
+                }
+                var mesh = new Mesh(); mesh.SetVertices(v); mesh.SetTriangles(t, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds(); mesh.UploadMeshData(!Debug.isDebugBuild); // test builds keep it readable for the audit
+                var road = new GameObject("Route", typeof(MeshFilter), typeof(MeshRenderer)); road.transform.SetParent(stage);
+                road.GetComponent<MeshFilter>().sharedMesh = mesh; road.GetComponent<MeshRenderer>().sharedMaterial = ground; made.Add(mesh);
             }
-            var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 }; mesh.SetVertices(v); mesh.SetTriangles(t, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
-            var road = new GameObject("Route", typeof(MeshFilter), typeof(MeshRenderer)); road.transform.SetParent(stage);
-            road.GetComponent<MeshFilter>().sharedMesh = mesh; road.GetComponent<MeshRenderer>().sharedMaterial = Mat(new Color(0.25f, 0.55f, 0.6f));
-            var post = Mat(new Color(0.85f, 0.75f, 0.5f));
-            for (float z = 0f; z < route.Length; z += 25f)
-                foreach (float side in new[] { -1f, 1f }) Box(post, new Vector3(route.CenterX(z) + side * (route.HalfWidth(z) + 1f), 1f, z), new Vector3(0.6f, 2f, 0.6f));
+            var post = Mat(new Color(0.85f, 0.75f, 0.5f)); const float gap = 25f; var size = new Vector3(0.6f, 2f, 0.6f);
+            foreach (float side in new[] { -1f, 1f }) PathStream.Create(stage, "Posts", () => Box(post, Vector3.zero, size).gameObject, i => new Vector3(route.CenterX(i * gap) + side * (route.HalfWidth(i * gap) + 1f), 1f, i * gap), Mathf.CeilToInt(route.Length / gap), gap, cam.farClipPlane, 10f);
             body = new GameObject("Player").transform; body.SetParent(stage);
             Box(Mat(new Color(1f, 0.55f, 0.15f)), Vector3.zero, new Vector3(1.2f, 1.2f, 1.8f)).SetParent(body, false);
         }

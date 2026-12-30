@@ -62,6 +62,9 @@ Results: **OK**, **WRONG**, **UNVERIFIED** (could not be measured, with the reas
 | K4 | gamma > 0, no NaN, nothing negative | 0 pixels | profile; one graded frame in floats |
 | K5 | depth of field, motion blur, bloom before tone mapping | - | fixed order in URP; extra renderer features are named |
 | K6 | colour pictures sRGB; normal, roughness, AO linear | - | importers of every used texture |
+| P1 | at most 25 % of the triangles in objects longer than half the view; all vertices inside their bounds | - | every live mesh against the far plane |
+| P2 | a detail level changes at size x lodBias / (2 h tan(fov/2)); each level at most 70 % of the one before; nothing dense without levels | 2 % | a two-colour test object moved away until it changes; triangle counts; Mesh LOD must not be batching static |
+| P3 | 0 objects created while playing, at most 1 KB of managed memory per frame | - | counters over 6 s |
 | K7 | 1000 / 60 = 16.67 ms at most | - | CPU main, CPU render and GPU separately, with the device |
 
 K7 speaks about this Mac only, never about a phone. GPU time may be larger than the whole frame, because the GPU works on two frames at once.
@@ -93,7 +96,7 @@ Then stop and wait for approval.
 
 ## A game without the auditor
 
-Installing it changes the project, so work in a copy: `cp -cR GAME COPY` (instant on APFS; leave out nothing, `Library` saves the import). In the copy add `Core/GraphicsMath.cs`, `Core/Audit.cs`, `Gameplay/AuditRun.cs`, `Editor/MathAudit.cs` from `assets/template/Assets/Game/` and the `audit` part of `tools/unity.sh`, with the right namespace. `AuditRun` needs three things from the game: a scripted input, the time played, and the player's position; without `GraphicsDirector`, leave its lines out. What cannot be connected stays UNVERIFIED. Paths in the report are the same as in the original.
+Installing it changes the project, so work in a copy: `cp -cR GAME COPY` (instant on APFS; leave out nothing, `Library` saves the import). In the copy add `Core/GraphicsMath.cs`, `Core/Audit.cs`, `Gameplay/AuditRun.cs`, `Editor/MathAudit.cs` and what they use (`Core/DrawMath.cs`, `Gameplay/DrawFacts.cs`, `Detail.cs`, `RenderLoad.cs`, `ScenePool.cs`) from `assets/template/Assets/Game/` and the `audit` part of `tools/unity.sh`, with the right namespace. `AuditRun` needs three things from the game: a scripted input, the time played, and the player's position; without `GraphicsDirector`, leave its lines out. What cannot be connected stays UNVERIFIED. Paths in the report are the same as in the original.
 
 ## Adding a check
 
@@ -107,6 +110,6 @@ Installing it changes the project, so work in a copy: `cp -cR GAME COPY` (instan
 |---|---|
 | Formulas, targets, tolerances | `Core/GraphicsMath.cs`, tests in `GraphicsMathTests.cs` |
 | One measured value, interface for own systems | `Core/Audit.cs` |
-| Live half | `Gameplay/AuditRun.cs` (test builds only) |
+| Live half | `Gameplay/AuditRun.cs`, `Gameplay/DrawFacts.cs` for P1-P3 (test builds only) |
 | Editor half and report | `Editor/MathAudit.cs` |
 | Examples of `IAuditSource` | `GraphicsDirector.cs`; `PlanarReflection.cs`, `MuralProjector.cs`, `ParallaxLayers.cs` in `examples/techniques/` |

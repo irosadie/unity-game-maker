@@ -88,7 +88,7 @@ Final sizes: characters 64 MB, vehicles 46, textures 45, nature 7.4; APK about 1
 
 ## Budget
 
-About 125-175 draw calls and 200-480 thousand triangles on screen. Shadows 130 m with two cascades, MSAA 4x (the High tier). The simulator example uses 60 m and MSAA 2x because its cabin is seen up close; how to compute shadow fineness is in math.md. The gliding example's APK was 52 MB. Check the numbers with a logger such as `WorldStats` in `World/WorldFactory.cs`.
+About 125-175 draw calls and 200-480 thousand triangles on screen. Shadows 130 m with two cascades, MSAA 4x (the High tier). The simulator example uses 60 m and MSAA 2x because its cabin is seen up close; how to compute shadow fineness is in math.md. The gliding example's APK was 52 MB. Check the numbers with `tools/unity.sh cost`; how to get them down is in [performance.md](performance.md).
 
 ## Example code map
 

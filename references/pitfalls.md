@@ -5,6 +5,7 @@
 | Water turns into streaks or white bands after a few minutes | texture scrolling by `time * speed` with a different speed per point | scroll uniformly, store travel time in the uv. Add an argument such as `--clock 300` (adds to the shader's time) and capture at minutes 5 and 20 |
 | Code-made objects seem to float or have holes | reversed triangle order | check normals, capture up close |
 | Bloom and final colours are not active | the URP renderer's post-process data is empty | filled in `ProjectSetup` |
+| Baked lamps several times brighter than live ones | baked from the command line before the render pipeline existed, so Unity used its old light falloff | `LightBaker.WakePipeline` (examples/techniques) |
 | Magenta shaders or missing objects in the build | the shader is not referenced by an asset | put it in `Resources` |
 | Dark screen on the emulator | the Vulkan path | OpenGL ES 3 first |
 | Emulator at 2 fps | software rendering | `-gpu host` |

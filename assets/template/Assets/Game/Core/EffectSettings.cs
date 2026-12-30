@@ -19,8 +19,11 @@ namespace __NS__.Core
         [Tooltip("0 = off, 1 = gaussian, 2 = bokeh")] public int depthOfField;
         [Tooltip("0 = off, 1 = low, 2 = medium")] public int motionBlur;
         public int bloomIterations; public int textureMipLimit;
-        public float lodBias;
+        [Tooltip("LODGroup: higher = detailed models are kept longer. Also moves the distance at which a group hides its object")] public float lodBias;
+        [Tooltip("Mesh LOD, which ignores lodBias: higher = simpler models sooner")] public float meshLodThreshold;
         [Tooltip("Share of plants and particles that is drawn")] public float detailDensity;
+        /// <summary>Settings saved before this number existed hold 0; then Unity's default.</summary>
+        public float MeshLod => meshLodThreshold > 0f ? meshLodThreshold : 1f;
     }
 
     /// <summary>Every effect number in one place. After changing a tier run "tools/unity.sh setup": the pipeline assets are made from this file.</summary>
@@ -30,10 +33,10 @@ namespace __NS__.Core
         [Header("Quality tiers: Low, Medium, High, XHigh")]
         public TierSettings[] tiers =
         {
-            new TierSettings { renderScale = 0.7f, msaa = 1, shadowDistance = 40f, shadowResolution = 1024, shadowCascades = 1, softShadows = 0, bloomIterations = 3, textureMipLimit = 1, lodBias = 0.7f, detailDensity = 0.4f },
-            new TierSettings { renderScale = 0.85f, msaa = 2, shadowDistance = 75f, shadowResolution = 2048, shadowCascades = 2, softShadows = 1, planarSize = 256, depthOfField = 1, bloomIterations = 4, lodBias = 1f, detailDensity = 0.7f },
-            new TierSettings { renderScale = 1f, msaa = 4, shadowDistance = 130f, shadowResolution = 2048, shadowCascades = 2, softShadows = 2, ambientOcclusion = true, reflectionSteps = 24, planarSize = 512, depthOfField = 1, motionBlur = 1, bloomIterations = 6, lodBias = 1.4f, detailDensity = 1f },
-            new TierSettings { renderScale = 1f, msaa = 4, shadowDistance = 160f, shadowResolution = 4096, shadowCascades = 4, softShadows = 3, ambientOcclusion = true, reflectionSteps = 48, planarSize = 1024, depthOfField = 2, motionBlur = 2, bloomIterations = 7, lodBias = 2f, detailDensity = 1f },
+            new TierSettings { renderScale = 0.7f, msaa = 1, shadowDistance = 40f, shadowResolution = 1024, shadowCascades = 1, softShadows = 0, bloomIterations = 3, textureMipLimit = 1, lodBias = 0.7f, meshLodThreshold = 3f, detailDensity = 0.4f },
+            new TierSettings { renderScale = 0.85f, msaa = 2, shadowDistance = 75f, shadowResolution = 2048, shadowCascades = 2, softShadows = 1, planarSize = 256, depthOfField = 1, bloomIterations = 4, lodBias = 1f, meshLodThreshold = 1.5f, detailDensity = 0.7f },
+            new TierSettings { renderScale = 1f, msaa = 4, shadowDistance = 130f, shadowResolution = 2048, shadowCascades = 2, softShadows = 2, ambientOcclusion = true, reflectionSteps = 24, planarSize = 512, depthOfField = 1, motionBlur = 1, bloomIterations = 6, lodBias = 1.4f, meshLodThreshold = 1f, detailDensity = 1f },
+            new TierSettings { renderScale = 1f, msaa = 4, shadowDistance = 160f, shadowResolution = 4096, shadowCascades = 4, softShadows = 3, ambientOcclusion = true, reflectionSteps = 48, planarSize = 1024, depthOfField = 2, motionBlur = 2, bloomIterations = 7, lodBias = 2f, meshLodThreshold = 0.5f, detailDensity = 1f },
         };
         public int targetFps = 60;
 

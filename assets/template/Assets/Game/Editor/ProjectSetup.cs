@@ -15,6 +15,7 @@ namespace __NS__.EditorTools
     public static class ProjectSetup
     {
         const string Settings = "Assets/Game/Settings", ScenePath = "Assets/Game/Scenes/Game.unity";
+        const float FogDensity = 0.004f;
         static readonly bool Landscape = __WIDTH__ > __HEIGHT__;
         /// <summary>Put a 1024x1024 icon here and run setup. Without it the app uses the Unity logo.</summary>
         public const string IconPath = "Assets/Game/Icon.png";
@@ -80,7 +81,7 @@ namespace __NS__.EditorTools
             {
                 var t = fx.tiers[i]; string name = ((QualityTier)i).ToString(); var asset = Pipeline(name, t, fx); if (i == (int)QualityTier.High) GraphicsSettings.defaultRenderPipeline = asset;
                 var level = levels.GetArrayElementAtIndex(i); void Set(string field, object v) { var p = level.FindPropertyRelative(field); if (v is int n) p.intValue = n; else if (v is float f) p.floatValue = f; else p.stringValue = (string)v; }
-                Set("name", name); Set("vSyncCount", 0); Set("lodBias", t.lodBias); Set("globalTextureMipmapLimit", t.textureMipLimit); Set("anisotropicTextures", i == 0 ? 1 : 2); Set("skinWeights", i == 0 ? 2 : 4);
+                Set("name", name); Set("vSyncCount", 0); Set("lodBias", t.lodBias); Set("meshLodThreshold", t.MeshLod); Set("globalTextureMipmapLimit", t.textureMipLimit); Set("anisotropicTextures", i == 0 ? 1 : 2); Set("skinWeights", i == 0 ? 2 : 4);
                 level.FindPropertyRelative("customRenderPipeline").objectReferenceValue = asset; level.FindPropertyRelative("excludedTargetPlatforms").arraySize = 0;
             }
             q.FindProperty("m_CurrentQuality").intValue = (int)QualityTier.High; var defaults = q.FindProperty("m_PerPlatformDefaultQuality");
@@ -149,7 +150,7 @@ namespace __NS__.EditorTools
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var camGo = new GameObject("Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
-            var cam = camGo.GetComponent<Camera>(); cam.nearClipPlane = 0.2f; cam.farClipPlane = 1600f;
+            var cam = camGo.GetComponent<Camera>(); cam.nearClipPlane = 0.2f; cam.farClipPlane = DrawMath.FogEnd(FogDensity); // what fog has swallowed is not drawn
             cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.72f, 0.84f, 0.88f);
             camGo.AddComponent<UniversalAdditionalCameraData>().renderPostProcessing = true;
             var sun = new GameObject("Sun").AddComponent<Light>(); sun.type = LightType.Directional; sun.shadows = LightShadows.Soft; sun.transform.rotation = Quaternion.Euler(48f, 150f, 0f);
@@ -157,7 +158,7 @@ namespace __NS__.EditorTools
             AddGraphics(fx, volume, sun);
             var game = new GameObject("Game").AddComponent<GameDirector>(); game.tuning = tuning; game.cam = cam;
             RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(0.55f, 0.65f, 0.75f); RenderSettings.ambientEquatorColor = new Color(0.45f, 0.48f, 0.5f); RenderSettings.ambientGroundColor = new Color(0.3f, 0.28f, 0.25f);
-            RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = 0.004f; RenderSettings.fogColor = cam.backgroundColor;
+            RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = FogDensity; RenderSettings.fogColor = cam.backgroundColor;
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) }.Concat(EditorBuildSettings.scenes.Where(s => s.path != ScenePath && File.Exists(s.path))).ToArray(); // other scenes stay
         }

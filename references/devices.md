@@ -56,6 +56,6 @@ An emulator proves the game runs, not that it runs smoothly. The user has no And
 
 The debug panel (F1 or a four-finger tap in a test build) shows fps, the slowest 1 %, the tier, and switches off one technique at a time to find the heavy one. Write the results into the tiers in `EffectSettings` and into `CHECKLIST.md`.
 
-If it is heavy, reduce in this order: render scale (0.85), MSAA 4x to 2x, shadow distance and cascades, density of distant plants. Texture resolution and character shapes go last because they show the most.
+First find out what is heavy: `tools/unity.sh cost` and the table "From symptom to technique" in [performance.md](performance.md). Then, if the picture itself is too expensive, reduce in this order: render scale (0.85), MSAA 4x to 2x, shadow distance and cascades, density of distant plants. Texture resolution and character shapes go last because they show the most.
 
 The test APK uses a debug key and a package name ending in `.dev`, so it installs next to the Play Store version. Their progress is separate. Services tied to the package name (Firebase, sign-in, ads) must be registered for both names. Older projects without `.dev`: the test app must be removed first and its progress is lost, so tell the user.

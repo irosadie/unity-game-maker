@@ -55,10 +55,10 @@ namespace __NS__.Gameplay
             var systems = FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None).Where(p => p.isPlaying && p.main.loop && p.emission.enabled && p.emission.burstCount == 0 && p.emission.rateOverDistance.constantMax <= 0f && p.emission.rateOverTime.constantMax > 0f).ToArray(); var alive = new double[systems.Length];
             var feet = new List<(Transform bone, Animator body, FootSlide slide)>();
             foreach (var a in FindObjectsByType<Animator>(FindObjectsSortMode.None)) foreach (var t in a.GetComponentsInChildren<Transform>()) { string n = t.name.ToLowerInvariant(); if (n.EndsWith("foot") || n.EndsWith("foot.l") || n.EndsWith("foot.r") || n.EndsWith("foot_l") || n.EndsWith("foot_r")) feet.Add((t, a, new FootSlide())); }
-            var one = new FrameTiming[1]; double gpu = 0, main = 0, render = 0, frame = 0; int timed = 0, gpuTimed = 0, frames = 0;
+            var one = new FrameTiming[1]; using var load = new RenderLoad(); int late = ScenePool.MadeLate; double gpu = 0, main = 0, render = 0, frame = 0; int timed = 0, gpuTimed = 0, frames = 0;
             for (float end = Time.realtimeSinceStartup + Seconds; Time.realtimeSinceStartup < end;)
             {
-                FrameTimingManager.CaptureFrameTimings(); yield return null; frames++; frame += Time.unscaledDeltaTime * 1000.0;
+                FrameTimingManager.CaptureFrameTimings(); yield return null; frames++; load.Add(); frame += Time.unscaledDeltaTime * 1000.0;
                 if (FrameTimingManager.GetLatestTimings(1, one) > 0) { timed++; main += one[0].cpuMainThreadFrameTime; render += one[0].cpuRenderThreadFrameTime; if (one[0].gpuFrameTime > 0) { gpu += one[0].gpuFrameTime; gpuTimed++; } }
                 for (int i = 0; i < systems.Length; i++) if (systems[i] != null) alive[i] += systems[i].particleCount;
                 foreach (var f in feet) if (f.bone != null) f.slide.Add(f.bone.position, Mathf.Max(Time.deltaTime, 1e-4f));
@@ -74,6 +74,7 @@ namespace __NS__.Gameplay
             }
             foreach (var f in feet) if (f.slide.Steps > 0) Log(new AuditFact { code = "G2", label = $"{f.body.name}/{f.bone.name} slides while standing", actual = f.slide.Worst * 100f, expected = GraphicsMath.FootSlideMeters * 100f, atMost = true, unit = "cm", source = "Animator " + f.body.name, calculation = $"{f.slide.Steps} steps measured", impact = "the character skates", fix = "animation speed = movement speed / the clip's own speed" });
 
+            foreach (var f in DrawFacts.Live(Camera.main, load, ScenePool.MadeLate - late)) Log(f);
             Colours(); var g = GraphicsDirector.Instance; if (g != null) { g.Focus(3f); yield return new WaitForSecondsRealtime(1f); }
             yield return new WaitForEndOfFrame(); // after LateUpdate, or a mirror is compared with a camera that has already moved on
             foreach (var m in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) if (m is IAuditSource s) foreach (var f in s.Facts()) Log(f);

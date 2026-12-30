@@ -55,6 +55,8 @@ The planner's order (`CoursePlanner`): portals on the autopilot's path, jump ram
 
 Reward coins (`RewardGem.cs`): put the `Motor` 2 m before a ramp or portal, run it forward, and scatter coins on its path. When the trigger succeeds, that group is marked and pulled in automatically as the player gets close.
 
+Coins, obstacles and effects that come and go are taken from a pool, and decoration along the path from a `PathStream`: [performance.md](performance.md).
+
 ## Camera
 
 Follow distance 7 m, field of view 60 widening to 75 at top speed, at most 8 degrees of bank, and a "Reduced motion" option that turns both off. When leaves or objects cover the character at the edge, **move the objects back**, do not clamp the camera: clamping once pushed the character off screen.

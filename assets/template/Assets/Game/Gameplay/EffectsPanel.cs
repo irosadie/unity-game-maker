@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 namespace __NS__.Gameplay
 {
     /// <summary>
-    /// Debug panel, test builds only: live frame time, quality tier, and a switch for each of the 22 techniques. Opens with F1 or a four-finger tap.
+    /// Debug panel, test builds only: live frame time, quality tier, and a switch for each technique. Opens with F1 or a four-finger tap.
     /// Clicks are read from the Input System because OnGUI gets no clicks when only that package is active.
     /// </summary>
     public sealed class EffectsPanel : MonoBehaviour
@@ -14,6 +14,7 @@ namespace __NS__.Gameplay
         public static bool Open;
         static readonly QualityTier[] tiers = { QualityTier.Auto, QualityTier.Low, QualityTier.Medium, QualityTier.High, QualityTier.XHigh };
         GUIStyle text; Vector2? click; bool gesture;
+        void Awake() => useGUILayout = false; // otherwise it makes garbage every frame, even while closed
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Install() { if (FindAnyObjectByType<EffectsPanel>() == null) DontDestroyOnLoad(new GameObject("EffectsPanel").AddComponent<EffectsPanel>().gameObject); }
@@ -30,7 +31,7 @@ namespace __NS__.Gameplay
         void OnGUI()
         {
             var g = GraphicsDirector.Instance; if (!Open || g == null || Event.current.type != EventType.Repaint) return;
-            float row = Mathf.Min(UnityEngine.Screen.height / 28f, UnityEngine.Screen.width / 14f), width = Mathf.Min(row * 13f, UnityEngine.Screen.width);
+            float row = Mathf.Min(UnityEngine.Screen.height / 31f, UnityEngine.Screen.width / 14f), width = Mathf.Min(row * 13f, UnityEngine.Screen.width);
             text ??= new GUIStyle { alignment = TextAnchor.MiddleLeft, clipping = TextClipping.Clip }; text.fontSize = Mathf.RoundToInt(row * 0.55f);
             Fill(new Rect(0, 0, width, UnityEngine.Screen.height), new Color(0f, 0f, 0f, 0.78f));
             var f = g.Frames.Read(); float y = row * 0.3f;

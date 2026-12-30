@@ -2,7 +2,7 @@
 
 Formulas really used in working builds (gliding, driving simulator, road driving, motorbike), with their traps. Those marked **R** already exist as functions in `Core/Formulas.cs` in the skeleton, complete with tests in `FormulasTests.cs`; use those, do not rewrite them.
 
-Contents: [Ground rules](#ground-rules) · [Smoothing](#smoothing) · [Jumps](#jumps) · [Path shape](#path-shape) · [Turning and following a path](#turning-and-following-a-path) · [Braking and safe distance](#braking-and-safe-distance) · [Input](#input) · [Camera](#camera) · [Overlap](#overlap-on-the-road) · [Shadows, depth, fog](#shadows-depth-fog) · [Sound](#sound) · [Randomness](#randomness) · [Balance](#balancing-numbers) · [Checking formulas](#checking-formulas)
+Contents: [Ground rules](#ground-rules) · [Smoothing](#smoothing) · [Jumps](#jumps) · [Path shape](#path-shape) · [Turning and following a path](#turning-and-following-a-path) · [Braking and safe distance](#braking-and-safe-distance) · [Input](#input) · [Camera](#camera) · [Overlap](#overlap-on-the-road) · [Shadows, depth, fog](#shadows-depth-fog) · [Drawing less](#drawing-less) · [Sound](#sound) · [Randomness](#randomness) · [Balance](#balancing-numbers) · [Checking formulas](#checking-formulas)
 
 Engine, clutch, tires and parking are in [vehicles.md](vehicles.md); button steering, traffic, weather and police in [road-driving.md](road-driving.md); motorbikes, road networks and GPS in [motorbike-and-city.md](motorbike-and-city.md).
 
@@ -138,6 +138,10 @@ A move is allowed when the overlap **does not grow**. Checking "must not overlap
 - **Jagged shadows**: the size of one shadow texel ≈ `2 × radius of the cascade's bounding sphere / cascade resolution`. In the simulator example (2048, two cascades, distance 60, angle 69°) the first cascade has only 1024 texels for about 50 m, so one texel ≈ 5 cm: visibly blocky on the door up close. Shortening the shadow distance is cheaper than raising the resolution; halving it makes shadows twice as fine.
 - **Speckled close layers (z-fighting)**: the smallest distinguishable distance ≈ `z²/(near × 2²⁴)` at 24-bit depth. Near 1 mm, object at 7.6 m: 3.4 mm, so a lamp glued on at 4 mm already speckles. Move the camera's near plane, not the object.
 - **Fog** `ExponentialSquared`: what remains is `exp(-(density·distance)²)`. 0.0019: 96 % at 100 m, 72 % at 300 m, 27 % at 600 m. To make objects vanish (2 %) at distance D: density = 2/D.
+
+## Drawing less
+
+Culling, detail levels, pools and lightmap sizes: functions in `Core/DrawMath.cs`, derivations in [performance.md](performance.md).
 
 ## Sound
 

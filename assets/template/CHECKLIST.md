@@ -31,6 +31,17 @@ Take the evidence with `tools/unity.sh compare Captures/fx/NUMBER NUMBER --times
 | 21 | Color grade | | K4 | not started | |
 | 22 | Texture mapping | | M1 | not started | |
 
+## Drawing less
+
+These must not change the picture, so the evidence is a number: a row from `tools/unity.sh cost`, or "no difference" from `compare`.
+
+| # | Technique | Where in this game | Audit | State | Evidence |
+|---|---|---|---|---|---|
+| 23 | Frustum culling: long things in pieces, right bounds, far plane at the end of the fog | | P1 | not started | |
+| 24 | Level of detail: Mesh LOD or LODGroup for everything dense and repeated | | P2 | not started | |
+| 25 | Object pooling: nothing created while playing | | P3 | not started | |
+| 10 | Baked light: lamps that never change exist only in the lightmap | | L5 | not started | |
+
 ## The game itself
 
 | Check | State | Evidence |

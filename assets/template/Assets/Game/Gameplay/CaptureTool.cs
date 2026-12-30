@@ -17,7 +17,7 @@ namespace __NS__.Gameplay
     /// Every photo is also checked for overlapping text, which is logged as "CAPTURE OVERLAP".
     ///   --quality low|medium|high|xhigh                              picture tier, High when not given; Auto never runs in captures
     ///   --off 12,Bloom                                             switches techniques off, for before/after pictures (numbers as in CHECKLIST.md)
-    ///   --measure 20                                                 no pictures: plays on the real clock without a frame cap and logs "FPS"
+    ///   --measure 20                                                 no pictures: plays on the real clock without a frame cap and logs "FPS" and "LOAD" (draw calls, triangles, memory)
     ///   --scene NAME                                                 another scene of the build, for example a photo booth; it needs no GameDirector
     ///   --panel                                                      opens the debug panel
     ///   --no-hud                                                     without buttons and text
@@ -50,7 +50,7 @@ namespace __NS__.Gameplay
             tool.dir = dir; Directory.CreateDirectory(dir);
         }
 
-        static string[] Args => Environment.GetCommandLineArgs();
+        static readonly string[] Args = Environment.GetCommandLineArgs(); // read once: every call makes a new array
         static bool Has(string n) => Args.Contains(n);
         internal static string Arg(string n) { int i = Array.IndexOf(Args, n); return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null; }
         static float Number(string s) => float.Parse(s, CultureInfo.InvariantCulture);
@@ -113,10 +113,12 @@ namespace __NS__.Gameplay
         {
             Application.targetFrameRate = -1; QualitySettings.vSyncCount = 0; float seconds = Number(Arg("--measure"));
             yield return new WaitForSecondsRealtime(2f);
-            var stats = new FrameStats(200000); for (float end = Time.realtimeSinceStartup + seconds; Time.realtimeSinceStartup < end;) { yield return null; stats.Add(Time.unscaledDeltaTime * 1000f); }
+            using var load = new RenderLoad(); int late = ScenePool.MadeLate;
+            var stats = new FrameStats(200000); for (float end = Time.realtimeSinceStartup + seconds; Time.realtimeSinceStartup < end;) { yield return null; stats.Add(Time.unscaledDeltaTime * 1000f); load.Add(); }
             var r = stats.Read(); var g = GraphicsDirector.Instance;
             Debug.Log(string.Format(CultureInfo.InvariantCulture, "FPS quality={0} average={1:0.0} fps ({2:0.00} ms) slowest-1%={3:0.00} ms worst={4:0.00} ms frames={5} size={6}x{7} device={8}",
                 g != null ? g.Active.ToString() : "?", 1000f / r.average, r.average, r.p99, r.worst, stats.Count, UnityEngine.Screen.width, UnityEngine.Screen.height, SystemInfo.graphicsDeviceName));
+            Debug.Log($"LOAD {load.Line()} made-while-playing={ScenePool.MadeLate - late}");
         }
 
         IEnumerator FixedCamera(Route route, float[] c)

@@ -19,7 +19,7 @@ namespace __NS__.Tests
             {
                 TierSettings a = s.tiers[i - 1], b = s.tiers[i];
                 Assert.That(b.renderScale >= a.renderScale && b.msaa >= a.msaa && b.shadowDistance >= a.shadowDistance && b.shadowResolution >= a.shadowResolution && b.softShadows >= a.softShadows
-                    && b.reflectionSteps >= a.reflectionSteps && b.planarSize >= a.planarSize && b.depthOfField >= a.depthOfField && b.motionBlur >= a.motionBlur && b.detailDensity >= a.detailDensity && b.textureMipLimit <= a.textureMipLimit, "tier " + i);
+                    && b.reflectionSteps >= a.reflectionSteps && b.planarSize >= a.planarSize && b.depthOfField >= a.depthOfField && b.motionBlur >= a.motionBlur && b.detailDensity >= a.detailDensity && b.textureMipLimit <= a.textureMipLimit && b.lodBias >= a.lodBias && b.meshLodThreshold <= a.meshLodThreshold && b.meshLodThreshold > 0f, "tier " + i);
             }
         }
 
@@ -59,9 +59,9 @@ namespace __NS__.Tests
 
         [Test] public void EffectsAreFoundByNumberAndNameAndTyposFail()
         {
-            Assert.AreEqual(22, Effects.All.Length);
+            Assert.AreEqual(25, Effects.All.Length);
             Assert.AreEqual(Effect.ScreenSpaceReflection, Effects.Parse("12")); Assert.AreEqual(Effect.Bloom, Effects.Parse(" bloom "));
-            foreach (string bad in new[] { "0", "23", "blom", "" }) Assert.Throws<ArgumentException>(() => Effects.Parse(bad), bad);
+            foreach (string bad in new[] { "0", "26", "blom", "" }) Assert.Throws<ArgumentException>(() => Effects.Parse(bad), bad);
         }
     }
 }

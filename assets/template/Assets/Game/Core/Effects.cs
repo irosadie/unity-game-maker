@@ -3,14 +3,15 @@ using UnityEngine;
 
 namespace __NS__.Core
 {
-    /// <summary>The 22 techniques, numbered as in CHECKLIST.md (value + 1).</summary>
+    /// <summary>The 22 techniques for the picture and 3 that draw less (23-25), numbered as in CHECKLIST.md (value + 1).</summary>
     public enum Effect
     {
         PhotoTexture, NormalMap, RoughnessMap, Translucency, AlphaCutout, CameraProjection,
         Hdri, SkyDome, ShadowMap, LightBaking, AmbientOcclusion,
         ScreenSpaceReflection, PlanarReflection,
         SkeletalAnimation, Particles, SpriteAnimation, Parallax,
-        DepthOfField, MotionBlur, Bloom, ColorGrade, TextureMapping
+        DepthOfField, MotionBlur, Bloom, ColorGrade, TextureMapping,
+        FrustumCulling, LevelOfDetail, ObjectPooling
     }
 
     /// <summary>One switch per technique, for the debug panel and for before/after captures. Everything is on by default. Shaders read the float _Off_NAME.</summary>

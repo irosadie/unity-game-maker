@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using __NS__.Core;
+using __NS__.Gameplay;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -28,7 +29,8 @@ namespace __NS__.EditorTools
             ("M1", "Texture density", 2), ("M2", "Normal maps", 3), ("M3", "Roughness", 2), ("M4", "Fresnel", 2), ("M5", "Translucency", 2), ("M6", "Alpha cutout", 2), ("M7", "Camera projection", 3),
             ("L1", "Sky picture", 2), ("L2", "Sky, sun and shadows agree", 3), ("L3", "Shadow bias", 3), ("L4", "Soft shadow edge", 1), ("L5", "Lightmap", 2), ("L6", "Ambient occlusion", 2), ("L7", "Screen space reflection", 3), ("L8", "Planar reflection", 3),
             ("G1", "Bone weights", 3), ("G2", "Feet on the ground", 3), ("G3", "Particles", 1), ("G4", "Sprite frames", 2), ("G5", "Parallax", 1), ("G6", "Smoothing", 3), ("G7", "Same result at 30 and 120 fps", 3),
-            ("K1", "Depth of field", 1), ("K2", "Motion blur", 1), ("K3", "Bloom", 1), ("K4", "Colour grade", 3), ("K5", "Order of the effects", 2), ("K6", "Colour space of textures", 3), ("K7", "Frame time", 3)
+            ("K1", "Depth of field", 1), ("K2", "Motion blur", 1), ("K3", "Bloom", 1), ("K4", "Colour grade", 3), ("K5", "Order of the effects", 2), ("K6", "Colour space of textures", 3), ("K7", "Frame time", 3),
+            ("P1", "Frustum culling", 2), ("P2", "Level of detail", 2), ("P3", "Object pools", 2)
         };
         static List<Finding> wrong; static Dictionary<string, List<string>> good, open; static List<string> conventions;
 
@@ -60,11 +62,12 @@ namespace __NS__.EditorTools
             Try("M1", () => Density(renderers)); Try("M2 K6", () => Textures(materials)); Try("M3", () => Roughness(materials)); Try("M4 G4", () => ShaderCode()); Try("M6", () => Cutout(materials)); Try("M7", () => Projection(materials)); Try("G4", () => Sprites(materials));
             Try("L1 L2", () => Sky(sun)); Try("L5", () => Lightmaps(renderers)); Try("L4 L6 K3 K5", () => Pipeline(sun)); Try("G1", Bones); Try("G6", Smoothing); Try("K1 K4", Grade);
             Try("G7 G2 G3 G5 K1 K2 K4 K7 L8 M7", () => Runs(runs, path));
+            Try("P2", () => Levels(renderers));
             // Measured pictures last: they replace the open scene (which is never saved).
             float bias = sun != null ? sun.shadowBias : 1f, normalBias = sun != null ? sun.shadowNormalBias : 1f; bool own = sun != null && sun.TryGetComponent(out UniversalAdditionalLightData d) && !d.usePipelineSettings; string sunName = sun != null ? sun.name : null; var shadows = sun != null ? sun.shadows : LightShadows.Soft;
             var thin = materials.Where(m => m.IsKeywordEnabled("_TRANSLUCENT") && m.HasProperty("_Through")).ToArray(); bool mirrorFloor = materials.Any(m => m.IsKeywordEnabled("_SCREEN_REFLECTION")), surface = materials.Any(m => m.shader.name == "Game/Surface");
             if (sunName == null) { } else if (shadows == LightShadows.None) { } else Try("L3", () => ShadowPicture(path, sunName, bias, normalBias, own));
-            if (surface) Try("M4", FresnelPicture); if (thin.Length > 0) Try("M5", () => ThinPicture(thin)); if (mirrorFloor) Try("L7", ReflectionPicture);
+            if (surface) Try("M4", FresnelPicture); if (thin.Length > 0) Try("M5", () => ThinPicture(thin)); if (mirrorFloor) Try("L7", ReflectionPicture); if (hasLevels) Try("P2", LevelPicture);
             if (QualitySettings.GetQualityLevel() != quality) QualitySettings.SetQualityLevel(quality, false);
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single); Write(path);
             foreach (var o in Resources.FindObjectsOfTypeAll<Object>()) if (EditorUtility.IsPersistent(o) && EditorUtility.IsDirty(o)) EditorUtility.ClearDirty(o); // Unity saves whatever is marked as changed when it quits; opening a scene is enough to mark materials
@@ -283,7 +286,7 @@ namespace __NS__.EditorTools
         // ---------- values from the running game ----------
         static void Runs(string folder, string scene)
         {
-            if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder)) { foreach (string c in new[] { "G7", "K7" }) Unverified(c, "needs the running game: tools/unity.sh mac, then audit again"); return; }
+            if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder)) { foreach (string c in new[] { "G7", "K7", "P1", "P3" }) Unverified(c, "needs the running game: tools/unity.sh mac, then audit again"); return; }
             string[] Lines(string n) { string f = Path.Combine(folder, n + ".txt"); return File.Exists(f) ? File.ReadAllLines(f) : new string[0]; }
             foreach (string line in Lines("live").Where(l => l.StartsWith("AUDIT\t")))
             {
@@ -294,6 +297,34 @@ namespace __NS__.EditorTools
             if (a == null || b == null) { if (Lines("30").Any(l => l.StartsWith("AUDIT DONE"))) return; Unverified("G7", "no position from the 30 and 120 fps runs"); return; }
             float apart = Vector3.Distance(new Vector3(a[0], a[1], a[2]), new Vector3(b[0], b[1], b[2])), length = Mathf.Max(a[3], b[3], 1e-3f), share = apart / length;
             if (length < 0.5f) Unverified("G7", "the player hardly moved with the scripted input"); else if (share <= GraphicsMath.MotionTolerance) Ok("G7", $"{N(apart, "0.####")} m apart after {N(length, "0.#")} m = {N(share * 100f)}%"); else Wrong("G7", At("Assets/Game/Gameplay/GameDirector.cs", @"void Update\("), $"{N(share * 100f)}% ({N(apart)} m)", "at most 1%", $"{N(apart)} m / {N(length, "0.#")} m travelled", "the game plays differently on a fast phone", "advance the simulation in fixed steps");
+        }
+
+        // ---------- drawing less ----------
+        static bool hasLevels;
+        static void Levels(Renderer[] renderers)
+        {
+            var groups = Object.FindObjectsByType<LODGroup>(FindObjectsInactive.Include, FindObjectsSortMode.None).Concat(AssetDatabase.FindAssets("t:Prefab", new[] { "Assets" }).Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g))).Where(g => g != null).SelectMany(g => g.GetComponentsInChildren<LODGroup>(true))).ToArray(); hasLevels = groups.Length > 0;
+            foreach (var g in groups.GroupBy(g => g.name).Select(g => g.First())) foreach (var f in DrawFacts.Steps(g)) if (f.Ok) Ok("P2", $"{f.label}: {N(f.actual)}"); else Wrong("P2", f.source, $"{f.label}: {N(f.actual)}", "at most " + N(f.expected), f.calculation, f.impact, f.fix);
+            var told = new HashSet<(Mesh, bool, bool)>(); // once per model, not once per copy
+            foreach (var r in renderers.OfType<MeshRenderer>())
+            {
+                if (!r.TryGetComponent(out MeshFilter f) || f.sharedMesh == null || f.sharedMesh.lodCount < 2) continue; string name = f.sharedMesh.name;
+                bool batched = (GameObjectUtility.GetStaticEditorFlags(r.gameObject) & StaticEditorFlags.BatchingStatic) != 0, grouped = r.GetComponentInParent<LODGroup>(true) != null; if (!told.Add((f.sharedMesh, batched, grouped))) continue;
+                if (batched) Wrong("P2", r.gameObject.scene.path + " " + r.name, $"{name}: {f.sharedMesh.lodCount} Mesh LODs, batching static", "Mesh LOD without static batching", "a static batch always draws the first level", "full detail at every distance", "clear the BatchingStatic flag");
+                else if (grouped) Wrong("P2", r.name, $"{name}: Mesh LOD inside a LODGroup", "one of the two", "Unity advises against the combination", "unexpected levels", "generateMeshLods = false, or remove the LODGroup"); else Ok("P2", $"{name}: {f.sharedMesh.lodCount} Mesh LODs");
+            }
+        }
+
+        /// <summary>Moves a two-colour LODGroup away until it changes colour, and compares that distance with the formula.</summary>
+        static void LevelPicture()
+        {
+            Studio(Vector3.zero, Quaternion.identity, 60f, 256); Renderer Ball(Color c, GameObject root) { var m = Plain(Color.black, 1f); m.SetColor("_Emission", c); var g = Shape(PrimitiveType.Sphere, m, Vector3.zero, Vector3.one * 8f); g.transform.SetParent(root.transform, false); return g.GetComponent<Renderer>(); }
+            const float until = 30f; var root = new GameObject("Levels"); var group = Detail.Levels(root, 60f, (until, new[] { Ball(Color.red, root) }), (float.PositiveInfinity, new[] { Ball(Color.green, root) })); group.fadeMode = LODFadeMode.None;
+            float bias = QualitySettings.lodBias, want = until * bias, near = want * 0.5f, far = want * 2f; if (far > eye.farClipPlane) eye.farClipPlane = far * 1.2f;
+            bool First(float d) { root.transform.position = new Vector3(0f, 0f, d); var c = Shoot()[film.height / 2 * film.width + film.width / 2]; if (c.r + c.g < 0.1f) throw new Exception("the test object is not in the picture"); return c.r > c.g; }
+            if (!First(near) || First(far)) { Wrong("P2", "LODGroup test object", "no change of level", $"at {N(want)} m", $"size x bias / (2 x height x tan(fov / 2))", "detail levels do nothing", "QualitySettings.lodBias and maximumLODLevel"); return; }
+            for (int i = 0; i < 8; i++) { float mid = (near + far) * 0.5f; if (First(mid)) near = mid; else far = mid; } float at = (near + far) * 0.5f;
+            if (Mathf.Abs(at - want) <= want * 0.02f) Ok("P2", $"test object changes at {N(at, "0.0")} m, calculated {until} m x lodBias {N(bias)} = {N(want, "0.0")} m"); else Wrong("P2", At("Assets/Game/Gameplay/Detail.cs", "ScreenHeight"), $"{N(at, "0.0")} m", $"{N(want, "0.0")} m +- 2%", $"{until} m x lodBias {N(bias)}", "models change too early or too late", "LODGroup.size x scale in Detail.Levels");
         }
 
         // ---------- measured pictures ----------

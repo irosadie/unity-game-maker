@@ -50,6 +50,7 @@ Notes:
 - **12 misses what is not on screen**, by nature. The reflection probe fills the gap. The floor is drawn after the opaque objects (queue 3000), so it cannot reflect itself and gets no SSAO; its corners come from the baked AO.
 - **Light baking needs buildings that stand still in the scene file.** Levels built while playing cannot be baked per level: bake the shade into each model (`ModelOcclusion.cs`). Say this in the plan.
 - **Wet and dry at the same time**: `_Wetness` 0-1. Drive it from the weather.
+- **23-25 draw less instead of more**: frustum culling, level of detail, object pooling. They have switches like the others, but a correct one changes nothing in the picture. They and the cost side of 10 are in [performance.md](performance.md).
 - 18 and 19 follow the "Reduce motion" setting: off when it is on.
 
 ## Android: the nearest that works
@@ -184,6 +185,6 @@ In `examples/techniques/` (copy only what the game uses):
 | Mural | `MuralProjector.cs` |
 | Backdrops | `ParallaxLayers.cs` |
 | Sky, sun, ambient light | `Editor/SkyFromHdri.cs` |
-| Lightmaps | `Editor/LightBaker.cs` |
+| Lightmaps | `Editor/LightBaker.cs`; settings and size in performance.md |
 | Shade baked into a model that is placed while playing | `Editor/ModelOcclusion.cs`: `ModelOcclusion.Bake("Assets/.../House.prefab")` |
 | Everything together: a temple courtyard after rain | `make_assets.py`, `Editor/CourtyardBuilder.cs`, `Courtyard.cs` |

@@ -10,7 +10,7 @@ namespace __NS__.Core
     public static class GraphicsMath
     {
         // ---------- targets and tolerances of the audit ----------
-        public const float TexelsPerMeter = 512f, TexelTolerance = 0.25f, FrameMs = 1000f / 60f, FootSlideMeters = 0.02f, BoneWeightTolerance = 0.001f, MotionTolerance = 0.01f, ShadowGapMeters = 0.05f;
+        public const float TexelsPerMeter = 512f, TexelTolerance = 0.25f, FrameMs = 1000f / 60f, FootSlideMeters = 0.02f, BoneWeightTolerance = 0.001f, MotionTolerance = 0.01f, ShadowGapMeters = 0.05f, MemoryPerFrame = 1024f;
 
         // ---------- materials ----------
         /// <summary>n = 2c - 1, not yet normalised: its length tells whether the picture was decoded correctly.</summary>

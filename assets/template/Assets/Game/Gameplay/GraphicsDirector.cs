@@ -29,7 +29,7 @@ namespace __NS__.Gameplay
 
         AutoQuality auto; readonly FrameTiming[] timing = new FrameTiming[1];
         Bloom bloom; ColorAdjustments color; Tonemapping tone; Vignette vignette; SplitToning tint; DepthOfField focus; MotionBlur motion;
-        float focusDistance, focusAmount, speed; bool focusing, skyHidden, frozen;
+        float focusDistance, focusAmount, speed; bool focusing, skyHidden, frozen, detailed, wide;
 
         void Awake()
         {
@@ -39,7 +39,7 @@ namespace __NS__.Gameplay
             StartAuto(); Show(Choice == QualityTier.Auto ? auto.Tier : Choice);
             Effects.Changed += Refresh;
         }
-        void OnDestroy() { Effects.Changed -= Refresh; if (sun != null) Occlusion(true); }
+        void OnDestroy() { Effects.Changed -= Refresh; if (sun != null) Occlusion(true); if (detailed) FullDetail(false); }
 
         void StartAuto()
         {
@@ -69,12 +69,17 @@ namespace __NS__.Gameplay
             Occlusion(Effects.IsOn(Effect.AmbientOcclusion));
             bloom.active = Effects.IsOn(Effect.Bloom); bloom.maxIterations.Override(t.bloomIterations); bloom.downscale.Override(Active == QualityTier.Low ? BloomDownscaleMode.Quarter : BloomDownscaleMode.Half);
             color.active = tint.active = vignette.active = Effects.IsOn(Effect.ColorGrade); // tone mapping stays, or bright light would simply be cut off
-            // Two switches that only the debug panel and the recorder use.
+            // Switches that only the debug panel and the recorder use.
             bool sky = Effects.IsOn(Effect.SkyDome), move = Effects.IsOn(Effect.SkeletalAnimation); var cam = Camera.main;
             if (cam != null && (skyHidden || !sky)) { if (!sky && cam.clearFlags == CameraClearFlags.Skybox) { cam.clearFlags = CameraClearFlags.SolidColor; skyHidden = true; } else if (sky) { cam.clearFlags = CameraClearFlags.Skybox; skyHidden = false; } }
             if (frozen || !move) { foreach (var a in FindObjectsByType<Animator>(FindObjectsSortMode.None)) a.speed = move ? 1f : 0f; frozen = !move; }
+            bool full = !Effects.IsOn(Effect.LevelOfDetail); if (full || detailed) FullDetail(full); // again after a change of tier, which brings its own numbers
+            if (cam != null && wide != !Effects.IsOn(Effect.FrustumCulling)) { wide = !wide; if (wide) cam.cullingMatrix = Matrix4x4.Ortho(-9999f, 9999f, -9999f, 9999f, -9999f, 9999f); else cam.ResetCullingMatrix(); } // off = the camera "sees" everything in all directions
             Frames.Clear(); Changed?.Invoke();
         }
+
+        /// <summary>Every model at full detail and nothing hidden by distance, to measure what level of detail saves. Handed back afterwards: in the Editor these are project settings.</summary>
+        void FullDetail(bool on) { detailed = on; QualitySettings.lodBias = on ? 1000f : Tier.lodBias; QualitySettings.meshLodThreshold = on ? 0f : Tier.MeshLod; }
 
         void Occlusion(bool on)
         {
