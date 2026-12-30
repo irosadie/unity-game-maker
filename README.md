@@ -4,11 +4,35 @@ A skill for coding agents (Codex, Antigravity, OpenCode, Claude Code and others)
 
 It aims for detailed visuals: 22 techniques (photo textures, wet floors, light through leaves, reflections, baked light, bloom and more) with a plan table first, a switch per technique, before/after proof, and graphics quality from Low to XHigh with Auto as the default. A read-only auditor compares 32 graphics values (texture density, shadows, reflections, blur, colour space, frame rate independence and more) with calculated ones and writes a report.
 
-It also draws less: frustum culling, level of detail, object pooling and baked light have their own flow, formulas and tests, sit in the project skeleton, and `tools/unity.sh cost` shows what each of them saves in draw calls, triangles and memory.
+It also keeps games light, with [frustum culling, level of detail, object pooling and baked light](#drawing-less).
 
 It knows what Android cannot do. Techniques that Unity's mobile pipeline lacks get the nearest working replacement, named in the plan together with what it lacks: ray-traced reflections in wet floors, one true mirror surface, and shade baked into models that are placed while the game runs. The table is in [references/visual-techniques.md](references/visual-techniques.md#android-the-nearest-that-works). Frame rates have only been measured on a Mac so far, not on a phone.
 
 It carries the workflow, tested formulas and example code for four kinds of game: casual gliding, driving simulator, road delivery and motorbike taxi.
+
+## Drawing less
+
+Four ways to make a game lighter without changing the picture. The flow, formulas, common problems and links to the Unity manual are in [references/performance.md](references/performance.md).
+
+| Technique | What the skill brings |
+|---|---|
+| Frustum culling | Roads in pieces, a far plane that ends where the fog does, a check for objects that can never leave the view |
+| Level of detail | Mesh LOD for scans, LODGroup described in metres, both set per quality tier |
+| Object pooling | Pools filled while the level loads, and objects along a path that exist only around the camera |
+| Baked light | Lightmaps and light probes for scenes, shade baked into models for levels built while playing |
+
+The first three are in every new project. Baking comes from `examples/techniques/`, because it needs a scene that stands still.
+
+`tools/unity.sh cost` shows what each one saves. In the street from `examples/performance/` (150 statues, 20 lamps, High quality, Apple M2 Pro):
+
+| | Draw calls | Triangles | Objects created in 4 s |
+|---|---|---|---|
+| Everything on | 618 | 856,000 | 0 |
+| Without culling | 868 | 1,283,000 | 0 |
+| Without detail levels | 616 | 5,894,000 | 0 |
+| Without pooling | 617 | 856,000 | 240 |
+
+Baked light saves lighting work per pixel, so it does not show in these counts.
 
 ## Install
 
@@ -72,7 +96,7 @@ Open your agent and describe the game, or call the skill by name (with `$unity-g
 /unity-game-maker make a casual surfing game for Android, 3 minutes per level
 ```
 
-It also picks up requests such as "write a PRD for this game", "add a boost", "the water looks wrong", "build the APK" or "is it ready to upload?".
+It also picks up requests such as "write a PRD for this game", "add a boost", "the water looks wrong", "the game lags", "build the APK" or "is it ready to upload?".
 
 To create only the project skeleton, without an agent:
 
@@ -97,7 +121,7 @@ The result is a playable grey-box game with an autopilot, tests, a screenshot re
 | Unity 6 (6000.x) from Unity Hub, with a valid license | Everything |
 | Unity's Android Build Support module | APK and AAB builds |
 | Python 3 | Reading test results, example scripts (sound scripts also need NumPy) |
-| Xcode Command Line Tools | The Swift helpers: contrast, contact sheet, promo video |
+| Xcode Command Line Tools | The Swift helpers: before/after comparison, contrast, contact sheet, promo video |
 | Blender | Optional: 3D models and the mesh check |
 | ffmpeg | Optional: promo videos |
 
@@ -108,9 +132,9 @@ Tested with Unity 6000.3.30f1.
 | Folder | Contents |
 |---|---|
 | `SKILL.md` | Main workflow, stages, checks, limits |
-| `references/` | Final decisions, PRD, gameplay, math, vehicles, visuals, visual techniques, performance, maths audit, 3D models, release, pitfalls |
+| `references/` | Final decisions, PRD, gameplay, math, vehicles, road driving, motorbikes and open maps, rules and screens, visuals, visual techniques, performance, maths audit, 3D models, devices, release, pitfalls |
 | `scripts/` | Project creator, APK check, mesh check, contrast, contact sheet, promo video |
-| `examples/` | Code, Blender scripts, sound scripts that have been used for real, PRD references, plus a tested courtyard scene for the visual techniques and a street that measures the savings; the map is [examples/MAP.md](examples/MAP.md) |
+| `examples/` | Code, Blender scripts, sound scripts that have been used for real, a fill-in PRD template, plus a tested courtyard scene for the visual techniques and a street that measures the savings; the map is [examples/MAP.md](examples/MAP.md) |
 | `assets/template/` | Unity project skeleton (code, tests, build tools) |
 
 All example code lives inside this repo. The 3D models, textures and fonts of the original games are not included.
