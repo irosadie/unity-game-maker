@@ -6,13 +6,13 @@ It aims for detailed visuals: 22 techniques (photo textures, wet floors, light t
 
 It knows what Android cannot do. Techniques that Unity's mobile pipeline lacks get the nearest working replacement, named in the plan together with what it lacks: ray-traced reflections in wet floors, one true mirror surface, and shade baked into models that are placed while the game runs. The table is in [references/visual-techniques.md](references/visual-techniques.md#android-the-nearest-that-works). Frame rates have only been measured on a Mac so far, not on a phone.
 
-It carries the workflow, tested formulas and example code from four real games: a casual glider, a driving simulator, a relaxed delivery-truck game and a motorbike-taxi game.
+It carries the workflow, tested formulas and example code for four kinds of game: casual gliding, driving simulator, road delivery and motorbike taxi.
 
 ## Install
 
 Both methods install the skill globally, for every coding agent on your machine. The files live in `~/.agents/skills`, and agents that look elsewhere get a link to that folder.
 
-This repo is private, so your GitHub account needs access to it, and `git` on your machine must be signed in (`gh auth login`, or an SSH key).
+While the repo is private, your GitHub account needs access to it, and `git` on your machine must be signed in (`gh auth login`, or an SSH key).
 
 ### With npx (recommended)
 
@@ -107,7 +107,7 @@ Tested with Unity 6000.3.30f1.
 | `SKILL.md` | Main workflow, stages, checks, limits |
 | `references/` | Final decisions, PRD, gameplay, math, vehicles, visuals, visual techniques, maths audit, 3D models, release, pitfalls |
 | `scripts/` | Project creator, APK check, mesh check, contrast, contact sheet, promo video |
-| `examples/` | Code, Blender scripts, sound scripts and PRDs that have been used for real, plus a tested courtyard scene for the visual techniques; the map is [examples/MAP.md](examples/MAP.md) |
+| `examples/` | Code, Blender scripts, sound scripts that have been used for real, PRD references, plus a tested courtyard scene for the visual techniques; the map is [examples/MAP.md](examples/MAP.md) |
 | `assets/template/` | Unity project skeleton (code, tests, build tools) |
 
 All example code lives inside this repo. The 3D models, textures and fonts of the original games are not included.

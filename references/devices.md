@@ -11,12 +11,12 @@ The Editor uses the same save as the user. For testing, switch to a copy and the
 ## Android emulator
 
 - Run it **with a window** and the Mac GPU: `nohup ~/Library/Android/sdk/emulator/emulator -avd NAME -gpu host -no-boot-anim &`. Without `-gpu host` the emulator may fall back to software rendering at 2 fps, which looks like a broken game.
-- When the existing emulator is in use by other work, locked with a pattern, or its port clashes, create a new AVD (`avdmanager create avd`) with its own port (`-port 5560`). The user's Mac already has an AVD called "Sluncur" made for this.
+- When the existing emulator is in use by other work, locked with a pattern, or its port clashes, create a new AVD (`avdmanager create avd`) with its own port (`-port 5560`).
 - **Use the emulator window on the Mac and `adb`, not the T3 Code device panel.** The user asked for it directly ("open the emulator on the mac, not in t3"). Use the T3 device tools only when they ask in that conversation.
 - Before tapping or installing, **look at the screen** and make sure the user is not playing: `adb -s ID shell 'timeout 8 getevent'` printing lines means there are touches. If what is showing is not this game, leave it alone. Back up the user's saves and settings before testing and restore them afterwards.
 - After installing, confirm the version really changed: `adb -s ID shell dumpsys package PACKAGE | grep lastUpdateTime`. An install once failed silently and the old version was what people saw.
 - OpenGL ES 3 is the first choice because Vulkan once stopped at a dark screen on the emulator. Whether that happens on phones is not known. If it still stops (seen on Android 17, `UnityGfxDeviceW` using 100 % CPU), build a test APK with OpenGL ES only and let the store build choose by itself.
-- Vulkan also once hung for minutes on an Android 14 emulator while opening ASTC textures (NARIK, seen inside the driver). With OpenGL ES the same game ran at once. Open the APK **without extra arguments** before handing it over: a test with `-force-gles31` proves nothing for the user.
+- Vulkan also once hung for minutes on an Android 14 emulator while opening ASTC textures (seen inside the driver). With OpenGL ES the same game ran at once. Open the APK **without extra arguments** before handing it over: a test with `-force-gles31` proves nothing for the user.
 - "App isn't responding" on first launch is usually an emulator without `-gpu host`, not the game.
 - **0.5 fps and "isn't responding" with `SwiftShader` in the log** (`SystemInfo.graphicsDeviceVersion`): this emulator draws with the processor. Its pictures count, its speed does not. The first start also covers the game with "Viewing full screen"; close that before taking pictures.
 - Look at the Mac's load first (`uptime`). With several emulators and a Unity build at once an emulator stops answering; then wait or shut down your own.

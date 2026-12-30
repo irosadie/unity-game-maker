@@ -17,9 +17,9 @@ namespace Example.Characters
             var npc = Child(npcId, parent).AddComponent<NpcView>(); npc.Build(npcId); return npc;
         }
 
-        public GameObject CreateKitten(string kittenId, Transform parent)
+        public GameObject CreateBuddy(string buddyId, Transform parent)
         {
-            var go = Child("Cat " + kittenId, parent); go.AddComponent<KittenView>().Build(kittenId); return go;
+            var go = Child("Cat " + buddyId, parent); go.AddComponent<BuddyView>().Build(buddyId); return go;
         }
 
         internal static GameObject Child(string name, Transform parent)

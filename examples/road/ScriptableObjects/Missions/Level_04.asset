@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Level_04
   m_EditorClassIdentifier: Example.Data::Example.Data.Missions.MissionDefinition
   id: level_04
-  trayCount: 100
+  parcelCount: 100
   vehicle: 1
   place: District Market
-  school: District Elementary School 3
-  cookedAt: 420
+  depot: District Depot 3
+  packedAt: 420
   departAt: 560
   targetAt: 600

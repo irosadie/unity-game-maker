@@ -59,7 +59,7 @@ Shader "Example/World/Lotus"
                     al = lerp(al, al * 1.28 + half3(0.04, 0.05, 0.0), saturate(vein));
                     al *= 0.8 + 0.2 * SAMPLE_TEXTURE2D(_SluNoise, sampler_SluNoise, i.ws.xz * 0.6).a;
                     al = lerp(al, al * half3(1.25, 1.05, 0.55), smoothstep(0.9, 1.0, r) * 0.6); // rim slightly yellowish
-                    al = lerp(dot(al, half3(0.3, 0.59, 0.11)).xxx, al, 0.6); // green is muted so flowers and fish stand out
+                    al = lerp(dot(al, half3(0.3, 0.59, 0.11)).xxx, al, 0.6); // green is muted so flowers and gems stand out
                     gloss = 0.35;
                 }
                 al = al * al; // sRGB to linear (approximation)

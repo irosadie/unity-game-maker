@@ -53,7 +53,7 @@ namespace Example.Domain.Progress
             new Achievement("all_levels", Metric.LevelsDelivered, 5, 300),
             new Achievement("ten_deliveries", Metric.Deliveries, 10, 150),
             new Achievement("all_paints", Metric.PaintsBought, 4, 300),
-            new Achievement("trays", Metric.TraysDelivered, 2000, 300),
+            new Achievement("parcels", Metric.ParcelsDelivered, 2000, 300),
             new Achievement("all_upgrades", Metric.UpgradesBought, 4, 500),
             new Achievement("all_stars", Metric.TotalStars, 15, 500),
             new Achievement("fifty_deliveries", Metric.Deliveries, 50, 500)

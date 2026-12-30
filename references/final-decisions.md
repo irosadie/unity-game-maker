@@ -1,6 +1,6 @@
 # The user's final decisions
 
-The outcome of direct revisions by the user while making Sluncur, Ruang Kemudi (driving simulator), Antar Ompreng (food delivery truck) and NARIK (online motorbike taxi), December 2026. The tables on feel, levels and obstacles come from Sluncur and hold for casual forward-moving games; for simulators follow [Simulators and realism](#simulators-and-realism) and vehicles.md where the two differ; for relaxed road driving follow [Driving on the road](#driving-on-the-road) and road-driving.md; for motorbikes and open maps, [Motorbikes and ojek](#motorbikes-and-ojek) and motorbike-and-city.md. Treat this as the starting standard for a new game. The "rejected" column matters: those mistakes have already been made, so do not repeat them.
+The outcome of direct revisions by the user on earlier builds (December 2026). The tables on feel, levels and obstacles hold for casual forward-moving games; for simulators follow [Simulators and realism](#simulators-and-realism) and vehicles.md where the two differ; for relaxed road driving follow [Driving on the road](#driving-on-the-road) and road-driving.md; for motorbikes and open maps, [Motorbikes and ojek](#motorbikes-and-ojek) and motorbike-and-city.md. Treat this as the starting standard for a new game. The "rejected" column matters: those mistakes have already been made, so do not repeat them.
 
 Contents: [Feel](#feel) · [Levels](#levels) · [Obstacles and lives](#obstacles-and-lives) · [Coins](#coins-and-rewards) · [Visuals](#visuals) · [Water on the camera](#water-on-the-camera) · [Simulators and realism](#simulators-and-realism) · [Driving on the road](#driving-on-the-road) · [Motorbikes and ojek](#motorbikes-and-ojek) · [True for every game](#true-for-every-game) · [Way of working](#way-of-working) · [Proposals not decided yet](#not-decided-yet)
 
@@ -73,7 +73,7 @@ Rejected, in order: soaked all the time, too extreme until it was annoying, too 
 
 ## Simulators and realism
 
-From Ruang Kemudi. Here the user wants it **real**, not reckless.
+From driving-simulator work. Here the user wants it **real**, not reckless.
 
 | Decision | Rejected or complained about |
 |---|---|
@@ -90,12 +90,12 @@ From Ruang Kemudi. Here the user wants it **real**, not reckless.
 
 ## Driving on the road
 
-From Antar Ompreng. Numbers and formulas are in road-driving.md.
+From road-driving work. Numbers and formulas are in road-driving.md.
 
 | Decision | Rejected or complained about |
 |---|---|
-| **Very realistic**, people included; not a cartoon | the box prototype: "like a school kid's game, even my kindergartner doesn't like these graphics" |
-| Easy for small children, challenging for adults; untouched it still arrives with ★ | |
+| **Very realistic**, people included; not a cartoon | the box prototype: it looked like a child's drawing and was rejected |
+| Easy for first-timers, challenging for adults; untouched it still arrives with ★ | |
 | Steering follows what the tires can do | "very wild", then "it's stiff bro, hard" |
 | Dashboard view, a wheel from Blender that turns along | |
 | Breaking the rules is fun: escaping the police, turbo, hidden dice | showing formulas and chances to the player |
@@ -107,7 +107,7 @@ From Antar Ompreng. Numbers and formulas are in road-driving.md.
 
 ## Motorbikes and ojek
 
-From NARIK. Numbers and formulas are in motorbike-and-city.md.
+From motorbike work. Numbers and formulas are in motorbike-and-city.md.
 
 | Decision | Rejected or complained about |
 |---|---|
@@ -126,7 +126,7 @@ From NARIK. Numbers and formulas are in motorbike-and-city.md.
 
 - **A vehicle's basic motion is complete from the start**: forward, brake, stop, **reverse**, and a rider's body that reacts. What is missing is felt in the first minute.
 
-- **The art style is asked for or read from the request at the start**, because two games had different answers: soft cartoon characters in Sluncur, real people in Antar Ompreng. When the user says "realistic", do not use cartoon characters.
+- **The art style is asked for or read from the request at the start**, because the answer differs per game: soft cartoon characters suit a casual game, a realistic one needs real people. When the user says "realistic", do not use cartoon characters.
 - **Do not ask the user to judge a game from grey boxes.** Grey boxes are for your own checks. What the user sees already looks like something, even if it is only one stretch.
 - **Detailed assets.** Photo textures with normal and roughness maps, light through leaves and cloth, wet floors that reflect, the same texture density everywhere. The 22 techniques, their cost and their proof are in visual-techniques.md.
 - **Graphics quality in Settings: Auto (default), Low, Medium, High, XHigh.** Tiers change the picture, never the rules.

@@ -191,7 +191,7 @@ namespace Example.Gameplay.Delivery
             var spilled = _session.Crash(severity);
             rules.Jolted(spilled);
             _haptics.Play(spilled > 0 ? HapticStrength.Heavy : HapticStrength.Light);
-            if (spilled > 0) sounds.PlayTrayFall();
+            if (spilled > 0) sounds.PlayParcelFall();
             else sounds.PlayWarning();
             if (!IsRunning) Finish();
         }

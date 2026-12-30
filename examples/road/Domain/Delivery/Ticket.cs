@@ -27,7 +27,7 @@ namespace Example.Domain.Delivery
         /// <summary>Never below zero, however large the fine.</summary>
         public int CoinsAfter { get; }
 
-        /// <summary>Game minutes until the school expects the food; negative once late.</summary>
+        /// <summary>Game minutes until the depot expects the cargo; negative once late.</summary>
         public int MinutesLeftBefore { get; }
         public int MinutesLeftAfter { get; }
         public int MinutesLost => MinutesLeftBefore - MinutesLeftAfter;

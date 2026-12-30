@@ -1,6 +1,6 @@
 # Examples bundled with the skill
 
-Code, scripts and PRDs that have been used for real, copied and cleaned so this skill does not depend on any project folder. Class and shader names carry the neutral prefix `Example`.
+Code and scripts that have been used for real, and PRD references, copied and cleaned so this skill does not depend on any project folder. Class and shader names carry the neutral prefix `Example`.
 
 **How to use:** look up what you need in the code maps in `references/`, open just that file, then take the part that fits into the new project and replace `Example` with its namespace. Do not read a whole folder at once (over 40 thousand lines), do not copy a whole folder into a game, and do not change anything here while making a game.
 
@@ -14,7 +14,7 @@ Code, scripts and PRDs that have been used for real, copied and cleaned so this 
 | `blender/vehicles/` | arranging, simplifying and baking models of cars, cabins, people and the HUD | 3d-models.md |
 | `blender/world/` | cars, buildings, nature and people; `kit.py` is the library, `fetch.py` downloads from Poly Haven | visual.md |
 | `audio/` | music and sound effects from formulas; start at `make.py` | SKILL.md stage 5 |
-| `prd/` | five complete PRDs and an online design | prd.md |
+| `prd/` | a fill-in PRD reference, standard features and an online design; no game ideas | prd.md |
 
 ## Good to know
 
@@ -26,7 +26,6 @@ Code, scripts and PRDs that have been used for real, copied and cleaned so this 
 - Server addresses, application IDs and product IDs here are samples. Keys and secrets have never been in this folder; do not add any.
 - The original character models are not included. `gliding/Characters/Editor/ExampleCharacter.cs` shows how to make one: a simple round creature with five bones. Animating it needs the bone names that `HeroView.Motion.cs` asks for.
 - The localization tables (`gliding/UI/Str.cs`, `road/Domain/Localization/Strings.cs`, the `...Id` fields in the mission JSON) hold Indonesian text on purpose: they show how the two languages work. The road tests that run in Indonesian check that text.
-- Some numbers in the PRDs have been overtaken by revisions. The ones that count: final-decisions.md.
 
 ## Updating
 

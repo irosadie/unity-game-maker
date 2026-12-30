@@ -67,7 +67,7 @@ namespace Example.Presentation.Hud
         private StyleLength _fuelWidth;
         private StyleColor _fuelColor;
         private int _shownMinute = -1;
-        private int _shownTrays = -1;
+        private int _shownParcels = -1;
         private int _shownSpeed = -1;
         private int _shownDistance = -1;
         private bool _dashboard;
@@ -322,11 +322,11 @@ namespace Example.Presentation.Hud
                 DeadlineText = Loc.T("hud.target", Loc.Clock(_shownTarget));
             }
 
-            var trays = _session.Cargo.IntactTrays;
-            if (trays != _shownTrays)
+            var parcels = _session.Cargo.IntactParcels;
+            if (parcels != _shownParcels)
             {
-                _shownTrays = trays;
-                CargoText = Loc.T("hud.trays", trays, _session.Cargo.TotalTrays);
+                _shownParcels = parcels;
+                CargoText = Loc.T("hud.parcels", parcels, _session.Cargo.TotalParcels);
                 CargoWidth = Percent(_session.Cargo.IntactRatio);
                 CargoColor = _session.Cargo.IntactRatio >= 0.95f ? Calm : _session.Cargo.IntactRatio >= 0.85f ? Warning : Danger;
             }
@@ -358,7 +358,7 @@ namespace Example.Presentation.Hud
             if (distance != _shownDistance)
             {
                 _shownDistance = distance;
-                DistanceText = distance <= ArrivalHintMeters ? Loc.T("hud.park") : Loc.T("hud.school", distance);
+                DistanceText = distance <= ArrivalHintMeters ? Loc.T("hud.park") : Loc.T("hud.depot", distance);
             }
 
             SurfaceText = Loc.Or($"surface.{_telemetry.SurfaceName}", _telemetry.SurfaceName);
@@ -418,11 +418,11 @@ namespace Example.Presentation.Hud
 
         private void ShowResult()
         {
-            var trays = Loc.T("result.trays", _session.Cargo.IntactTrays, _session.Cargo.TotalTrays);
+            var parcels = Loc.T("result.parcels", _session.Cargo.IntactParcels, _session.Cargo.TotalParcels);
             if (_session.Status == DeliveryStatus.Delivered)
             {
                 ResultTitle = Loc.T("result.delivered", _session.Stars);
-                ResultDetail = Loc.T("result.arrived", trays, Loc.Clock((int)_session.Now)) + NextStarHint();
+                ResultDetail = Loc.T("result.arrived", parcels, Loc.Clock((int)_session.Now)) + NextStarHint();
                 var unlocked = _session.Mission.Vehicle == VehicleKind.OpenPickup ? "result.unlocked_truck" : "result.unlocked";
                 RewardText = _nextLevel > 0 ? Loc.T(unlocked, _session.Reward, _nextLevel) : Loc.T("result.coins", _session.Reward);
                 NextDisplay = _nextLevel > 0 ? DisplayStyle.Flex : DisplayStyle.None;
@@ -430,7 +430,7 @@ namespace Example.Presentation.Hud
             else
             {
                 ResultTitle = Loc.T("result.failed");
-                ResultDetail = _session.Now > _session.Mission.SafeUntil ? Loc.T("result.too_late") : Loc.T("result.spilled", trays);
+                ResultDetail = _session.Now > _session.Mission.SafeUntil ? Loc.T("result.too_late") : Loc.T("result.spilled", parcels);
                 RewardText = Loc.T("result.try_again");
             }
             ResultDisplay = DisplayStyle.Flex;

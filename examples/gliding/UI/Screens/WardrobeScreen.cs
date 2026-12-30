@@ -22,7 +22,7 @@ namespace Example.UI
             pad.gameObject.AddComponent<DragPad>().Dragged = d => { orbit += d * 260f; Ui.Flow.SetWardrobeView(true, orbit); if (hint != null) { Object.Destroy(hint.gameObject); hint = null; } };
 
             Kit.Round(Safe, "back", M, 28, 120, Ui.Back);
-            balance = Kit.PillFit(Safe, "fish", Color.white, L.Num(Meta.Fish), W - M, 34, 108, true).text;
+            balance = Kit.PillFit(Safe, "gems", Color.white, L.Num(Meta.Gem), W - M, 34, 108, true).text;
 
             bool wide = H < 2000f;
             float h = wide ? 830f : 1010f, w = PanelW;
@@ -62,7 +62,7 @@ namespace Example.UI
         {
             foreach (Transform t in body) Object.Destroy(t.gameObject);
             if (keptTab < 5) Items(); else Packs();
-            balance.text = L.Num(Meta.Fish);
+            balance.text = L.Num(Meta.Gem);
         }
 
         void Items()
@@ -90,9 +90,9 @@ namespace Example.UI
             string text, icon; Color tint = Theme.Teal;
             if (worn) { icon = "check"; text = L.Pick("In use", "On"); }
             else if (own) { Kit.Line(c, Str.Owned, 34, Theme.InkSoft, 10, y, w - 20, 48); return; }
-            else if (item.fish > 0) { icon = "fish"; tint = Color.white; text = L.Num(item.fish); }
-            else if (item.paws > 0) { icon = "paw"; tint = Theme.Rose; text = item.paws.ToString(); }
-            else { icon = "cat"; text = item.kittens.ToString(); }
+            else if (item.gems > 0) { icon = "gems"; tint = Color.white; text = L.Num(item.gems); }
+            else if (item.badges > 0) { icon = "badge"; tint = Theme.Rose; text = item.badges.ToString(); }
+            else { icon = "cat"; text = item.buddies.ToString(); }
             float ic = w < 200f ? 34f : 42f, off = ic + (w < 200f ? 4f : 10f);
             var t = Kit.Line(c, text, 36, Theme.Ink, 0, y, w - off - 20f, 48, TextAnchor.MiddleLeft);
             float tw = t.preferredWidth, start = (w - tw - off) * 0.5f;
@@ -114,9 +114,9 @@ namespace Example.UI
             if (Meta.Owns(item)) { Kit.TextButton(body, Str.Wear, x, y, w, 164, Look.Primary, () => { Meta.Equip(item); Fill(); }, "check", 64); return; }
             if (Meta.Trying(item)) { Info("check", Theme.Teal, Str.TryReady, w); return; }
             bool tryAd = Meta.CanOfferAd; float main = tryAd ? w * 0.6f : w;
-            if (item.fish > 0)
-                b = Kit.TextButton(body, Str.Buy(item.fish), x, y, main, 164, Meta.Fish >= item.fish ? Look.Primary : Look.Quiet, () => Buy(item, b), "fish", 54);
-            else Info(item.paws > 0 ? "paw" : "cat", item.paws > 0 ? Theme.Rose : Theme.Teal, item.paws > 0 ? Str.NeedPaw(Meta.TotalPaws, item.paws) : Str.NeedKitten(Meta.Data.kittens.Count, item.kittens), main);
+            if (item.gems > 0)
+                b = Kit.TextButton(body, Str.Buy(item.gems), x, y, main, 164, Meta.Gem >= item.gems ? Look.Primary : Look.Quiet, () => Buy(item, b), "gems", 54);
+            else Info(item.badges > 0 ? "badge" : "cat", item.badges > 0 ? Theme.Rose : Theme.Teal, item.badges > 0 ? Str.NeedBadge(Meta.TotalBadges, item.badges) : Str.NeedBuddy(Meta.Data.buddies.Count, item.buddies), main);
             if (tryAd) Kit.TextButton(body, Str.TryOnce, x + main + 20, y, w - main - 20, 164, Look.Quiet, () => Meta.TryCosmetic(item, ok => { if (ok && Root != null) { Ui.Toast(Str.TryReady); Fill(); Ui.Flow.PreviewCosmetics(Meta.Loadout); } }), "film", 42);
 
             void Info(string icon, Color tint, string text, float iw)
@@ -131,7 +131,7 @@ namespace Example.UI
         {
             var r = Meta.BuyCosmetic(item);
             if (r == BuyResult.Ok) { Fill(); Tween.Pop(balance.transform, 0f, 1.2f, 0.25f); }
-            else if (r == BuyResult.NotEnough) { b.Refuse(); Ui.Toast(Str.Short(item.fish - Meta.Fish), "fish"); }
+            else if (r == BuyResult.NotEnough) { b.Refuse(); Ui.Toast(Str.Short(item.gems - Meta.Gem), "gems"); }
         }
 
         void Packs()

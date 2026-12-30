@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Example.Gameplay.Delivery
 {
     /// <summary>
-    /// Shows the load as stacks that slide and rattle with the vehicle and throws trays off as they
+    /// Shows the load as stacks that slide and rattle with the vehicle and throws parcels off as they
     /// are lost. Purely visual: the real count lives in <see cref="CargoCondition"/>.
     /// </summary>
     public sealed class CargoView : MonoBehaviour
@@ -17,8 +17,8 @@ namespace Example.Gameplay.Delivery
         private const float FallSeconds = 7f;
 
         [SerializeField] private Rigidbody vehicle;
-        [Tooltip("Bottom to top. The last tray falls first.")]
-        [SerializeField] private Transform[] trays;
+        [Tooltip("Bottom to top. The last parcel falls first.")]
+        [SerializeField] private Transform[] parcels;
 
         private CargoCondition _cargo;
         private Collider[] _vehicleColliders;
@@ -31,14 +31,14 @@ namespace Example.Gameplay.Delivery
         private void Awake()
         {
             _vehicleColliders = vehicle.GetComponentsInChildren<Collider>();
-            _rest = new Vector3[trays.Length];
-            for (var i = 0; i < trays.Length; i++) _rest[i] = trays[i].localPosition;
+            _rest = new Vector3[parcels.Length];
+            for (var i = 0; i < parcels.Length; i++) _rest[i] = parcels[i].localPosition;
         }
 
         public void Begin(CargoCondition cargo)
         {
             _cargo = cargo;
-            _visible = trays.Length;
+            _visible = parcels.Length;
             _lastVelocity = vehicle.linearVelocity;
         }
 
@@ -52,8 +52,8 @@ namespace Example.Gameplay.Delivery
             _localG = Vector3.Lerp(_localG, g, Smoothing * Time.fixedDeltaTime);
             _rattle = Mathf.Max(Mathf.Lerp(_rattle, 0f, Smoothing * Time.fixedDeltaTime), Mathf.Min(1f, Mathf.Abs(g.y)));
 
-            var shouldShow = Mathf.CeilToInt(_cargo.IntactRatio * trays.Length);
-            while (_visible > shouldShow) ThrowOff(trays[--_visible]);
+            var shouldShow = Mathf.CeilToInt(_cargo.IntactRatio * parcels.Length);
+            while (_visible > shouldShow) ThrowOff(parcels[--_visible]);
         }
 
         private void LateUpdate()
@@ -64,21 +64,21 @@ namespace Example.Gameplay.Delivery
             {
                 var height = _rest[i].y;
                 var jump = _rattle * RattleMeters * height * (0.5f + 0.5f * Mathf.Sin(Time.time * 47f + i * 2.4f));
-                trays[i].localPosition = _rest[i] + slide * height + Vector3.up * jump;
+                parcels[i].localPosition = _rest[i] + slide * height + Vector3.up * jump;
             }
         }
 
-        private void ThrowOff(Transform tray)
+        private void ThrowOff(Transform parcel)
         {
-            tray.SetParent(null, true);
-            var hull = tray.gameObject.AddComponent<BoxCollider>();
+            parcel.SetParent(null, true);
+            var hull = parcel.gameObject.AddComponent<BoxCollider>();
             foreach (var part in _vehicleColliders) Physics.IgnoreCollision(hull, part);
-            var body = tray.gameObject.AddComponent<Rigidbody>();
+            var body = parcel.gameObject.AddComponent<Rigidbody>();
             body.mass = 0.5f;
             var side = Random.value < 0.5f ? -1f : 1f;
             body.linearVelocity = vehicle.linearVelocity * 0.7f + vehicle.transform.right * (side * Random.Range(1.5f, 3f)) + Vector3.up * Random.Range(2f, 3.5f);
             body.angularVelocity = Random.insideUnitSphere * 12f;
-            Destroy(tray.gameObject, FallSeconds);
+            Destroy(parcel.gameObject, FallSeconds);
         }
     }
 }

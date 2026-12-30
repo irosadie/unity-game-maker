@@ -9,7 +9,7 @@ namespace Example.Meta
     {
         static readonly GoalDefinition[] Wishes =
         {
-            new GoalDefinition { type = "fish", count = 25 },
+            new GoalDefinition { type = "gems", count = 25 },
             new GoalDefinition { type = "smooth_landing", count = 2 },
             new GoalDefinition { type = "no_splash", count = 1 },
             new GoalDefinition { type = "combo", count = 4 },
@@ -27,7 +27,7 @@ namespace Example.Meta
         {
             switch (wish.type)
             {
-                case "fish": return r.fishCollected >= wish.count;
+                case "gems": return r.gemCollected >= wish.count;
                 case "smooth_landing": return r.smoothLandings >= wish.count;
                 case "no_splash": return r.splashes == 0;
                 case "combo": return r.maxCombo >= wish.count;

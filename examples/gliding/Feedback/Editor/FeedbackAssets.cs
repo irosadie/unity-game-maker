@@ -18,7 +18,7 @@ namespace Example.Feedback.EditorTools
             var s = a.defaultSampleSettings;
             s.preloadAudioData = !music;
             s.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
-            // Short sounds (fish, tap, meow) must be instant: ADPCM. Music and long loops: Vorbis.
+            // Short sounds (gems, tap, meow) must be instant: ADPCM. Music and long loops: Vorbis.
             if (music) { s.loadType = AudioClipLoadType.CompressedInMemory; s.compressionFormat = AudioCompressionFormat.Vorbis; s.quality = 0.80f; }
             else if (loop) { s.loadType = AudioClipLoadType.CompressedInMemory; s.compressionFormat = AudioCompressionFormat.Vorbis; s.quality = 0.5f; }
             else if (brief) { s.loadType = AudioClipLoadType.DecompressOnLoad; s.compressionFormat = AudioCompressionFormat.ADPCM; }

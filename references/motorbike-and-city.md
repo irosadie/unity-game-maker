@@ -1,6 +1,6 @@
 # Motorbike games and open maps
 
-Results from NARIK (online motorbike taxi simulator, Android landscape, Unity 6.3, URP): riding on a hilly map with branching roads, taking orders, picking up, dropping off, 3-7 minutes per play. Example code: `examples/motorbike/`. Button steering for cars, police and weather are in [road-driving.md](road-driving.md). Formulas marked **R** exist in the skeleton (`Core/Formulas.cs`, `Core/RoadGraph.cs`) with their tests.
+Results from a motorbike taxi simulator (Android landscape, Unity 6.3, URP): riding on a hilly map with branching roads, taking orders, picking up, dropping off, 3-7 minutes per play. Example code: `examples/motorbike/`. Button steering for cars, police and weather are in [road-driving.md](road-driving.md). Formulas marked **R** exist in the skeleton (`Core/Formulas.cs`, `Core/RoadGraph.cs`) with their tests.
 
 Contents: [What the user asked for](#what-the-user-asked-for) · [Motorbike motion](#motorbike-motion) · [People on the bike](#people-on-the-bike) · [Two cameras](#two-cameras) · [Road network and GPS](#road-network-and-gps) · [Hilly ground](#hilly-ground) · [Traffic](#traffic-on-branching-roads) · [Sessions that fit](#sessions-that-always-fit-the-clock) · [Events](#fair-random-events) · [Money](#money-without-dead-ends) · [Bot](#bot-and-scenarios) · [Code map](#code-map)
 
@@ -95,7 +95,7 @@ The ground uses its own shader (`Shaders/ExampleGround.shader`: one blend map + 
 - Lights: opposite directions are green together, 7 + 1.5 + 1 seconds all red, one cycle at most about 20 seconds. Short sessions cannot bear a 60-second light.
 - Junctions without lights: whoever enters first holds the junction for roughly the time it takes to cross.
 
-Every "wait your turn" must have a time limit; without one, traffic is certain to jam completely. What happened in NARIK:
+Every "wait your turn" must have a time limit; without one, traffic is certain to jam completely. What really happened:
 
 | Deadlock | Way out |
 |---|---|
@@ -129,7 +129,7 @@ Scheduled at the start of a session by a pure function (`IncidentDirector`), not
 
 - Necessities (fuel, servicing) can be bought on credit up to a small limit, paid back with 25 % of the next earnings. If it is still not affordable, there is a free emergency repair just good enough to ride.
 - An instalment can be postponed 3 days with a 10 % penalty. Failing again means riding a borrowed bike, not game over.
-- Simulate the whole career for weak, average and skilled players. NARIK: 11 % of weak players once failed an instalment, average players 0 %.
+- Simulate the whole career for weak, average and skilled players. In one measured balance, 11 % of weak players once failed an instalment, average players 0 %.
 
 ## Bot and scenarios
 
@@ -149,7 +149,7 @@ In `examples/motorbike/`:
 | The bike | `Scripts/Game/Bike.cs`, tests `Tests/BikeTests.cs` |
 | Sitting, feet, backing steps | `Scripts/Game/RiderRig.cs` |
 | Two cameras | `Scripts/Game/CameraRig.cs` |
-| Road data, GPS | `Scripts/Game/MapData.cs`, `Nav.cs` (tidy, tested version: `Core/RoadGraph.cs` in the skeleton; there the **right** side is positive, in NARIK the left) |
+| Road data, GPS | `Scripts/Game/MapData.cs`, `Nav.cs` (tidy, tested version: `Core/RoadGraph.cs` in the skeleton; there the **right** side is positive, in the motorbike example the left) |
 | Building the map, ground, buildings | `Editor/MapBuilder.cs` |
 | Traffic | `Scripts/Game/Traffic.cs` |
 | Orders, events, fuel, tires | `Scripts/Game/Shift.cs`, `Scripts/Core/Balance.cs` |
@@ -157,4 +157,3 @@ In `examples/motorbike/`:
 | Sound from code, no files | `Scripts/Game/Sfx.cs` |
 | Rider gear, bike details | `Editor/RiderGearBaker.cs`, `Editor/AssetBaker.Motor.cs` |
 | Balance simulation, asset catalogue and licenses | `tools/sim_balance.py`, `ASSETS.md`, `LICENSES.md` |
-| PRD | `examples/prd/timed-sessions-and-economy.md` |

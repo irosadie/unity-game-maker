@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 namespace Example.Presentation.Hud
 {
     /// <summary>
-    /// The whole way to the school in a small box, lying on its side: the kitchen left, the school right.
+    /// The whole way to the depot in a small box, lying on its side: the warehouse left, the depot right.
     /// Sideways bends are stretched a little, or they would not show at this size.
     /// </summary>
     [UxmlElement]
@@ -22,7 +22,7 @@ namespace Example.Presentation.Hud
         private static readonly Color Green = new(0.33f, 0.86f, 0.45f);
         private static readonly Color Truck = new(1f, 0.80f, 0.15f);
         private static readonly Color Police = new(0.22f, 0.48f, 1f);
-        private static readonly Color School = new(0.96f, 0.96f, 0.98f);
+        private static readonly Color Depot = new(0.96f, 0.96f, 0.98f);
 
         private RouteMap _map;
         private Vector2 _origin, _along, _across;
@@ -60,7 +60,7 @@ namespace Example.Presentation.Hud
             Road(painter, 0f, _map.PlayerMeters, 8f, Done);
 
             for (var i = 0; i < _map.Lights.Count; i++) Dot(painter, Place(_map.Lights[i]), 7f, _map.Stopping(i) ? Red : Green);
-            DrawSchool(painter, Place(_map.RouteMeters));
+            DrawDepot(painter, Place(_map.RouteMeters));
             if (_map.PoliceMeters is { } police) Dot(painter, Place(police), 10f, Police);
             DrawTruck(painter);
         }
@@ -121,9 +121,9 @@ namespace Example.Presentation.Hud
             painter.Stroke();
         }
 
-        private static void DrawSchool(Painter2D painter, Vector2 at)
+        private static void DrawDepot(Painter2D painter, Vector2 at)
         {
-            painter.fillColor = School;
+            painter.fillColor = Depot;
             painter.strokeColor = Edge;
             painter.lineWidth = 3f;
             painter.BeginPath();

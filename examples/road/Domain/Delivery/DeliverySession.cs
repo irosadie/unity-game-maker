@@ -27,7 +27,7 @@ namespace Example.Domain.Delivery
         public DeliverySession(DeliveryMission mission, float suspensionQuality = 1f, Func<int> die = null)
         {
             Mission = mission ?? throw new ArgumentNullException(nameof(mission));
-            Cargo = new CargoCondition(mission.TrayCount, suspensionQuality, die);
+            Cargo = new CargoCondition(mission.ParcelCount, suspensionQuality, die);
         }
 
         public event Action Changed;
@@ -56,7 +56,7 @@ namespace Example.Domain.Delivery
         /// <summary>Current in-game time, in minutes since midnight.</summary>
         public double Now => Mission.DepartAt + _elapsedMinutes;
 
-        /// <summary>When the school expects the food, including what bad weather has added.</summary>
+        /// <summary>When the depot expects the cargo, including what bad weather has added.</summary>
         public int TargetAt => Math.Min(Mission.TargetAt + (int)_excusedMinutes, Mission.SafeUntil);
 
         public void Tick(float realSeconds)
@@ -70,7 +70,7 @@ namespace Example.Domain.Delivery
 
         /// <summary>The vehicle hit something, or was jolted hard.</summary>
         /// <param name="severity">How hard, 0 to 1.</param>
-        /// <returns>How many trays it spilled.</returns>
+        /// <returns>How many parcels it spilled.</returns>
         public int Crash(float severity)
         {
             if (Status != DeliveryStatus.EnRoute) return 0;
@@ -111,7 +111,7 @@ namespace Example.Domain.Delivery
             Changed?.Invoke();
         }
 
-        /// <summary>The school forgives time that bad weather costs, but food safety does not move.</summary>
+        /// <summary>The depot forgives time that bad weather costs, but cargo safety does not move.</summary>
         public void Excuse(float realSeconds)
         {
             if (Status != DeliveryStatus.EnRoute || realSeconds <= 0f) return;

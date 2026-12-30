@@ -19,18 +19,18 @@ namespace Example.UI
             "round", "shadow", "ring", "circle", "glow",
             // buttons and marks
             "back", "close", "pause", "play", "home", "map", "hanger", "tools", "letter", "gear", "lock", "check", "replay", "chevron", "plus",
-            "paw", "paw_empty", "fish", "pin", "arrow", "thumb", "star", "heart", "film", "trash", "secret",
+            "badge", "badge_empty", "gems", "pin", "arrow", "thumb", "star", "heart", "film", "trash", "secret",
             // settings
             "sound", "music", "vibrate", "motion", "steer", "tap", "globe", "shield",
             // tools and mission types
-            "up_board", "up_canopy", "up_swoop", "up_magnet", "t_delivery", "t_landing", "t_kittens", "cat",
+            "up_board", "up_canopy", "up_swoop", "up_magnet", "t_delivery", "t_landing", "t_buddies", "cat",
             // receivers
             "n_otter", "n_tapir", "n_turtle", "n_hornbill", "n_proboscis", "n_dolphin",
             // map decorations
             "d_tree", "d_bush", "d_rock", "d_lotus", "d_karst", "d_cloud", "d_boat", "d_tail", "d_light", "d_palm", "d_falls", "d_bigtree",
             // costumes: slot prefix + id
             "Fur/orange", "Fur/grey", "Fur/black", "Fur/white", "Fur/calico", "Fur/siam",
-            "Board/coconut", "Board/watermelon", "Board/fish", "Board/cloud", "Board/wood",
+            "Board/coconut", "Board/watermelon", "Board/gems", "Board/cloud", "Board/wood",
             "Canopy/caramel", "Canopy/strawberry", "Canopy/matcha", "Canopy/sky", "Canopy/sunset", "Canopy/batik",
             "Hat/none", "Hat/courier_cap", "Hat/caping", "Hat/leaf_crown", "Hat/pilot_goggles",
             "Trail/foam", "Trail/petal", "Trail/star", "Trail/rainbow"

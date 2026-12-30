@@ -45,8 +45,8 @@ namespace Example.Feedback
             GameEvents.DiveStarted += OnDive;
             GameEvents.SwoopStarted += OnSwoop;
             GameEvents.Landed += OnLanded;
-            GameEvents.FishCollected += OnFish;
-            GameEvents.KittenFound += OnKitten;
+            GameEvents.GemCollected += OnGem;
+            GameEvents.BuddyFound += OnBuddy;
             GameEvents.ComboChanged += OnCombo;
             GameEvents.GuideChanged += OnGuide;
             GameEvents.LandmarkSeen += OnLandmark;
@@ -63,8 +63,8 @@ namespace Example.Feedback
             GameEvents.DiveStarted -= OnDive;
             GameEvents.SwoopStarted -= OnSwoop;
             GameEvents.Landed -= OnLanded;
-            GameEvents.FishCollected -= OnFish;
-            GameEvents.KittenFound -= OnKitten;
+            GameEvents.GemCollected -= OnGem;
+            GameEvents.BuddyFound -= OnBuddy;
             GameEvents.ComboChanged -= OnCombo;
             GameEvents.GuideChanged -= OnGuide;
             GameEvents.LandmarkSeen -= OnLandmark;
@@ -161,8 +161,8 @@ namespace Example.Feedback
             if (e.kind == LandingKind.Splash) music.Duck(0.45f, 0.9f);
         }
 
-        void OnFish(Vector3 p, int streak) { sound.Fish(streak); vfx.Fish(p, streak); haptics.Fish(); }
-        void OnKitten(string id, Vector3 p, bool secret) { sound.Kitten(); music.Duck(0.4f, 1.6f); vfx.Kitten(p, secret); haptics.Kitten(); }
+        void OnGem(Vector3 p, int streak) { sound.Gem(streak); vfx.Gem(p, streak); haptics.Gem(); }
+        void OnBuddy(string id, Vector3 p, bool secret) { sound.Buddy(); music.Duck(0.4f, 1.6f); vfx.Buddy(p, secret); haptics.Buddy(); }
         void OnCombo(int combo) { sound.Combo(combo); if (combo > 0) vfx.Combo(combo); }
         void OnGuide(int level, Vector3 dir) => vfx.Guide(level);
         void OnLandmark(Vector3 p) => music.Bloom(32f);

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Example.UI
 {
-    /// <summary>The pier. The middle is left empty for the Hero and the kittens.</summary>
+    /// <summary>The pier. The middle is left empty for the Hero and the buddies.</summary>
     sealed class HomeScreen : Screen_
     {
         RectTransform top, bottom;
@@ -13,16 +13,16 @@ namespace Example.UI
         protected override void Build()
         {
             top = Kit.Node(Safe, "up", 0, 0, W, 200); bottom = Kit.Node(Safe, "bottom", 0, 0, W, H);
-            float after = M + Kit.PillFit(top, "fish", Color.white, L.Num(Meta.Fish), M, 34, 108).root.sizeDelta.x + 24f;
-            var kittens = Kit.PillFit(top, "cat", Theme.Teal, $"{Meta.Data.kittens.Count}/{KittenIds.All.Length}", after, 34, 108);
-            Kit.Wrap(kittens.root, () => Ui.Open(Page.Album));
+            float after = M + Kit.PillFit(top, "gems", Color.white, L.Num(Meta.Gem), M, 34, 108).root.sizeDelta.x + 24f;
+            var buddies = Kit.PillFit(top, "cat", Theme.Teal, $"{Meta.Data.buddies.Count}/{BuddyIds.All.Length}", after, 34, 108);
+            Kit.Wrap(buddies.root, () => Ui.Open(Page.Album));
             Kit.Round(top, "gear", W - M - 120, 28, 120, () => Ui.OpenSettings());
 
             const float TileH = 196f, Gap = 24f, PlayH = 196f;
             float tileY = H - 36f - TileH, w = (CW - Gap * 3f) / 4f;
             Tile(0, "map", Str.Map, () => Ui.Open(Page.Map), null);
             Tile(1, "hanger", Str.Wardrobe, () => Ui.Open(Page.Wardrobe), null);
-            bool canUpgrade = Enumerable.Range(0, Economy.UpgradeCount).Any(i => Meta.Level((Upgrade)i) < Economy.MaxLevel && Meta.NextCost((Upgrade)i) <= Meta.Fish);
+            bool canUpgrade = Enumerable.Range(0, Economy.UpgradeCount).Any(i => Meta.Level((Upgrade)i) < Economy.MaxLevel && Meta.NextCost((Upgrade)i) <= Meta.Gem);
             Tile(2, "tools", Str.Tools, () => Ui.Open(Page.Tools), canUpgrade ? "arrow" : null);
             Tile(3, "letter", Str.Letter, () => Ui.OpenSheet(() => new DailySheet()), Meta.Daily.done ? "check" : "text");
 

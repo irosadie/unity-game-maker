@@ -55,7 +55,7 @@ namespace Example.Core
         /// <summary>0..1 along the path.</summary>
         float Progress { get; }
         int Combo { get; }
-        int Fish { get; }
+        int Gem { get; }
         bool Paused { get; }
     }
 }

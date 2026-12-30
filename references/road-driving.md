@@ -1,12 +1,12 @@
 # Driving on the road: easy, challenging, not a simulator
 
-Results from Antar Ompreng (food delivery truck, 5 levels, Android landscape, Unity 6.3, URP). Example code: `examples/road/`. For simulators with a clutch, stalling and parking, use [vehicles.md](vehicles.md). Formulas marked **R** exist in the skeleton (`Core/Formulas.cs`, `Core/Footprint.cs`) with their tests.
+Results from a road delivery game (5 levels, Android landscape, Unity 6.3, URP). Example code: `examples/road/`. For simulators with a clutch, stalling and parking, use [vehicles.md](vehicles.md). Formulas marked **R** exist in the skeleton (`Core/Formulas.cs`, `Core/Footprint.cs`) with their tests.
 
 Contents: [What the user asked for](#what-the-user-asked-for) · [Steering](#steering-not-wild-not-stiff) · [Gas and brake](#gas-and-brake) · [Easy mode](#easy-mode) · [Road shape](#road-shape) · [Traffic](#traffic-that-never-passes-through-itself) · [Red lights](#red-lights) · [Police](#police) · [Weather](#weather) · [Cargo and fuel](#cargo-and-fuel) · [Camera](#camera) · [Minimap](#minimap) · [Levels](#levels) · [Tests](#tests) · [Code map](#code-map)
 
 ## What the user asked for
 
-- Very realistic, yet easy: a kindergartner can drive without instructions, an adult is still challenged. Two modes: **Easy** and **Simulator**.
+- Very realistic, yet easy: a first-timer can drive without instructions, an adult is still challenged. Two modes: **Easy** and **Simulator**.
 - Untouched, the truck still arrives, but only with ★. Three stars demand the courage to press the gas.
 - Steering options in settings: buttons, round wheel, tilting the phone, touching left-right. The on-screen wheel turns along even when the player uses a keyboard.
 - The keyboard follows convention: W/↑ gas, S/↓ brake then reverse, A/D and ←/→ steer, left Shift turbo, H horn, C camera, Esc/P pause. Arrow keys for the horn or turbo were rejected.
@@ -28,7 +28,7 @@ Why it fits: the lateral acceleration `v² · κ` stays 8.5 at any speed, so a 3
 - Steering rises 5 per second (full within 0.2 seconds), returns 8 per second.
 - **Body rotation assist.** Tires alone answer late. Add a torque `(ω_wanted - ω_body) × 8 × min(1, grip)` as an acceleration, with `ω_wanted = v/L · tan(angle)` (**R** `TurnRate`). The difference closes by 63 % in 1/8 second. The same formula holds back a body that spins too much, so it is also anti-skid. Do not apply it while all four wheels are in the air.
 - Stable when `8 × dt < 1`; at a 0.02 second step it is 0.16.
-- Minimum grip 0.4. Slipperier than that and small children cannot control it.
+- Minimum grip 0.4. Slipperier than that and beginners cannot control it.
 - `ConfigureVehicleSubsteps(5, 12, 15)` removes wheel jitter at low speed. Centre of mass 0.45 m.
 - **The autopilot and easy mode must use the same limit** (`SteerTowards`). Otherwise the assist asks for an angle it is never given, and the car leaves its lane every time the steering numbers are retuned.
 - The 34° to 10° limit in vehicles.md suits analog steering in a simulator: there the tires are allowed to slip. For buttons, 10° at 96 km/h means asking for 51 m/s², six times what tires can do.

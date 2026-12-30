@@ -14,11 +14,11 @@ namespace Example.UI
         readonly IGlideReadout readout;
 
         CanvasGroup info, comboGroup, objectiveGroup, pauseGroup;
-        Text fishText, comboText;
-        RectTransform fishPill, fishIcon, comboChip, marker, guide, guideArrow, objective;
+        Text gemText, comboText;
+        RectTransform gemPill, gemIcon, comboChip, marker, guide, guideArrow, objective;
         Image progressFill;
         float trackX, trackW, idle, comboIdle = 99f, objectiveTime = 5f, shownProgress = -1f;
-        int fish = -1, quarter;
+        int gems = -1, quarter;
         bool finished, guideOn;
         RouteProfile route;
         Image[] hearts; int lives = -1;
@@ -32,8 +32,8 @@ namespace Example.UI
         protected override void Build()
         {
             var infoNode = Kit.Node(Safe, "info", 0, 0, W, 200); info = infoNode.gameObject.AddComponent<CanvasGroup>(); info.blocksRaycasts = false;
-            var pill = Kit.Pill(infoNode, "fish", Color.white, "0", M, 34, 236, 104, 0.18f);
-            fishPill = pill.root; fishText = pill.text; fishIcon = (RectTransform)pill.root.Find("fish");
+            var pill = Kit.Pill(infoNode, "gems", Color.white, "0", M, 34, 236, 104, 0.18f);
+            gemPill = pill.root; gemText = pill.text; gemIcon = (RectTransform)pill.root.Find("gems");
 
             // Trip line: Hero on the left, destination on the right.
             float left = M + 236 + 40, right = W - M - 120 - 40;
@@ -52,7 +52,7 @@ namespace Example.UI
 
             BuildObjective();
 
-            // Six lives under the fish balance.
+            // Six lives under the gems balance.
             hearts = new Image[readout.Tuning.lives];
             var row = Kit.Node(Safe, "lives", M, 156, hearts.Length * 62 + 24, 76);
             Kit.Card(row, "alas", 0, 0, hearts.Length * 62 + 24, 76, 38, Theme.Paper, 0.18f);
@@ -72,9 +72,9 @@ namespace Example.UI
             BuildGuide();
             hints = new TutorialHints(Ui, Safe, mission, readout, W, H);
 
-            GameEvents.ComboChanged += OnCombo; GameEvents.GuideChanged += OnGuide; GameEvents.KittenFound += OnKitten;
+            GameEvents.ComboChanged += OnCombo; GameEvents.GuideChanged += OnGuide; GameEvents.BuddyFound += OnBuddy;
             GameEvents.MissionFinished += OnFinished;
-            SetFish(readout.Fish);
+            SetGem(readout.Gem);
         }
 
         void BuildObjective()
@@ -89,7 +89,7 @@ namespace Example.UI
             while (t.fontSize > 32 && t.preferredHeight > 108f) t.fontSize -= 2;
             if (bonus.Length == 0) return;
             Kit.Box(card, "line", 40, 132, w - 80, 4, 2, Theme.Line);
-            Kit.Icon(card, "paw", Theme.Rose, 82, 172, 48);
+            Kit.Icon(card, "badge", Theme.Rose, 82, 172, 48);
             Kit.Line(card, Str.Bonus(bonus), 36, Theme.InkSoft, 152, 142, w - 184, 58, TextAnchor.MiddleLeft);
         }
 
@@ -111,18 +111,18 @@ namespace Example.UI
 
         protected override void OnClose()
         {
-            GameEvents.ComboChanged -= OnCombo; GameEvents.GuideChanged -= OnGuide; GameEvents.KittenFound -= OnKitten; GameEvents.MissionFinished -= OnFinished;
+            GameEvents.ComboChanged -= OnCombo; GameEvents.GuideChanged -= OnGuide; GameEvents.BuddyFound -= OnBuddy; GameEvents.MissionFinished -= OnFinished;
             hints.Close();
         }
 
         void Wake() { idle = 0f; }
 
-        void SetFish(int n)
+        void SetGem(int n)
         {
-            if (n == fish) return;
-            bool up = fish >= 0 && n > fish;
-            fish = n; fishText.text = L.Num(n);
-            if (up) { Tween.Kill(fishIcon); Tween.Pop(fishIcon, 0f, 1.35f, 0.25f); }
+            if (n == gems) return;
+            bool up = gems >= 0 && n > gems;
+            gems = n; gemText.text = L.Num(n);
+            if (up) { Tween.Kill(gemIcon); Tween.Pop(gemIcon, 0f, 1.35f, 0.25f); }
             Wake();
         }
 
@@ -133,10 +133,10 @@ namespace Example.UI
             Tween.Kill(comboChip); Tween.Pop(comboChip, 0f, 0.8f, 0.3f); Wake();
         }
 
-        void OnKitten(string id, Vector3 _, bool secret)
+        void OnBuddy(string id, Vector3 _, bool secret)
         {
-            string name = KittenBook.Name(id);
-            toasts.Enqueue((secret ? Str.SecretFound(name) : Str.KittenJoined(name), "cat", Theme.Hex(KittenBook.Color(id))));
+            string name = BuddyBook.Name(id);
+            toasts.Enqueue((secret ? Str.SecretFound(name) : Str.BuddyJoined(name), "cat", Theme.Hex(BuddyBook.Color(id))));
         }
 
         void OnFinished(MissionResult _)
@@ -155,7 +155,7 @@ namespace Example.UI
         public override void Tick(float dt)
         {
             if (finished || readout == null || readout.Paused) return;
-            SetFish(readout.Fish);
+            SetGem(readout.Gem);
 
             float p = Mathf.Clamp01(readout.Progress);
             if (Mathf.Abs(p - shownProgress) * trackW > 1f)
@@ -220,7 +220,7 @@ namespace Example.UI
         internal void Demo(string what)
         {
             if (what == "guide") OnGuide(2, default);
-            else if (what == "kitten") OnKitten(mission.secret != null ? mission.secret.id : "marmalade", default, true);
+            else if (what == "buddy") OnBuddy(mission.secret != null ? mission.secret.id : "marmalade", default, true);
             else if (what == "combo") OnCombo(4);
             else hints.Demo(what);
         }

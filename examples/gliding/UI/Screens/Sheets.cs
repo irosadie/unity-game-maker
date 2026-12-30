@@ -37,7 +37,7 @@ namespace Example.UI
         }
     }
 
-    /// <summary>Mission card on the map: type, story, receiver, three paw prints and a button.</summary>
+    /// <summary>Mission card on the map: type, story, receiver, three badges and a button.</summary>
     sealed class MissionSheet : SheetScreen
     {
         readonly MissionDefinition m; readonly LockInfo locked; readonly int world, index;
@@ -57,14 +57,14 @@ namespace Example.UI
             var brief = Kit.Label(Card, Str.Brief(m), 42, Theme.InkSoft, tx, 236, tw, 124, TextAnchor.UpperLeft);
             while (brief.fontSize > 34 && brief.preferredHeight > 124f) brief.fontSize -= 2;
 
-            int bits = Meta.PawBits(m.id);
+            int bits = Meta.BadgeBits(m.id);
             float y = 392f;
-            Goal(0, Str.PawArrive); Goal(1, Str.Goal(m.optionalGoal)); Goal(2, Str.PawSecret);
+            Goal(0, Str.BadgeArrive); Goal(1, Str.Goal(m.optionalGoal)); Goal(2, Str.BadgeSecret);
             void Goal(int i, string text)
             {
                 bool on = (bits & (1 << i)) != 0;
                 Kit.Box(Card, "baris", Pad, y, Inner, 112, 36, Theme.PaperDeep);
-                Kit.Icon(Card, on ? "paw" : "paw_empty", on ? Theme.Rose : Theme.InkFaint, Pad + 64, y + 56, 72);
+                Kit.Icon(Card, on ? "badge" : "badge_empty", on ? Theme.Rose : Theme.InkFaint, Pad + 64, y + 56, 72);
                 Kit.Line(Card, text, 42, Theme.Ink, Pad + 124, y, Inner - 124 - 110, 112, TextAnchor.MiddleLeft);
                 if (on) Kit.Icon(Card, "check", Theme.Teal, w - Pad - 58, y + 56, 56);
                 y += 126f;
@@ -81,7 +81,7 @@ namespace Example.UI
             Kit.Line(Card, Str.Reward, 42, Theme.InkSoft, Pad + 8, y, 260, 72, TextAnchor.MiddleLeft);
             int reward = Economy.Reward(m.baseReward > 0 ? m.baseReward : Economy.DefaultBase(world), Meta.Completed(m.id), 0, 0).total;
             var value = Kit.Line(Card, "+" + L.Num(reward), 52, Theme.Ink, w - Pad - 200, y, 190, 72, TextAnchor.MiddleRight, true);
-            Kit.Icon(Card, "fish", Color.white, w - Pad - 10 - value.preferredWidth - 50, y + 36, 66);
+            Kit.Icon(Card, "gems", Color.white, w - Pad - 10 - value.preferredWidth - 50, y + 36, 66);
             Kit.TextButton(Card, Str.Play, Pad, y + 88, Inner, 170, Look.Primary, () => Ui.StartMission(m.id), "play", 72);
         }
 
@@ -115,7 +115,7 @@ namespace Example.UI
             Kit.Box(Card, "request", Pad, 484, Inner, 214, 44, Theme.PaperDeep);
             Kit.Line(Card, Str.DailyWish, 36, Theme.InkSoft, Pad + 40, 500, Inner - 80, 54, TextAnchor.MiddleLeft);
             Kit.Line(Card, Str.Goal(letter.wish), 48, Theme.Ink, Pad + 40, 552, Inner - 80, 66, TextAnchor.MiddleLeft, true);
-            Kit.Icon(Card, letter.done ? "check" : "fish", letter.done ? Theme.Teal : Color.white, Pad + 66, 654, 56);
+            Kit.Icon(Card, letter.done ? "check" : "gems", letter.done ? Theme.Teal : Color.white, Pad + 66, 654, 56);
             Kit.Line(Card, letter.done ? Str.DailyDone : Str.DailyBonus, 40, Theme.Ink, Pad + 110, 624, Inner - 150, 58, TextAnchor.MiddleLeft);
             Kit.TextButton(Card, letter.done ? Str.PlayAgain : Str.DailyOpen, Pad, 736, Inner, 168, letter.done ? Look.Quiet : Look.Primary, () => Ui.StartMission(m.id), letter.done ? "replay" : "play", 64);
         }

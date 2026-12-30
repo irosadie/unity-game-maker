@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Prototype_01
   m_EditorClassIdentifier: Example.Data::Example.Data.Missions.MissionDefinition
   id: prototype_01
-  trayCount: 60
+  parcelCount: 60
   vehicle: 0
   place: Rice Field Village
-  school: Sukamaju Elementary School 1
-  cookedAt: 300
+  depot: Riverside Depot 1
+  packedAt: 300
   departAt: 450
   targetAt: 480

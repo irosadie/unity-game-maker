@@ -50,7 +50,7 @@ namespace Example.Core
     {
         const float Start = 110f, BallGap = 700f;
 
-        public static CourseField Plan(RouteProfile route, GlideTuning tuning, List<Vector3> fish)
+        public static CourseField Plan(RouteProfile route, GlideTuning tuning, List<Vector3> gems)
         {
             var m = route.Mission;
             var rng = new System.Random(m.seed + 91);
@@ -59,7 +59,7 @@ namespace Example.Core
             // Lateral position relative to the centre line, so bends do not upset the distances.
             float Lateral(Vector3 p) => p.x - route.CenterX(p.z);
             float end = route.Length - route.FinishZone - 30f;
-            var keep = m.kittens.Append(m.secret).Append(m.target).Where(p => p != null && p.Exists).ToArray();
+            var keep = m.buddies.Append(m.secret).Append(m.target).Where(p => p != null && p.Exists).ToArray();
             bool Reserved(float z) => keep.Any(p => Mathf.Abs(p.z - z) < 45f);
 
             var path = RoutePilot.Simulate(route, tuning, new RoutePilot(route) { Lane = z => 0.42f * Mathf.Sin(z * 0.012f) }, 0.05f);
@@ -100,7 +100,7 @@ namespace Example.Core
                 return false;
             }
 
-            // Water obstacles, they never block the fish trail.
+            // Water obstacles, they never block the gems trail.
             for (float z = Start; z < end; z += Next(30f, 52f))
             {
                 if (Reserved(z) || NearGuide(z) || route.Falls.Any(f => z > f.z - 40f && z < f.z + 55f)) continue;
@@ -115,7 +115,7 @@ namespace Example.Core
                     float wide = kind == CourseKind.Log ? 3.4f : kind == CourseKind.Weed ? 2.4f : Next(1.2f, 2f);
                     if (!route.IsWater(x, z)) continue;
                     float lateral = x - route.CenterX(z);
-                    if (fish.Any(f => Mathf.Abs(f.z - z) < 5f && Mathf.Abs(Lateral(f) - lateral) < wide + 1.6f)) continue;
+                    if (gems.Any(f => Mathf.Abs(f.z - z) < 5f && Mathf.Abs(Lateral(f) - lateral) < wide + 1.6f)) continue;
                     if (items.Any(o => Mathf.Abs(o.position.z - z) < 4f && Mathf.Abs(Lateral(o.position) - lateral) < o.halfWidth + wide + 6f)) continue;
                     float tall = kind == CourseKind.Rock ? wide * 0.9f : 0.6f;
                     items.Add(new CourseItem

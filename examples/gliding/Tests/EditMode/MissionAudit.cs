@@ -12,15 +12,15 @@ namespace Example.Tests
     /// </summary>
     public sealed class MissionAudit
     {
-        public enum Rule { Text, Structure, Surface, Channel, Landmark, Duration, Lanes, Kittens, Secret, Target, Goal }
+        public enum Rule { Text, Structure, Surface, Channel, Landmark, Duration, Lanes, Buddies, Secret, Target, Goal }
 
         public readonly MissionDefinition Mission;
         public readonly RouteProfile Route;
-        public readonly List<Vector3> Fish;
+        public readonly List<Vector3> Gem;
         public readonly CourseField Course;
         public readonly List<(Rule rule, string text)> Problems = new List<(Rule, string)>();
 
-        /// <summary>The fish trail pilot (RoutePilot), used for the play duration.</summary>
+        /// <summary>The gems trail pilot (RoutePilot), used for the play duration.</summary>
         public float GuideDuration;
         public PilotRun Skilful, Casual, Floaty, Passive, Left, Right, SecretRun, CollectRun, TargetRun, SkyRun;
         /// <summary>Player height when passing the landmark (Skilful) and the distance at which it is first clearly visible.</summary>
@@ -38,14 +38,14 @@ namespace Example.Tests
         {
             Mission = mission; this.tuning = tuning;
             Route = new RouteProfile(mission);
-            Fish = FishPlanner.Plan(Route, tuning);
-            Course = CoursePlanner.Plan(Route, tuning, Fish);
+            Gem = GemPlanner.Plan(Route, tuning);
+            Course = CoursePlanner.Plan(Route, tuning, Gem);
             Simulate();
             CheckText(); CheckStructure(); CheckSurface(); CheckChannel(); CheckLandmark(); CheckPlay();
         }
 
         void Fail(Rule rule, string text) => Problems.Add((rule, $"{Mission.id}: {text}"));
-        MissionSim Pilot(PilotStyle style) => new MissionSim(Route, tuning, Fish) { Style = style, Course = Course, UseBoost = style == PilotStyle.Skilful };
+        MissionSim Pilot(PilotStyle style) => new MissionSim(Route, tuning, Gem) { Style = style, Course = Course, UseBoost = style == PilotStyle.Skilful };
 
         void Simulate()
         {
@@ -54,12 +54,12 @@ namespace Example.Tests
             Casual = Pilot(PilotStyle.Casual).Run();
             Floaty = Pilot(PilotStyle.Floaty).Run();
             Passive = Pilot(PilotStyle.Passive).Run(true);
-            var left = Pilot(PilotStyle.Skilful); left.Lane = _ => -0.75f; left.ChaseFish = false; Left = left.Run();
-            var right = Pilot(PilotStyle.Skilful); right.Lane = _ => 0.75f; right.ChaseFish = false; Right = right.Run();
+            var left = Pilot(PilotStyle.Skilful); left.Lane = _ => -0.75f; left.ChaseGem = false; Left = left.Run();
+            var right = Pilot(PilotStyle.Skilful); right.Lane = _ => 0.75f; right.ChaseGem = false; Right = right.Run();
 
             var sky = Pilot(PilotStyle.Floaty); sky.Visit.AddRange(Mission.thermals); SkyRun = sky.Run();
             SecretRun = Attempt(r => r.secret, Mission.secret);
-            if (Mission.kittens.Length > 0) CollectRun = Attempt(r => r.kittens >= Mission.kittens.Length, Mission.kittens);
+            if (Mission.buddies.Length > 0) CollectRun = Attempt(r => r.buddies >= Mission.buddies.Length, Mission.buddies);
             if (Mission.target != null && Mission.target.Exists) TargetRun = Attempt(r => r.bullseye >= 0f && r.GoalMet(Mission), Mission.target);
         }
 
@@ -75,10 +75,10 @@ namespace Example.Tests
                 if (landing) { p.LandOn = spots[0]; p.LandShift = variant * 4f; }
                 if (variant == 2 || variant == 3)
                     foreach (var th in Mission.thermals) if (!spots.Any(s => Mathf.Abs(s.z - th.z) < 25f)) p.Visit.Add(th);
-                if (variant >= 4) p.ChaseFish = false;
+                if (variant >= 4) p.ChaseGem = false;
                 var run = p.Run();
                 if (done(run)) return run;
-                if (best == null || (landing && run.bullseye >= 0f && (best.bullseye < 0f || run.bullseye < best.bullseye)) || run.kittens > best.kittens) best = run;
+                if (best == null || (landing && run.bullseye >= 0f && (best.bullseye < 0f || run.bullseye < best.bullseye)) || run.buddies > best.buddies) best = run;
             }
             return best;
         }
@@ -90,11 +90,11 @@ namespace Example.Tests
             foreach (var s in new[] { m.titleId, m.titleEn }) if (string.IsNullOrWhiteSpace(s) || s.Length > 26) Fail(Rule.Text, $"title empty or too long: '{s}'");
             foreach (var s in new[] { m.briefId, m.briefEn }) if (string.IsNullOrWhiteSpace(s) || s.Length > 92 || s.Contains("\u2014")) Fail(Rule.Text, $"summary empty or too long ({s?.Length}): '{s}'");
             if (!NpcIds.All.Contains(m.recipient)) Fail(Rule.Text, $"receiver {m.recipient}");
-            if (!KittenIds.All.Contains(m.secret?.id)) Fail(Rule.Text, $"secret {m.secret?.id}");
-            if (m.kittens.Any(k => KittenIds.All.Contains(k.id)) || m.kittens.Select(k => k.id).Distinct().Count() != m.kittens.Length) Fail(Rule.Text, "kitten id clash");
-            if (m.kittens.Length != (m.type == "kittens" ? 3 : 0)) Fail(Rule.Text, "kitten count");
+            if (!BuddyIds.All.Contains(m.secret?.id)) Fail(Rule.Text, $"secret {m.secret?.id}");
+            if (m.buddies.Any(k => BuddyIds.All.Contains(k.id)) || m.buddies.Select(k => k.id).Distinct().Count() != m.buddies.Length) Fail(Rule.Text, "buddy id clash");
+            if (m.buddies.Length != (m.type == "buddies" ? 3 : 0)) Fail(Rule.Text, "buddy count");
             if ((m.type == "landing") != (m.target != null && m.target.Exists)) Fail(Rule.Text, "a target is only for landing missions");
-            if (m.type != "delivery" && m.type != "landing" && m.type != "kittens") Fail(Rule.Text, $"type {m.type}");
+            if (m.type != "delivery" && m.type != "landing" && m.type != "buddies") Fail(Rule.Text, $"type {m.type}");
         }
 
         void CheckStructure()
@@ -104,7 +104,7 @@ namespace Example.Tests
             if (Route.Falls.Length == 0) Fail(Rule.Structure, "no waterfall");
             foreach (var f in Route.Falls)
                 if (f.z + RouteProfile.FallsLength > Route.Length - Route.FinishZone - 90f) Fail(Rule.Structure, $"waterfall at {f.z:0} too close to the end zone");
-            foreach (var s in Mission.islands.Concat(Mission.thermals).Concat(Mission.kittens).Append(Mission.secret).Append(Mission.landmark))
+            foreach (var s in Mission.islands.Concat(Mission.thermals).Concat(Mission.buddies).Append(Mission.secret).Append(Mission.landmark))
                 if (s.z < 40f || s.z > Route.Length - Route.FinishZone || Mathf.Abs(s.offset) > 0.9f) Fail(Rule.Structure, $"point at z={s.z:0} outside the path");
         }
 
@@ -206,12 +206,12 @@ namespace Example.Tests
 
             if (!SecretRun.secret) Fail(Rule.Secret, "not reachable");
             if (Passive.secret || Skilful.secret) Fail(Rule.Secret, "found without searching");
-            if (CollectRun != null && CollectRun.kittens < m.kittens.Length) Fail(Rule.Kittens, $"only {CollectRun.kittens} kittens reachable");
-            if (CollectRun != null && Passive.kittens >= m.kittens.Length) Fail(Rule.Kittens, "all collected without steering");
+            if (CollectRun != null && CollectRun.buddies < m.buddies.Length) Fail(Rule.Buddies, $"only {CollectRun.buddies} buddies reachable");
+            if (CollectRun != null && Passive.buddies >= m.buddies.Length) Fail(Rule.Buddies, "all collected without steering");
             if (TargetRun != null && TargetRun.bullseye < 0f) Fail(Rule.Target, "cannot land on the target");
 
             bool achievable = new[] { Skilful, Floaty, SkyRun, SecretRun, CollectRun, TargetRun }.Any(r => r != null && r.GoalMet(m));
-            if (!achievable) Fail(Rule.Goal, $"{m.optionalGoal.type} {m.optionalGoal.count} not reached (skilled: fish {Skilful.fish}, combo {Skilful.maxCombo}, smooth {Skilful.smooth}, air {Mathf.Max(SkyRun.airTime, Floaty.airTime):0})");
+            if (!achievable) Fail(Rule.Goal, $"{m.optionalGoal.type} {m.optionalGoal.count} not reached (skilled: gems {Skilful.gems}, combo {Skilful.maxCombo}, smooth {Skilful.smooth}, air {Mathf.Max(SkyRun.airTime, Floaty.airTime):0})");
             if (Passive.GoalMet(m)) Fail(Rule.Goal, $"{m.optionalGoal.type} {m.optionalGoal.count} reached without playing");
         }
     }

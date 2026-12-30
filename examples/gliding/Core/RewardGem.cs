@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Example.Core
 {
-    /// <summary>Fish belonging to one jump ramp or portal. item = its index in CourseField.</summary>
+    /// <summary>Gem belonging to one jump ramp or portal. item = its index in CourseField.</summary>
     public struct RewardPoint
     {
         public Vector3 position;
@@ -11,10 +11,10 @@ namespace Example.Core
     }
 
     /// <summary>
-    /// Reward fish placed from the start of the mission: an arc above jump ramps and a row after portals.
+    /// Reward gems placed from the start of the mission: an arc above jump ramps and a row after portals.
     /// Positions are predicted by sending an untouched player through that object.
     /// </summary>
-    public static class RewardFish
+    public static class RewardGem
     {
         const float LaneGap = 1.5f;
         /// <summary>The arrival speed assumed as typical when predicting a jump arc.</summary>
@@ -22,7 +22,7 @@ namespace Example.Core
 
         public static List<RewardPoint> Plan(RouteProfile route, GlideTuning tuning, CourseField course)
         {
-            var fish = new List<RewardPoint>();
+            var gems = new List<RewardPoint>();
             var motor = new GlideMotor(route, tuning);
             bool entered = false;
             motor.Ramped += _ => entered = true;
@@ -61,13 +61,13 @@ namespace Example.Core
                     rows--;
                     Vector3 side = Vector3.Cross(Vector3.up, s.Forward).normalized;
                     for (int lane = -1; lane <= 1; lane++)
-                        Add(fish, route, course, s.position + Vector3.up * 1.1f + side * (lane * LaneGap), i);
+                        Add(gems, route, course, s.position + Vector3.up * 1.1f + side * (lane * LaneGap), i);
                 }
             }
-            return fish;
+            return gems;
         }
 
-        /// <summary>Removes ordinary fish in the reward area, so the arrangement reads clearly.</summary>
+        /// <summary>Removes ordinary gems in the reward area, so the arrangement reads clearly.</summary>
         public static void Clear(List<Vector3> plain, List<RewardPoint> rewards)
         {
             var spans = new Dictionary<int, Vector2>();
@@ -84,8 +84,8 @@ namespace Example.Core
             });
         }
 
-        /// <summary>Fish must never lure the player into a hard object.</summary>
-        static void Add(List<RewardPoint> fish, RouteProfile route, CourseField course, Vector3 p, int owner)
+        /// <summary>Gem must never lure the player into a hard object.</summary>
+        static void Add(List<RewardPoint> gems, RouteProfile route, CourseField course, Vector3 p, int owner)
         {
             p.y = Mathf.Max(p.y, route.SurfaceHeight(p.x, p.z) + 0.7f);
             for (int i = course.FirstAt(p.z - 8f); i < course.Items.Count && course.Items[i].position.z < p.z + 8f; i++)
@@ -94,7 +94,7 @@ namespace Example.Core
                 Vector3 feet = p - Vector3.up * 1.1f;
                 if (item.Solid && item.Reaches(feet)) return;
             }
-            fish.Add(new RewardPoint { position = p, item = owner });
+            gems.Add(new RewardPoint { position = p, item = owner });
         }
     }
 }

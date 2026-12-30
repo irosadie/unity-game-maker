@@ -30,21 +30,21 @@ namespace Example.Meta
 
         static float T(int[] levels, Upgrade u) => levels[(int)u] / (float)MaxLevel;
 
-        /// <summary>World average 120/160/200 = base 60/90/120 + fish on the path + combo.</summary>
+        /// <summary>World average 120/160/200 = base 60/90/120 + gems on the path + combo.</summary>
         public static int DefaultBase(int world) => world <= 1 ? 60 : world == 2 ? 90 : 120;
 
-        public static RewardSummary Reward(int missionBase, bool replay, int fish, int maxCombo)
+        public static RewardSummary Reward(int missionBase, bool replay, int gems, int maxCombo)
         {
             var r = new RewardSummary
             {
-                baseFish = replay ? (int)Math.Round(missionBase * ReplayBase) : missionBase,
-                collectedFish = Math.Max(0, fish)
+                baseGem = replay ? (int)Math.Round(missionBase * ReplayBase) : missionBase,
+                collectedGem = Math.Max(0, gems)
             };
-            r.comboBonus = (int)Math.Round(r.collectedFish * (double)ComboTracker.Bonus(Math.Max(0, maxCombo)), MidpointRounding.AwayFromZero);
-            r.total = r.baseFish + r.collectedFish + r.comboBonus;
+            r.comboBonus = (int)Math.Round(r.collectedGem * (double)ComboTracker.Bonus(Math.Max(0, maxCombo)), MidpointRounding.AwayFromZero);
+            r.total = r.baseGem + r.collectedGem + r.comboBonus;
             return r;
         }
 
-        public static int PawBits(MissionResult r) => 1 | (r.optionalDone ? 2 : 0) | (r.secretFound ? 4 : 0);
+        public static int BadgeBits(MissionResult r) => 1 | (r.optionalDone ? 2 : 0) | (r.secretFound ? 4 : 0);
     }
 }

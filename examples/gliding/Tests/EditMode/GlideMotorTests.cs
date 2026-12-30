@@ -110,14 +110,14 @@ namespace Example.Tests
             }
         }
 
-        [Test] public void FishAreAboveTheSurface()
+        [Test] public void GemAreAboveTheSurface()
         {
             foreach (var mission in MissionCatalog.All)
             {
                 var route = new RouteProfile(mission);
-                var fish = FishPlanner.Plan(route, tuning);
-                Assert.Greater(fish.Count, 20, mission.id);
-                foreach (var f in fish) Assert.Greater(f.y, route.SurfaceHeight(f.x, f.z) + 0.5f, mission.id);
+                var gems = GemPlanner.Plan(route, tuning);
+                Assert.Greater(gems.Count, 20, mission.id);
+                foreach (var f in gems) Assert.Greater(f.y, route.SurfaceHeight(f.x, f.z) + 0.5f, mission.id);
             }
         }
     }

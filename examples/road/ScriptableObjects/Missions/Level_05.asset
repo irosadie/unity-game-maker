@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Level_05
   m_EditorClassIdentifier: Example.Data::Example.Data.Missions.MissionDefinition
   id: level_05
-  trayCount: 120
+  parcelCount: 120
   vehicle: 1
   place: Rush Hour
-  school: Sukamaju Elementary School 4
-  cookedAt: 720
+  depot: Riverside Depot 4
+  packedAt: 720
   departAt: 850
   targetAt: 900

@@ -14,16 +14,16 @@ namespace Example.Gameplay
 
         public Func<float, GlideInput> ReadInput;
         public ComboTracker ComboState { get; private set; }
-        public int FishCount;
-        /// <summary>The part of FishCount that comes from jump ramp and portal reward fish.</summary>
-        public int BonusFish;
+        public int GemCount;
+        /// <summary>The part of GemCount that comes from jump ramp and portal reward gems.</summary>
+        public int BonusGem;
         public GlideMotor Motor => motor;
 
         public GlideState State => shown;
         public GlideTuning Tuning { get; private set; }
         public float Progress => route == null ? 0f : Mathf.Clamp01(shown.position.z / route.Length);
         public int Combo => ComboState?.Value ?? 0;
-        public int Fish => FishCount;
+        public int Gem => GemCount;
         public bool Paused { get; set; }
 
         public void Begin(RouteProfile newRoute, GlideTuning tuning)
@@ -31,7 +31,7 @@ namespace Example.Gameplay
             route = newRoute; Tuning = tuning;
             motor = new GlideMotor(route, tuning);
             ComboState = new ComboTracker();
-            FishCount = 0; BonusFish = 0; accumulator = 0f; Paused = false;
+            GemCount = 0; BonusGem = 0; accumulator = 0f; Paused = false;
             previous = current = shown = motor.State;
             Apply();
         }

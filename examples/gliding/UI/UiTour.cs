@@ -22,7 +22,7 @@ namespace Example.UI
         static readonly string[] All =
         {
             "home", "map", "map2", "map3", "card", "locked", "wardrobe", "wardrobe_board", "wardrobe_canopy", "wardrobe_hat", "wardrobe_packs", "upgrades", "daily", "album",
-            "settings", "settings2", "erase", "consent", "simad", "hud", "hud_combo", "hud_kitten", "hud_guide", "hint_steer", "hint_hold", "hint_release", "hint_dive", "hint_swoop", "pause", "results", "results_first", "results_max"
+            "settings", "settings2", "erase", "consent", "simad", "hud", "hud_combo", "hud_buddy", "hud_guide", "hint_steer", "hint_hold", "hint_release", "hint_dive", "hint_swoop", "pause", "results", "results_first", "results_max"
         };
 
         public void Begin(UiRoot root)
@@ -91,7 +91,7 @@ namespace Example.UI
                 case "consent": ui.OpenSheet(() => new ConsentSheet(null)); break;
                 case "simad": ui.OpenSheet(() => new SimSheet(Str.SimAd, _ => { })); break;
                 case "hud_combo": ui.PageAs<HudScreen>()?.Demo("combo"); break;
-                case "hud_kitten": ui.PageAs<HudScreen>()?.Demo("kitten"); break;
+                case "hud_buddy": ui.PageAs<HudScreen>()?.Demo("buddy"); break;
                 case "hud_guide": ui.PageAs<HudScreen>()?.Demo("guide"); break;
                 // Straight to the UI, not through Gameplay, so game time (and the recorder) does not stop.
                 case "pause": ui.ShowPause(true); break;
@@ -104,9 +104,9 @@ namespace Example.UI
 
         void Wardrobe(int tab) { ui.Open(Page.Wardrobe); ui.PageAs<WardrobeScreen>().Tab = tab; ui.Open(Page.Wardrobe); }
 
-        void Results(string id, int fish, int combo, bool optional, bool secret)
+        void Results(string id, int gems, int combo, bool optional, bool secret)
         {
-            var r = new MissionResult { missionId = id, duration = 84f, fishCollected = fish, fishTotal = 70, maxCombo = combo, smoothLandings = 3, optionalDone = optional, secretFound = secret, airTime = 30f };
+            var r = new MissionResult { missionId = id, duration = 84f, gemCollected = gems, gemTotal = 70, maxCombo = combo, smoothLandings = 3, optionalDone = optional, secretFound = secret, airTime = 30f };
             ui.ShowResults(r, ui.Meta.CompleteMission(r));
         }
 

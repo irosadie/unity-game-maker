@@ -10,7 +10,7 @@ namespace Example.Domain.Delivery
         /// <summary>Times the driver pulled over for the police without trying to get away.</summary>
         public int PulledOver { get; set; }
 
-        /// <summary>What the police took at the school gate from somebody who got there still being chased.</summary>
+        /// <summary>What the police took at the depot gate from somebody who got there still being chased.</summary>
         public int FineOnArrival { get; set; }
 
         public int CoinsPicked { get; set; }

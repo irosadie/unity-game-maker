@@ -19,9 +19,9 @@ for which in sys.argv[sys.argv.index("--")+1:]:
     elif which == "BoxTruck": o = box_truck(m); size, dirt = 2048, 0.55
     elif which == "Van": o = van(m); size, dirt = 1024, 0.9
     elif which == "Wheel": o = wheel(m); size, dirt = 1024, 0.55
-    else: o = tray(m); size, dirt = 512, 0.0
+    else: o = parcel(m); size, dirt = 512, 0.0
     o.name = which; o.data.name = which
-    bake(o, ART, size, dirt, ao_distance=0.08 if which == "Tray" else 0.5)
+    bake(o, ART, size, dirt, ao_distance=0.08 if which == "Parcel" else 0.5)
     lods = [o]
     if which in ("Pickup", "BoxTruck"): lods.append(window(o))
     if which in ("Pickup", "BoxTruck", "Van"): lods += [decimated(o, 0.22, which+"_LOD1"), decimated(o, 0.06, which+"_LOD2")]

@@ -38,8 +38,8 @@ namespace Example.Tests
         [TearDown] public void TearDown() { if (Directory.Exists(dir)) Directory.Delete(dir, true); L.Use("id"); }
 
         MetaService Open(bool dev = false) => new MetaService(new SaveStore(dir), () => missions, () => today, sink, dev);
-        static MissionResult Run(string id, bool goal = false, bool secret = false, int fish = 50, int combo = 0) =>
-            new MissionResult { missionId = id, fishCollected = fish, maxCombo = combo, optionalDone = goal, secretFound = secret, splashes = 1, duration = 90f };
+        static MissionResult Run(string id, bool goal = false, bool secret = false, int gems = 50, int combo = 0) =>
+            new MissionResult { missionId = id, gemCollected = gems, maxCombo = combo, optionalDone = goal, secretFound = secret, splashes = 1, duration = 90f };
         string SavePath => Path.Combine(dir, "save.dat");
 
         // ---------- economy ----------
@@ -59,52 +59,52 @@ namespace Example.Tests
             Assert.AreEqual(0.10f, full.swoopBonus, 1e-5f); Assert.AreEqual(5f, full.magnetRadius, 1e-5f);
         }
 
-        [Test] public void Reward_AddsComboUpToHalfOfCollectedFish()
+        [Test] public void Reward_AddsComboUpToHalfOfCollectedGem()
         {
             var r = Economy.Reward(60, false, 50, 8);
-            Assert.AreEqual(60, r.baseFish); Assert.AreEqual(10, r.comboBonus); Assert.AreEqual(120, r.total);
+            Assert.AreEqual(60, r.baseGem); Assert.AreEqual(10, r.comboBonus); Assert.AreEqual(120, r.total);
             Assert.AreEqual(25, Economy.Reward(60, false, 50, 999).comboBonus);
             Assert.Less(Economy.Reward(60, true, 50, 8).total, r.total);
         }
 
         [Test] public void FirstClearOfAllMissions_PaysAboutPrdTotal()
         {
-            // Average play: 50/60/70 fish with combo 8 in worlds 1/2/3.
+            // Average play: 50/60/70 gems with combo 8 in worlds 1/2/3.
             int sum = missions.Sum(m => Economy.Reward(m.baseReward, false, 40 + 10 * m.world, 8).total);
             Assert.AreEqual(4800, sum, 300);
         }
 
         [Test] public void BuyUpgrade_SpendsOnce_EvenWhenTappedTwice()
         {
-            var m = Open(); m.Data.fish = 1000;
+            var m = Open(); m.Data.gems = 1000;
             Assert.AreEqual(BuyResult.Ok, m.BuyUpgrade(Upgrade.Board, 0));
             Assert.AreEqual(BuyResult.NotAllowed, m.BuyUpgrade(Upgrade.Board, 0));
-            Assert.AreEqual(950, m.Fish); Assert.AreEqual(1, m.Level(Upgrade.Board));
-            m.Data.fish = 10;
-            Assert.AreEqual(BuyResult.NotEnough, m.BuyUpgrade(Upgrade.Board, 1)); Assert.AreEqual(10, m.Fish);
-            m.Data.upgrades[0] = 10; m.Data.fish = 99999;
+            Assert.AreEqual(950, m.Gem); Assert.AreEqual(1, m.Level(Upgrade.Board));
+            m.Data.gems = 10;
+            Assert.AreEqual(BuyResult.NotEnough, m.BuyUpgrade(Upgrade.Board, 1)); Assert.AreEqual(10, m.Gem);
+            m.Data.upgrades[0] = 10; m.Data.gems = 99999;
             Assert.AreEqual(BuyResult.NotAllowed, m.BuyUpgrade(Upgrade.Board, 10));
         }
 
         // ---------- missions ----------
         [Test] public void CompleteMission_IsIdempotentPerResult_AndPersists()
         {
-            var m = Open(); var r = Run("w1_m01", goal: true); r.kittensFound = new[] { "marmalade" };
+            var m = Open(); var r = Run("w1_m01", goal: true); r.buddiesFound = new[] { "marmalade" };
             Assert.IsTrue(m.FirstRun);
             var a = m.CompleteMission(r); var b = m.CompleteMission(r);
-            Assert.AreEqual(a.rewardId, b.rewardId); Assert.AreEqual(a.total, m.Fish);
-            Assert.AreEqual(2, a.newPaws); Assert.AreEqual("w1_m02", a.nextMissionId);
+            Assert.AreEqual(a.rewardId, b.rewardId); Assert.AreEqual(a.total, m.Gem);
+            Assert.AreEqual(2, a.newBadges); Assert.AreEqual("w1_m02", a.nextMissionId);
             var again = Open();
-            Assert.AreEqual(a.total, again.Fish); Assert.IsFalse(again.FirstRun); CollectionAssert.AreEqual(new[] { "marmalade" }, again.KittensOwned);
+            Assert.AreEqual(a.total, again.Gem); Assert.IsFalse(again.FirstRun); CollectionAssert.AreEqual(new[] { "marmalade" }, again.BuddiesOwned);
         }
 
-        [Test] public void Paws_AreMergedAcrossAttempts()
+        [Test] public void Badges_AreMergedAcrossAttempts()
         {
             var m = Open();
             m.CompleteMission(Run("w1_m01", goal: true));
             var s = m.CompleteMission(Run("w1_m01", secret: true));
-            Assert.AreEqual(1, s.newPaws); Assert.AreEqual(3, s.paws); Assert.Less(s.baseFish, 60);
-            Assert.AreEqual(0, m.CompleteMission(Run("w1_m01")).newPaws); Assert.AreEqual(3, m.TotalPaws);
+            Assert.AreEqual(1, s.newBadges); Assert.AreEqual(3, s.badges); Assert.Less(s.baseGem, 60);
+            Assert.AreEqual(0, m.CompleteMission(Run("w1_m01")).newBadges); Assert.AreEqual(3, m.TotalBadges);
         }
 
         [Test] public void MissionsUnlockInOrder()
@@ -115,13 +115,13 @@ namespace Example.Tests
             m.CompleteMission(Run("w1_m01")); Assert.IsTrue(m.LockOf(1, 2).Open);
         }
 
-        [Test] public void NextWorldOpensAtFifteenPaws()
+        [Test] public void NextWorldOpensAtFifteenBadges()
         {
             var m = Open(); RewardSummary s = default;
             for (int i = 1; i <= 10; i++) s = m.CompleteMission(Run(MetaService.MissionId(1, i), goal: i <= 4));
-            Assert.AreEqual(14, m.WorldPaws(1)); Assert.IsFalse(m.WorldUnlocked(2)); Assert.IsFalse(s.worldUnlocked);
-            Assert.AreEqual(LockKind.WorldPaws, m.LockOf(2, 1).kind); Assert.AreEqual(14, m.LockOf(2, 1).have); Assert.AreEqual(LockKind.PreviousWorld, m.LockOf(3, 1).kind);
-            Assert.AreEqual("w1_m01", s.nextMissionId, "suggests a mission whose paw prints are incomplete");
+            Assert.AreEqual(14, m.WorldBadges(1)); Assert.IsFalse(m.WorldUnlocked(2)); Assert.IsFalse(s.worldUnlocked);
+            Assert.AreEqual(LockKind.WorldBadges, m.LockOf(2, 1).kind); Assert.AreEqual(14, m.LockOf(2, 1).have); Assert.AreEqual(LockKind.PreviousWorld, m.LockOf(3, 1).kind);
+            Assert.AreEqual("w1_m01", s.nextMissionId, "suggests a mission whose badges are incomplete");
             s = m.CompleteMission(Run("w1_m05", secret: true));
             Assert.IsTrue(s.worldUnlocked); Assert.IsTrue(m.LockOf(2, 1).Open); Assert.IsFalse(m.LockOf(2, 2).Open); Assert.IsFalse(m.LockOf(3, 1).Open);
             Assert.IsFalse(m.CompleteMission(Run("w1_m06", secret: true)).worldUnlocked, "announced only once");
@@ -136,10 +136,10 @@ namespace Example.Tests
         // ---------- saves ----------
         [Test] public void CorruptSave_FallsBackToBackup()
         {
-            var m = Open(); m.Data.fish = 500; m.BuyUpgrade(Upgrade.Magnet, 0); m.BuyUpgrade(Upgrade.Magnet, 1);
+            var m = Open(); m.Data.gems = 500; m.BuyUpgrade(Upgrade.Magnet, 0); m.BuyUpgrade(Upgrade.Magnet, 1);
             string text = File.ReadAllText(SavePath);
             File.WriteAllText(SavePath, text.Substring(0, text.Length / 2));
-            var again = Open(); Assert.AreEqual(1, again.Level(Upgrade.Magnet)); Assert.AreEqual(450, again.Fish);
+            var again = Open(); Assert.AreEqual(1, again.Level(Upgrade.Magnet)); Assert.AreEqual(450, again.Gem);
             again.BuyUpgrade(Upgrade.Magnet, 1); Assert.AreEqual(2, Open().Level(Upgrade.Magnet));
         }
 
@@ -147,7 +147,7 @@ namespace Example.Tests
         {
             var m = Open(); m.CompleteMission(Run("w1_m01"));
             string text = File.ReadAllText(SavePath); Assert.IsNotNull(SaveStore.Parse(text));
-            Assert.IsNull(SaveStore.Parse(text.Replace("\"fish\":", "\"fish\":9")));
+            Assert.IsNull(SaveStore.Parse(text.Replace("\"gems\":", "\"gems\":9")));
         }
 
         [Test] public void BothFilesBroken_StartsFreshWithoutThrowing()
@@ -159,17 +159,17 @@ namespace Example.Tests
 
         [Test] public void InterruptedSwap_UsesFinishedTempFile()
         {
-            var m = Open(); m.Data.fish = 77; m.BeginSession();
+            var m = Open(); m.Data.gems = 77; m.BeginSession();
             File.Move(SavePath, SavePath + ".tmp");
-            Assert.AreEqual(77, Open().Fish);
+            Assert.AreEqual(77, Open().Gem);
         }
 
-        [Test] public void Version1Save_MigratesPawCounts()
+        [Test] public void Version1Save_MigratesBadgeCounts()
         {
             Directory.CreateDirectory(dir);
-            File.WriteAllText(SavePath, "{\"fish\":320,\"missions\":[{\"id\":\"w1_m01\",\"paws\":2},{\"id\":\"w1_m02\",\"paws\":3}],\"upgrades\":[2,1]}");
+            File.WriteAllText(SavePath, "{\"gems\":320,\"missions\":[{\"id\":\"w1_m01\",\"badges\":2},{\"id\":\"w1_m02\",\"badges\":3}],\"upgrades\":[2,1]}");
             var m = Open();
-            Assert.AreEqual(SaveData.CurrentVersion, m.Data.version); Assert.AreEqual(320, m.Fish); Assert.AreEqual(5, m.TotalPaws);
+            Assert.AreEqual(SaveData.CurrentVersion, m.Data.version); Assert.AreEqual(320, m.Gem); Assert.AreEqual(5, m.TotalBadges);
             Assert.IsTrue(m.LockOf(1, 3).Open); Assert.AreEqual(2, m.Level(Upgrade.Board)); Assert.AreEqual(0, m.Level(Upgrade.Magnet));
             Assert.AreEqual("orange", m.Loadout.fur); Assert.IsTrue(m.HapticsOn);
         }
@@ -179,8 +179,8 @@ namespace Example.Tests
         {
             var m = Open(); var straw = Cosmetics.Find(Slot.Canopy, "strawberry"); var cap = Cosmetics.Find(Slot.Hat, "courier_cap");
             Assert.AreEqual(BuyResult.NotEnough, m.BuyCosmetic(straw)); Assert.IsFalse(m.Equip(straw));
-            m.Data.fish = 200; Assert.AreEqual(BuyResult.Ok, m.BuyCosmetic(straw)); Assert.AreEqual(BuyResult.NotAllowed, m.BuyCosmetic(straw));
-            Assert.AreEqual(50, m.Fish); Assert.AreEqual("strawberry", Open().Loadout.canopy);
+            m.Data.gems = 200; Assert.AreEqual(BuyResult.Ok, m.BuyCosmetic(straw)); Assert.AreEqual(BuyResult.NotAllowed, m.BuyCosmetic(straw));
+            Assert.AreEqual(50, m.Gem); Assert.AreEqual("strawberry", Open().Loadout.canopy);
             Assert.IsFalse(m.Owns(cap)); m.CompleteMission(Run("w1_m01", true, true)); m.CompleteMission(Run("w1_m02", true, true));
             Assert.IsTrue(m.Owns(cap)); Assert.IsTrue(m.Equip(cap));
         }
@@ -196,8 +196,8 @@ namespace Example.Tests
             var m = Open(); var a = m.Daily; Assert.AreEqual("w1_m01", a.missionId);
             for (int i = 1; i <= 6; i++) m.CompleteMission(new MissionResult { missionId = MetaService.MissionId(1, i), splashes = 1 });
             Assert.AreEqual(a.missionId, m.Daily.missionId);
-            var perfect = new MissionResult { missionId = a.missionId, fishCollected = 99, smoothLandings = 9, maxCombo = 9, airTime = 99f };
-            var again = new MissionResult { missionId = a.missionId, fishCollected = 99, smoothLandings = 9, maxCombo = 9, airTime = 99f };
+            var perfect = new MissionResult { missionId = a.missionId, gemCollected = 99, smoothLandings = 9, maxCombo = 9, airTime = 99f };
+            var again = new MissionResult { missionId = a.missionId, gemCollected = 99, smoothLandings = 9, maxCombo = 9, airTime = 99f };
             m.CompleteMission(perfect); Assert.AreEqual(Economy.DailyBonus, m.LastExtras.dailyBonus);
             m.CompleteMission(again); Assert.AreEqual(0, m.LastExtras.dailyBonus);
             today = today.AddDays(-3); Assert.IsTrue(m.Daily.done, "turning the clock back does not reopen the letter");
@@ -210,11 +210,11 @@ namespace Example.Tests
             var ads = new FakeAds(); var m = Open(); m.Ads = ads; m.BeginSession();
             var s = m.CompleteMission(Run("w1_m01")); int got = -1;
             m.DoubleReward(s.rewardId, n => got = n); Assert.AreEqual(0, got, "never in the first session"); Assert.AreEqual(0, ads.Shown);
-            m.BeginSession(); s = m.CompleteMission(Run("w1_m02")); int before = m.Fish;
-            ads.Outcome = AdOutcome.Cancelled; m.DoubleReward(s.rewardId, n => got = n); Assert.AreEqual(before, m.Fish);
+            m.BeginSession(); s = m.CompleteMission(Run("w1_m02")); int before = m.Gem;
+            ads.Outcome = AdOutcome.Cancelled; m.DoubleReward(s.rewardId, n => got = n); Assert.AreEqual(before, m.Gem);
             ads.Outcome = AdOutcome.Completed; m.DoubleReward(s.rewardId, n => got = n); m.DoubleReward(s.rewardId, n => got = n);
-            Assert.AreEqual(before + s.total, m.Fish);
-            s = m.CompleteMission(Run("w1_m03")); before = m.Fish; m.DoubleReward(s.rewardId, n => got = n); Assert.AreEqual(before, m.Fish, "an old token is refused");
+            Assert.AreEqual(before + s.total, m.Gem);
+            s = m.CompleteMission(Run("w1_m03")); before = m.Gem; m.DoubleReward(s.rewardId, n => got = n); Assert.AreEqual(before, m.Gem, "an old token is refused");
         }
 
         [Test] public void Ads_StopAfterSixPerDay()
@@ -260,7 +260,7 @@ namespace Example.Tests
         [Test] public void Erase_RemovesProgress()
         {
             var m = Open(); m.CompleteMission(Run("w1_m01")); m.SetConsent(true); m.Track("x"); m.EraseEverything();
-            Assert.IsTrue(m.FirstRun); Assert.AreEqual(0, sink.Lines.Count); Assert.AreEqual(0, Open().Fish);
+            Assert.IsTrue(m.FirstRun); Assert.AreEqual(0, sink.Lines.Count); Assert.AreEqual(0, Open().Gem);
         }
 
         [Test] public void Settings_AreClampedAndSaved()

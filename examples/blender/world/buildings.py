@@ -175,7 +175,7 @@ def stall():
     return B
 
 
-def school():
+def depot():
     B = Build(); W, D, H, f = 30.0, 7.5, 3.5, .45; x0, x1, y0 = -W/2, W/2, 9.0; cream, red = (.96, .90, .74), (.42, .06, .04)
     B.box((x0-.3, y0-2.4, 0), (x1+.3, y0+D+.2, f), "Concrete", (.9, .88, .85), .02); B.box((-3, y0-2.9, 0), (3, y0-2.4, f*.5), "Concrete", (.85, .85, .82), .02); holes, z = [], f
     for k in range(4):
@@ -195,15 +195,15 @@ def school():
         for k in range(int((b-a)/.16)): B.box((a+.08+.16*k, .28, .83), (a+.10+.16*k, .30, 1.5), "Trim", (.05, .12, .28))
         for q in (1.0, 1.42): B.box((a, .27, q), (b, .31, q+.03), "Trim", (.05, .12, .28))
     for s in (-1, 1): B.box((s*3.9-.3, 0, 0), (s*3.9+.3, .6, 4.3), "Wall", cream, .02); B.box((s*3.9-.36, -.06, 0), (s*3.9+.36, .66, .9), "Wall", red, .02)
-    B.box((-4.5, .05, 4.3), (4.5, .55, 5.4), "Wall", red, .03); B.label("SUKAMAJU ELEMENTARY SCHOOL 1", .52, (.95, .92, .80), (0, .04, 4.98)); B.label("Tirta Asri District", .26, (.95, .92, .80), (0, .04, 4.55), bold=False)
+    B.box((-4.5, .05, 4.3), (4.5, .55, 5.4), "Wall", red, .03); B.label("RIVERSIDE DEPOT 1", .52, (.95, .92, .80), (0, .04, 4.98)); B.label("Riverside District", .26, (.95, .92, .80), (0, .04, 4.55), bold=False)
     fx, fy = -7.0, 4.0; B.box((fx-.7, fy-.7, 0), (fx+.7, fy+.7, .3), "Concrete", (.9, .9, .9), .02); B.box((fx-.4, fy-.4, .3), (fx+.4, fy+.4, .55), "Concrete", (.9, .9, .9), .02); B.pole(fx, fy, .5, 8.2, .035, "Trim", (.8, .8, .8))
     for tint, z0 in (((.72, .02, .02), 7.55), ((.95, .95, .95), 7.05)):
         bm = bmesh.new(); g = [[bm.verts.new((fx+.04+1.5*i/8, fy+.10*math.sin(i*.95)*i/8, z0+.5*j-.12*(i/8)**2)) for j in range(2)] for i in range(9)]; [bm.faces.new((a[0], b[0], b[1], a[1])) for a, b in zip(g, g[1:])]; bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.008); B.add(obj("flag", bm), "Trim", tint)
     return B
 
 
-def kitchen():
-    """The cooking hub where the trip starts."""
+def warehouse():
+    """The warehouse where the trip starts."""
     B = Build(); W, D, H = 16.0, 10.0, 4.4; x0, x1, y0 = -W/2, W/2, 6.0; white, blue = (.95, .95, .93), (.05, .20, .42)
     B.box((x0-1.5, -1.0, 0), (x1+1.5, y0+D+.5, .06), "Concrete", (.85, .84, .82)); B.box((x0-.1, y0-.1, 0), (x1+.1, y0+D, .25), "Concrete", (.8, .8, .8), .02)
     holes = [(-6.8, .1, -3.2, 3.2), (-2.2, .1, 1.4, 3.2), (2.6, 1.2, 4.6, 2.5), (5.3, .25, 6.5, 2.45)]
@@ -218,7 +218,7 @@ def kitchen():
     B.window(*holes[2], y0, WHITE, 3); B.door(5.3, 6.5, .25, 2.4, y0, (.35, .45, .5), 2)
     for x in (x0, x1-.2): B.box((x, y0+.03, 0), (x+.2, y0+D, H), "Wall", white)
     B.box((x0, y0+D-.2, 0), (x1, y0+D, H), "Wall", white); B.box((x0-.2, y0-.25, H), (x1+.2, y0+.1, H+1.1), "Wall", blue, .02); B.box((x0, y0, H-.02), (x1, y0+D, H+.12), "Concrete", (.75, .75, .75))
-    # The lettering and emblem on the blue band are a sticker on the prefab (decals.py).
+    # The blue band is left blank: put your own sign on the prefab as a sticker.
     o = box("canopy", (-7.6, -3.0, -.04), (2.2, .05, .04)); o.data.transform(Matrix.Translation((0, y0, 3.95)) @ Matrix.Rotation(math.radians(6), 4, "X")); B.add(o, "Iron", (.55, .68, .85))
     for x in (-7.4, -2.7, 2.0): B.pole(x, y0-2.85, 0, 3.62, .06, "Trim", (.35, .37, .4)); B.add(tube("brace", [(x, y0-2.85, 2.9), (x, y0-1.9, 3.72)], .03, None, 6), "Trim", (.35, .37, .4))
     for k in range(2): B.add(tube("chimney", [(4.2+1.4*k, y0+5, H), (4.2+1.4*k, y0+5, H+2.2)], .2, None, 14), "Trim", (.6, .61, .62)); B.add(lathe("cowl", [(0, H+2.75), (.38, H+2.4), (.36, H+2.38), (0, H+2.5)], None, 16, "z", (4.2+1.4*k, y0+5, 0), False), "Trim", (.6, .61, .62))
@@ -252,7 +252,7 @@ def gate():
         for z in (1.6, 2.8, 4.0): B.box((x-.42, -.42, z), (x+.42, .42, z+.5), "Wall", red, .01)
         B.roof(x-.5, x+.5, -.5, .5, 5.6, 38, .28, "Roof", .9)
     B.box((-6.0, -.22, 5.0), (6.0, .22, 6.15), "Wall", red, .02); B.box((-6.0, -.26, 6.15), (6.0, .26, 6.28), "Trim", (.85, .62, .12), .01); B.box((-6.0, -.26, 4.9), (6.0, .26, 5.0), "Trim", (.85, .62, .12), .01)
-    B.label("WELCOME TO SUKAMAJU VILLAGE", .46, cream, (0, -.23, 5.72)); B.label("Careful, many school children", .28, (.95, .75, .2), (0, -.23, 5.26), bold=False); B.label("SAFE TRAVELS", .5, cream, (0, .23, 5.55), 180)
+    B.label("WELCOME TO RIVERSIDE VILLAGE", .46, cream, (0, -.23, 5.72)); B.label("Careful, people crossing", .28, (.95, .75, .2), (0, -.23, 5.26), bold=False); B.label("SAFE TRAVELS", .5, cream, (0, .23, 5.55), 180)
     B.roof(-3.0, 3.0, -.5, .5, 6.25, 35, .3, "Roof", .6); return B
 
 
@@ -271,7 +271,7 @@ def small(name):
         r = random.Random(2)
         for k in range(13): x = -1.45+.24*k; B.add(tube("b", [(x, 0, 0), (x+r.uniform(-.04, .04), 0, r.uniform(.95, 1.2))], .032, None, 6), "Trim", (.42+r.uniform(-.08, .08), .33, .14))
         for z in (.35, .85): B.add(tube("b", [(-1.55, .045, z), (1.55, .045, z+.03)], .03, None, 6), "Trim", (.46, .36, .15))
-    if name in ("Sign_School", "Sign_Bump", "Sign_Curve"):
+    if name in ("Sign_Depot", "Sign_Bump", "Sign_Curve"):
         B.pole(0, .03, 0, 2.6, .032, "Trim", (.45, .46, .47)); c = [(0, 1.88), (.40, 2.28), (0, 2.68), (-.40, 2.28)]; B.add(slab("s", "y", fillet(c, .04), -.015, .0, .003), "Trim", (.85, .55, .02)); B.add(slab("s", "y", fillet(grow(c, -.03), .04), -.019, -.01, .001), "Trim", DARK); B.add(slab("s", "y", fillet(grow(c, -.05), .04), -.022, -.01, .001), "Trim", (.85, .55, .02))
         if name == "Sign_Bump": B.add(prism("g", "y", [(-.2, 2.2), (.2, 2.2), (.12, 2.24), (.06, 2.32), (-.06, 2.32), (-.12, 2.24)], -.027, -.01), "Trim", DARK)
         elif name == "Sign_Curve": B.add(tube("g", [(-.10, -.02, 2.1), (-.10, -.02, 2.25), (-.02, -.02, 2.34), (.10, -.02, 2.42)], .025, None, 6), "Trim", DARK); B.add(prism("g", "y", [(.04, 2.46), (.18, 2.48), (.12, 2.35)], -.03, -.01), "Trim", DARK)
@@ -286,8 +286,8 @@ def small(name):
     return B
 
 
-JOBS = dict(House_A=lambda: house(0), House_B=lambda: house(1), House_C=lambda: house(2), Stall=stall, School=school, Kitchen=kitchen, Mosque=mosque, Gate=gate,
-            **{n: (lambda n=n: small(n)) for n in ("Pole", "Fence", "Bamboo", "Sign_School", "Sign_Bump", "Sign_Curve", "Marker", "Coin", "Turbo")})
+JOBS = dict(House_A=lambda: house(0), House_B=lambda: house(1), House_C=lambda: house(2), Stall=stall, Depot=depot, Warehouse=warehouse, Mosque=mosque, Gate=gate,
+            **{n: (lambda n=n: small(n)) for n in ("Pole", "Fence", "Bamboo", "Sign_Depot", "Sign_Bump", "Sign_Curve", "Marker", "Coin", "Turbo")})
 
 
 def preview(objs, path):
@@ -304,6 +304,6 @@ def preview(objs, path):
 if __name__ == "__main__":
     names = [a for a in sys.argv[sys.argv.index("--")+1:] if a in JOBS] or list(JOBS)
     for n in names:
-        reset(); o = JOBS[n]().finish(n, cells=.9 if n in ("House_A", "House_B", "House_C", "FoodStall", "Mosque", "Kitchen") else 1.5 if n in ("School", "Gate") else 0, ao=n not in ("Coin", "Turbo"))
+        reset(); o = JOBS[n]().finish(n, cells=.9 if n in ("House_A", "House_B", "House_C", "FoodStall", "Mosque", "Warehouse") else 1.5 if n in ("Depot", "Gate") else 0, ao=n not in ("Coin", "Turbo"))
         export(f"{ART}/{n}.fbx", [o])
         if "look" in sys.argv: preview([o], f"{os.environ['SHOTS']}/b_{n}.png")

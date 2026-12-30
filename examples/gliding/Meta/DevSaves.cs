@@ -14,12 +14,12 @@ namespace Example.Meta
             d.tutorialDone = true;
             if (kind == "all")
             {
-                // Every mission is recorded as finished with two paw prints, enough to unlock all three worlds.
+                // Every mission is recorded as finished with two badges, enough to unlock all three worlds.
                 for (int w = 1; w <= WorldIds.Count; w++)
                     for (int i = 1; i <= WorldIds.MissionsPerWorld; i++)
                     {
                         var r = d.Mission(MetaService.MissionId(w, i), true);
-                        r.completions = 1; r.pawBits = 3; r.bestTime = 92f;
+                        r.completions = 1; r.badgeBits = 3; r.bestTime = 92f;
                     }
                 d.settings.consent = Consent.Denied;
                 return;
@@ -28,16 +28,16 @@ namespace Example.Meta
             for (int i = 0; i < done; i++)
             {
                 var r = d.Mission(MetaService.MissionId(i / 10 + 1, i % 10 + 1), true);
-                r.completions = 1; r.pawBits = kind == "rich" ? (i % 4 == 1 ? 3 : i % 5 == 3 ? 5 : 7) : (i % 2 == 0 ? 3 : 1);
+                r.completions = 1; r.badgeBits = kind == "rich" ? (i % 4 == 1 ? 3 : i % 5 == 3 ? 5 : 7) : (i % 2 == 0 ? 3 : 1);
                 r.bestTime = 92f;
             }
-            d.fish = kind == "rich" ? 1284 : 146;
-            int kittens = kind == "rich" ? 11 : 2;
-            for (int i = 0; i < kittens; i++) d.kittens.Add(KittenIds.All[i]);
+            d.gems = kind == "rich" ? 1284 : 146;
+            int buddies = kind == "rich" ? 11 : 2;
+            for (int i = 0; i < buddies; i++) d.buddies.Add(BuddyIds.All[i]);
             if (kind == "rich")
             {
                 d.upgrades = new[] { 6, 3, 10, 1 };
-                d.cosmetics.Add("Canopy/matcha"); d.cosmetics.Add("Board/fish"); d.cosmetics.Add("Hat/caping");
+                d.cosmetics.Add("Canopy/matcha"); d.cosmetics.Add("Board/gems"); d.cosmetics.Add("Hat/caping");
                 d.loadout.canopy = "matcha"; d.loadout.hat = "caping";
                 d.settings.consent = Consent.Denied;
             }

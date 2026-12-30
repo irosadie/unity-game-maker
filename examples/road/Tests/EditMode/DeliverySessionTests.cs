@@ -11,11 +11,11 @@ namespace Example.Tests.EditMode
         private static DeliverySession NewSession(float suspension = 1f, int die = 6) =>
             new(new DeliveryMission("m1", 100, 360, 420, 510), suspension, () => die);
 
-        // Loses the given number of trays out of 100.
-        // The lightest crash that spills takes 10 trays of 100, divided by the suspension quality.
-        private static DeliverySession Spilled(int trays)
+        // Loses the given number of parcels out of 100.
+        // The lightest crash that spills takes 10 parcels of 100, divided by the suspension quality.
+        private static DeliverySession Spilled(int parcels)
         {
-            var s = NewSession(10f / trays);
+            var s = NewSession(10f / parcels);
             s.Crash(CargoCondition.SpillSeverity);
             return s;
         }
@@ -33,7 +33,7 @@ namespace Example.Tests.EditMode
         [TestCase(15, ExpectedResult = 2)]
         [TestCase(16, ExpectedResult = 1)]
         [TestCase(30, ExpectedResult = 1)]
-        public int StarsFollowIntactTrays(int lost)
+        public int StarsFollowIntactParcels(int lost)
         {
             var s = Spilled(lost);
             s.Arrive();
@@ -81,14 +81,14 @@ namespace Example.Tests.EditMode
         {
             var bumped = NewSession();
             bumped.Crash(CargoCondition.SpillSeverity - 0.01f);
-            Assert.That(bumped.Cargo.IntactTrays, Is.EqualTo(100));
+            Assert.That(bumped.Cargo.IntactParcels, Is.EqualTo(100));
 
             var stiff = NewSession();
             var soft = NewSession(2f);
             stiff.Crash(1f);
             soft.Crash(1f);
-            Assert.That(stiff.Cargo.IntactTrays, Is.EqualTo(75));
-            Assert.That(soft.Cargo.IntactTrays, Is.EqualTo(88));
+            Assert.That(stiff.Cargo.IntactParcels, Is.EqualTo(75));
+            Assert.That(soft.Cargo.IntactParcels, Is.EqualTo(88));
         }
 
         [TestCase(1, ExpectedResult = 100)]
@@ -99,7 +99,7 @@ namespace Example.Tests.EditMode
         {
             var s = NewSession(die: die);
             s.Crash(0.6f); // Spills in proportion: six tenths of a quarter.
-            return s.Cargo.IntactTrays;
+            return s.Cargo.IntactParcels;
         }
 
         [Test]
@@ -112,7 +112,7 @@ namespace Example.Tests.EditMode
             var s = NewSession();
             s.Crash(5f);
             Assert.That(s.Status, Is.EqualTo(DeliveryStatus.EnRoute));
-            Assert.That(s.Cargo.IntactTrays, Is.InRange(70, 95));
+            Assert.That(s.Cargo.IntactParcels, Is.InRange(70, 95));
         }
 
         [Test]

@@ -13,10 +13,10 @@ namespace Example.World
         public IWorldView BuildMission(RouteProfile route, Transform parent) => new MissionView(route, parent);
         public IWorldView BuildHome(Transform parent) => new HomeView(parent);
 
-        /// <summary>"fish", "package". Shared mesh and material, no need to release.</summary>
+        /// <summary>"gems", "package". Shared mesh and material, no need to release.</summary>
         public GameObject CreateProp(string id, Transform parent)
         {
-            var a = WorldAssets.Get; var go = new GameObject(id); go.transform.SetParent(parent, false); go.AddComponent<MeshFilter>().sharedMesh = a.Mesh(id); var r = go.AddComponent<MeshRenderer>(); r.sharedMaterial = id == "fish" ? a.fish : a.wood;
+            var a = WorldAssets.Get; var go = new GameObject(id); go.transform.SetParent(parent, false); go.AddComponent<MeshFilter>().sharedMesh = a.Mesh(id); var r = go.AddComponent<MeshRenderer>(); r.sharedMaterial = id == "gems" ? a.gems : a.wood;
             r.shadowCastingMode = id == "package" ? ShadowCastingMode.On : ShadowCastingMode.Off; r.lightProbeUsage = LightProbeUsage.Off; r.reflectionProbeUsage = ReflectionProbeUsage.Off; return go;
         }
     }

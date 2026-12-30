@@ -12,7 +12,7 @@ namespace Example.Gameplay.Vehicle
         [Tooltip("Brake torque per wheel at full pedal, in Nm.")]
         [SerializeField, Min(0f)] private float brakeTorque = 1000f;
         [SerializeField, Range(10f, 45f)] private float maxSteerAngle = 32f;
-        [Tooltip("Higher values protect the trays better.")]
+        [Tooltip("Higher values protect the parcels better.")]
         [SerializeField, Min(0.1f)] private float suspensionQuality = 1f;
 
         public string DisplayName => displayName;

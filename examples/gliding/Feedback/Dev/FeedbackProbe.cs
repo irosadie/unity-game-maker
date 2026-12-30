@@ -10,7 +10,7 @@ namespace Example.Feedback
 {
     /// <summary>
     /// Inspection tool, only in development builds.
-    ///   --fx splash@1.5,enough@3,smooth@4,kitten@5,guide@6,guide0@8,ground@9   triggers effects at given seconds
+    ///   --fx splash@1.5,enough@3,smooth@4,buddy@5,guide@6,guide0@8,ground@9   triggers effects at given seconds
     ///   mission:w2_m01, restart, home, pause, resume                     can also be used in --fx for endurance tests
     ///   --trail petal   --reduced                                         forces a trail style / reduced motion
     ///   --audio FILE.wav [--audio-seconds 70]                             records the sound mix in real time (use with --autoplay, not --capture)
@@ -87,7 +87,7 @@ namespace Example.Feedback
                 case "enough": GameEvents.RaiseLanded(Land(LandingKind.Okay)); break;
                 case "splash": GameEvents.RaiseLanded(Land(LandingKind.Splash)); break;
                 case "ground": GameEvents.RaiseLanded(Land(LandingKind.Okay, false)); break;
-                case "cat": GameEvents.RaiseKittenFound("marmalade", s.position + s.Forward * 5f + Vector3.up, true); break;
+                case "cat": GameEvents.RaiseBuddyFound("marmalade", s.position + s.Forward * 5f + Vector3.up, true); break;
                 case "combo": GameEvents.RaiseComboChanged(5); break;
                 case "guide": GameEvents.RaiseGuideChanged(1, s.Forward); break;
                 case "guide0": GameEvents.RaiseGuideChanged(0, s.Forward); break;
@@ -108,8 +108,8 @@ namespace Example.Feedback
             tap = FindFirstObjectByType<AudioListener>().gameObject.AddComponent<Tap>();
             origin = AudioSettings.dspTime;
             GameEvents.Launched += (p, v) => Note($"takeoff v={v:0}"); GameEvents.CanopyOpened += () => Note("canopy"); GameEvents.DiveStarted += () => Note("dive");
-            GameEvents.SwoopStarted += v => Note($"swing v={v:0}"); GameEvents.Landed += e => Note($"landed {e.kind} v={e.speed:0}"); GameEvents.FishCollected += (p, n) => Note($"fish {n}");
-            GameEvents.KittenFound += (n, p, b) => Note("kitten"); GameEvents.ComboChanged += c => Note($"combo {c}"); GameEvents.MissionFinished += r => Note("arrived"); GameEvents.ScreenChanged += s => Note("screen " + s);
+            GameEvents.SwoopStarted += v => Note($"swing v={v:0}"); GameEvents.Landed += e => Note($"landed {e.kind} v={e.speed:0}"); GameEvents.GemCollected += (p, n) => Note($"gems {n}");
+            GameEvents.BuddyFound += (n, p, b) => Note("buddy"); GameEvents.ComboChanged += c => Note($"combo {c}"); GameEvents.MissionFinished += r => Note("arrived"); GameEvents.ScreenChanged += s => Note("screen " + s);
         }
 
         void Note(string what) => Debug.Log($"EXAMPLE SOUND {AudioSettings.dspTime - origin:0.00} {what}");

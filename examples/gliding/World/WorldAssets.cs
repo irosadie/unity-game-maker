@@ -12,7 +12,7 @@ namespace Example.World
         public static WorldAssets Get => instance ??= new WorldAssets();
 
         public readonly Material sky = Mat("Sky"), water = Mat("Water"), terrain = Mat("Terrain"), backdrop = Mat("Backdrop"), flow = Mat("Flow"), cloudSea = Mat("CloudSea"), plants = Mat("Plants"), landmark = Mat("Landmark"), wood = Mat("Wood"),
-            puff = Mat("Puff"), puffGlow = Mat("PuffGlow"), puffLeaf = Mat("PuffLeaf"), fish = Mat("Fish"), creature = Mat("Creature"), glow = Mat("Glow"), boat = Mat("Boat");
+            puff = Mat("Puff"), puffGlow = Mat("PuffGlow"), puffLeaf = Mat("PuffLeaf"), gems = Mat("Gem"), creature = Mat("Creature"), glow = Mat("Glow"), boat = Mat("Boat");
         public readonly Texture2D noise = Resources.Load<Texture2D>("World/Noise");
         readonly Dictionary<string, Mesh> meshes = new Dictionary<string, Mesh>();
 

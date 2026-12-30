@@ -27,7 +27,7 @@ namespace Example.Domain.Progress
 
     public sealed class SaveDeliveryResultUseCase
     {
-        private const int LastMinutes = 3; // Game minutes left until the school expects the food: twenty real seconds.
+        private const int LastMinutes = 3; // Game minutes left until the depot expects the cargo: twenty real seconds.
         private const float FastOnRoughSeconds = 10f;
 
         private readonly IProgressRepository _repository;
@@ -91,9 +91,9 @@ namespace Example.Domain.Progress
             progress.SetCount(Metric.BestCalmStreak, Math.Max(progress.Value(Metric.BestCalmStreak), streak));
             if (!delivered) return gains;
 
-            var clean = session.Cargo.IntactTrays == session.Cargo.TotalTrays;
+            var clean = session.Cargo.IntactParcels == session.Cargo.TotalParcels;
             gains[Metric.Deliveries] = 1;
-            gains[Metric.TraysDelivered] = session.Cargo.IntactTrays;
+            gains[Metric.ParcelsDelivered] = session.Cargo.IntactParcels;
             gains[Metric.CleanDeliveries] = clean ? 1 : 0;
             var minutesLeft = session.TargetAt - session.Now;
             gains[Metric.OnTimeDeliveries] = minutesLeft >= 0d ? 1 : 0;

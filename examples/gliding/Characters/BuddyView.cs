@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace Example.Characters
 {
-    /// <summary>Kitten: waves to be picked up, or sits nicely as a passenger on the board.</summary>
-    public sealed class KittenView : MonoBehaviour
+    /// <summary>Buddy: waves to be picked up, or sits nicely as a passenger on the board.</summary>
+    public sealed class BuddyView : MonoBehaviour
     {
         Rig rig; Mesh accessory;
         int body, head, earL, earR, arm, tail, eyeL, eyeR;
@@ -12,8 +12,8 @@ namespace Example.Characters
 
         internal void Build(string id)
         {
-            var look = Coats.Kitten(id);
-            rig = new Rig("kitten", transform, look.palette);
+            var look = Coats.Buddy(id);
+            rig = new Rig("buddy", transform, look.palette);
             body = rig.Index("body"); head = rig.Index("head"); earL = rig.Index("earL"); earR = rig.Index("earR"); arm = rig.Index("armR"); tail = rig.Index("tail"); eyeL = rig.Index("eyeL"); eyeR = rig.Index("eyeR");
             armBind = rig.RestRotation(arm); armRest = armBind * Vector3.forward;
             var source = CharacterFactory.Load<Mesh>("acc_" + look.accessory);

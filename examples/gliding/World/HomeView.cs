@@ -12,7 +12,7 @@ namespace Example.World
     {
         readonly WorldParts parts; readonly WorldLook look = WorldLook.Home; readonly Vegetation plants; readonly Transform backdrop; readonly float level; readonly WorldStats stats; readonly Transform boat; readonly Vector3 boatAt;
         public Vector3 RecipientPoint { get; }
-        public Vector3[] KittenPoints { get; }
+        public Vector3[] BuddyPoints { get; }
 
         public HomeView(Transform parent)
         {
@@ -37,7 +37,7 @@ namespace Example.World
             // a small moored boat
             var h = new MeshBrush(); Carpentry.Hull(h, 5.8f, .95f, .8f, .55f, WorldLook.Hex("3F8F8C"), WorldLook.Hex("F6E6C4"), WorldLook.Hex("C99A68"), true); for (int i = -1; i <= 1; i++) h.Box(new Vector3(0f, .12f, i * 1.45f), new Vector3(i == 0 ? 1.42f : 1.08f, .09f, .5f), Carpentry.Plank, .02f); boatAt = new Vector3(o.x + 1.35f, level + .1f, o.z + 7.6f); boat = parts.Place("Boat", parts.Own(h.ToMesh("Boat")), a.wood, boatAt, true).transform; boat.localRotation = Quaternion.Euler(0f, 9f, 0f);
             foreach (var z in new[] { -1.45f, 0f, 1.45f }) for (int s = -1; s <= 1; s += 2) if (z != 1.45f || s < 0) points.Add(boatAt + Quaternion.Euler(0f, 9f, 0f) * new Vector3(s * (z == 0f ? .42f : .34f), .17f, z)); points.Add(o + new Vector3(2.35f, 0f, .5f));
-            KittenPoints = points.ToArray(); stats = WorldStats.Create(parts.root); Debug.Log($"EXAMPLE WORLD home: {clock.ElapsedMilliseconds} ms, {KittenPoints.Length} kitten points, {plants.Total} plants");
+            BuddyPoints = points.ToArray(); stats = WorldStats.Create(parts.root); Debug.Log($"EXAMPLE WORLD home: {clock.ElapsedMilliseconds} ms, {BuddyPoints.Length} buddy points, {plants.Total} plants");
         }
 
         static void Lanterns(MeshBrush b, MeshBrush glow)

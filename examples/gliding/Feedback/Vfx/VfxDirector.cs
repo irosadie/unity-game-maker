@@ -288,7 +288,7 @@ namespace Example.Feedback
             }
         }
 
-        public void Fish(Vector3 p, int streak)
+        public void Gem(Vector3 p, int streak)
         {
             var s = readout?.State ?? default; Vector3 carry = s.Velocity * 0.62f;
             ParticleKit.Emit(kit.Rings, p, carry, 1.15f + 0.05f * Mathf.Min(streak, 10), 0.28f, new Color32(255, 222, 130, 170));
@@ -301,7 +301,7 @@ namespace Example.Feedback
             }
         }
 
-        public void Kitten(Vector3 p, bool secret)
+        public void Buddy(Vector3 p, bool secret)
         {
             var s = readout?.State ?? default; Vector3 carry = s.Velocity * 0.5f; p += Vector3.up * 0.5f;
             ParticleKit.Emit(kit.Rings, p, carry, 4.2f, 0.6f, new Color32(255, 214, 160, 170)); ParticleKit.Emit(kit.Rings, p, carry, 2.6f, 0.45f, new Color32(255, 246, 220, 150));

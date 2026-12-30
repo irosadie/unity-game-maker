@@ -12,7 +12,7 @@ using UnityEngine;
 namespace Example.Gameplay.Delivery
 {
     /// <summary>
-    /// What can go wrong on the way besides spilled food: running out of fuel, running a red light and
+    /// What can go wrong on the way besides dropped cargo: running out of fuel, running a red light and
     /// the police who come after that; also what the weather changes about them. Driven by <see cref="DeliveryRunner"/>.
     /// </summary>
     public sealed class RoadRules : MonoBehaviour
@@ -25,7 +25,7 @@ namespace Example.Gameplay.Delivery
         private const float WaitingMeters = 9f;
         private const float ReverseLockMeters = 25f;
         private const float PoliceStartMeters = 11f; // Close enough to be seen in the chase view.
-        private const float ChaseBrakeLimit = 0.38f; // Pulling over must not throw the trays.
+        private const float ChaseBrakeLimit = 0.38f; // Pulling over must not throw the parcels.
         private const float TowWaitSeconds = 3f;
         private const float TowDelaySeconds = 60f;
         private const int TowPrice = 20;
@@ -153,7 +153,7 @@ namespace Example.Gameplay.Delivery
         }
 
         /// <summary>
-        /// Reaching the school in the middle of a chase ends it with the plain fine. Nobody pulled over, so it does not
+        /// Reaching the depot in the middle of a chase ends it with the plain fine. Nobody pulled over, so it does not
         /// count as that, and no letter is spent: there is no time left to save with one.
         /// </summary>
         public void Arriving()
@@ -322,7 +322,7 @@ namespace Example.Gameplay.Delivery
         }
 
         /// <summary>The load has just taken a hard hit.</summary>
-        /// <param name="spilled">How many trays it cost; zero when luck held.</param>
+        /// <param name="spilled">How many parcels it cost; zero when luck held.</param>
         public void Jolted(int spilled) => Show(spilled > 0 ? Notice.Spilled : Notice.Shaken, spilled);
 
         private void Show(Notice message, int value = 0)

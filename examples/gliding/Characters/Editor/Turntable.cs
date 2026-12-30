@@ -63,16 +63,16 @@ namespace Example.Characters.EditorTools
             var skin = go.GetComponent<SkinnedMeshRenderer>(); skin.sharedMesh = UnityEngine.Object.Instantiate(skin.sharedMesh); MeshPainter.Paint(skin.sharedMesh, palette); return go;
         }
 
-        static void Kittens()
+        static void Buddies()
         {
             var ids = new[] { "otter", "tapir", "turtle", "hornbill", "proboscis", "dolphin" }; GameObject last = null;
             Sheet("npc", 6, new[] { (180f, 6f), (222f, 8f), (90f, 5f), (10f, 12f) }, i => { if (last != null) UnityEngine.Object.DestroyImmediate(last); last = Rig("npc_" + ids[i], null); return (new Vector3(0f, 0.92f, 0f), 4.4f); });
             UnityEngine.Object.DestroyImmediate(last);
-            var row = new List<GameObject>(); var all = Example.Core.KittenIds.All;
+            var row = new List<GameObject>(); var all = Example.Core.BuddyIds.All;
             Sheet("cat", 6, new[] { (180f, 8f) }, r =>
             {
                 foreach (var g in row) UnityEngine.Object.DestroyImmediate(g); row.Clear();
-                for (int k = 0; k < 5; k++) { var look = Coats.Kitten(all[r * 5 + k]); var g = Rig("kitten", look.palette); g.transform.position = Vector3.right * (2 - k) * 0.95f; row.Add(g);
+                for (int k = 0; k < 5; k++) { var look = Coats.Buddy(all[r * 5 + k]); var g = Rig("buddy", look.palette); g.transform.position = Vector3.right * (2 - k) * 0.95f; row.Add(g);
                     var a = new GameObject("acc", typeof(MeshFilter), typeof(MeshRenderer)); a.transform.SetParent(g.transform, false); var m = UnityEngine.Object.Instantiate(Resources.Load<Mesh>("Characters/acc_" + look.accessory)); MeshPainter.Paint(m, look.palette); a.GetComponent<MeshFilter>().sharedMesh = m; a.GetComponent<MeshRenderer>().sharedMaterial = Resources.Load<Material>("Characters/Fur"); }
                 return (new Vector3(0f, 0.42f, 0f), 9.2f);
             });
@@ -89,8 +89,8 @@ namespace Example.Characters.EditorTools
             go = (GameObject)UnityEngine.Object.Instantiate(Resources.Load("Characters/canopy")); skin = go.GetComponent<SkinnedMeshRenderer>(); skin.sharedMesh = UnityEngine.Object.Instantiate(skin.sharedMesh); MeshPainter.Paint(skin.sharedMesh, Coats.CanopyFor("caramel"));
             Sheet("canopy", 1, new[] { (180f, 5f), (40f, -25f), (90f, 5f), (0f, 10f) }, _ => (new Vector3(0f, 4f, 0f), 13f));
             UnityEngine.Object.DestroyImmediate(go);
-            var names = new[] { "board_coconut", "board_watermelon", "board_fish", "board_cloud", "board_wood", "hat_courier_cap", "hat_caping", "hat_leaf_crown", "hat_pilot_goggles", "package" };
-            var made = new GameObject[1]; Kittens();
+            var names = new[] { "board_coconut", "board_watermelon", "board_gems", "board_cloud", "board_wood", "hat_courier_cap", "hat_caping", "hat_leaf_crown", "hat_pilot_goggles", "package" };
+            var made = new GameObject[1]; Buddies();
             Sheet("gear", names.Length, new[] { (200f, 35f), (0f, 50f), (90f, 5f) }, i =>
             {
                 if (made[0] != null) UnityEngine.Object.DestroyImmediate(made[0]); made[0] = new GameObject(names[i], typeof(MeshFilter), typeof(MeshRenderer)); var m = Resources.Load<Mesh>("Characters/" + names[i]);
@@ -101,7 +101,7 @@ namespace Example.Characters.EditorTools
         sealed class FakeReadout : IGlideReadout
         {
             public GlideState s; public GlideTuning tuning;
-            public GlideState State => s; public GlideTuning Tuning => tuning; public float Progress => 0f; public int Combo => 0; public int Fish => 0; public bool Paused => false;
+            public GlideState State => s; public GlideTuning Tuning => tuning; public float Progress => 0f; public int Combo => 0; public int Gem => 0; public bool Paused => false;
         }
 
         /// <summary>All main poses with a made-up state, simulated at 60 steps per second.</summary>
@@ -111,8 +111,8 @@ namespace Example.Characters.EditorTools
             var f = new CharacterFactory(); var root = new GameObject("Test").transform; var clock = System.Diagnostics.Stopwatch.StartNew(); double Lap() { double t = clock.Elapsed.TotalMilliseconds; clock.Restart(); return t; }
             for (int i = 0; i < 3; i++)
             {
-                var p = (HeroView)f.CreatePlayer(root); p.Build(); double player = Lap(); foreach (var id in NpcIds.All) f.CreateNpc(id, root); double npc = Lap(); foreach (var id in KittenIds.All) f.CreateKitten(id, root); double kitten = Lap();
-                Debug.Log($"EXAMPLE TIME round {i}: Hero {player:0.0} ms, 6 NPCs {npc:0.0} ms, 30 kittens {kitten:0.0} ms");
+                var p = (HeroView)f.CreatePlayer(root); p.Build(); double player = Lap(); foreach (var id in NpcIds.All) f.CreateNpc(id, root); double npc = Lap(); foreach (var id in BuddyIds.All) f.CreateBuddy(id, root); double buddy = Lap();
+                Debug.Log($"EXAMPLE TIME round {i}: Hero {player:0.0} ms, 6 NPCs {npc:0.0} ms, 30 buddies {buddy:0.0} ms");
             }
         }
 
@@ -145,7 +145,7 @@ namespace Example.Characters.EditorTools
         {
             Studio(); var read = new FakeReadout { tuning = ScriptableObject.CreateInstance<GlideTuning>() };
             var view = new GameObject("Hero").AddComponent<HeroView>(); view.Build(); view.Bind(read);
-            void Run(float seconds, GlideState s) { read.s = s; for (float t = 0f; t < seconds; t += 1f / 60f) { read.s.modeTime += 1f / 60f; view.Tick(1f / 60f); foreach (var k in view.GetComponentsInChildren<KittenView>()) k.Tick(1f / 60f); } }
+            void Run(float seconds, GlideState s) { read.s = s; for (float t = 0f; t < seconds; t += 1f / 60f) { read.s.modeTime += 1f / 60f; view.Tick(1f / 60f); foreach (var k in view.GetComponentsInChildren<BuddyView>()) k.Tick(1f / 60f); } }
             GlideState Surf(float steer = 0f, bool press = false) => new GlideState { mode = GlideMode.Surf, speed = 16f, steer = steer, bank = steer * 40f, diving = press, overWater = true };
             GlideState Air(GlideMode m, float pitch, float steer = 0f, float v = 14f) => new GlideState { mode = m, speed = v, steer = steer, bank = steer * 40f, pitch = pitch, canopy = m == GlideMode.Launch ? 0f : 1f, diving = m == GlideMode.Dive };
             var steps = new (string, Action)[]
@@ -159,7 +159,7 @@ namespace Example.Characters.EditorTools
             Run(2f, Air(GlideMode.Glide, -5f)); Sheet("hang", 1, new[] { (0f, 11f), (150f, 5f), (270f, 6f) }, _ => (new Vector3(0f, 3.6f, 0f), 15f));
             view.PlayIdle(); read.s = default; for (int i = 0; i < 120; i++) view.Tick(1f / 60f);
             Sheet("relaxed", 1, new[] { (180f, 8f), (215f, 8f), (90f, 8f) }, _ => (new Vector3(0f, 0.95f, 0f), 5f));
-            var furs = new[] { "orange", "grey", "black", "white", "calico", "siam" }; var hats = new[] { "none", "courier_cap", "caping", "leaf_crown", "pilot_goggles", "none" }; var boards = new[] { "coconut", "watermelon", "fish", "cloud", "wood", "coconut" }; var wings = new[] { "caramel", "strawberry", "matcha", "sky", "sunset", "batik" };
+            var furs = new[] { "orange", "grey", "black", "white", "calico", "siam" }; var hats = new[] { "none", "courier_cap", "caping", "leaf_crown", "pilot_goggles", "none" }; var boards = new[] { "coconut", "watermelon", "gems", "cloud", "wood", "coconut" }; var wings = new[] { "caramel", "strawberry", "matcha", "sky", "sunset", "batik" };
             Sheet("costumes", 6, new[] { (180f, 8f), (20f, 10f) }, i => { view.SetCosmetics(new CosmeticLoadout { fur = furs[i], hat = hats[i], board = boards[i], canopy = wings[i] }); for (int k = 0; k < 75; k++) view.Tick(1f / 60f); return (new Vector3(0f, 1.15f, 0f), 6f); });
             view.ResetPose(); Sheet("wings", 6, new[] { (180f, -8f), (20f, 14f) }, i => { view.SetCosmetics(new CosmeticLoadout { fur = furs[i], hat = hats[i], board = boards[i], canopy = wings[i] }); Run(1.5f, Air(GlideMode.Glide, -5f)); return (new Vector3(0f, 3.6f, 0f), 15f); });
             UnityEngine.Object.DestroyImmediate(view.gameObject);

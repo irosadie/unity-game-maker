@@ -8,13 +8,13 @@ using UnityEngine;
 namespace Example.Meta
 {
     public enum BuyResult { Ok, NotEnough, NotAllowed }
-    public enum LockKind { Open, PreviousMission, WorldPaws, PreviousWorld, ComingSoon }
+    public enum LockKind { Open, PreviousMission, WorldBadges, PreviousWorld, ComingSoon }
 
     /// <summary>Why a mission is locked, to be explained on the map.</summary>
     public struct LockInfo
     {
         public LockKind kind;
-        /// <summary>The world whose paw prints are needed, or the number of the previous mission.</summary>
+        /// <summary>The world whose badges are needed, or the number of the previous mission.</summary>
         public int world, mission, have, need;
         public bool Open => kind == LockKind.Open;
     }
@@ -23,9 +23,9 @@ namespace Example.Meta
     public struct RewardExtras
     {
         public int dailyBonus, supporterBonus;
-        public int pawBits, newPawBits;
+        public int badgeBits, newBadgeBits;
         public bool replay, dailyMission, canDouble;
-        public int newKittens;
+        public int newBuddies;
     }
 
     /// <summary>
@@ -82,38 +82,38 @@ namespace Example.Meta
         public float SteerSensitivity => Data.settings.steer;
         public float MusicVolume => Data.settings.music;
         public float SfxVolume => Data.settings.sfx;
-        public string[] KittensOwned => Data.kittens.ToArray();
+        public string[] BuddiesOwned => Data.buddies.ToArray();
 
-        public int Fish => Data.fish;
+        public int Gem => Data.gems;
 
         // ---------- Missions ----------
         public MissionDefinition Def(string id) { foreach (var m in catalog()) if (m.id == id) return m; return null; }
         public static string MissionId(int world, int index) => $"w{world}_m{index:00}";
-        public int PawBits(string id) => Data.Mission(id)?.pawBits ?? 0;
+        public int BadgeBits(string id) => Data.Mission(id)?.badgeBits ?? 0;
         public bool Completed(string id) => (Data.Mission(id)?.completions ?? 0) > 0;
 
-        public int WorldPaws(int world)
+        public int WorldBadges(int world)
         {
             string prefix = "w" + world + "_"; int sum = 0;
-            foreach (var m in Data.missions) if (m.id.StartsWith(prefix, StringComparison.Ordinal)) sum += m.PawCount;
+            foreach (var m in Data.missions) if (m.id.StartsWith(prefix, StringComparison.Ordinal)) sum += m.BadgeCount;
             return sum;
         }
 
-        public int TotalPaws { get { int sum = 0; foreach (var m in Data.missions) sum += m.PawCount; return sum; } }
+        public int TotalBadges { get { int sum = 0; foreach (var m in Data.missions) sum += m.BadgeCount; return sum; } }
 
         public bool WorldUnlocked(int world)
         {
-            for (int w = 1; w < world; w++) if (WorldPaws(w) < WorldIds.PawsToUnlock) return false;
+            for (int w = 1; w < world; w++) if (WorldBadges(w) < WorldIds.BadgesToUnlock) return false;
             return true;
         }
 
-        /// <summary>Missions within a world unlock in order; the next world unlocks with 15 paw prints.</summary>
+        /// <summary>Missions within a world unlock in order; the next world unlocks with 15 badges.</summary>
         public LockInfo LockOf(int world, int index)
         {
             for (int w = 1; w < world; w++)
             {
-                int have = WorldPaws(w);
-                if (have < WorldIds.PawsToUnlock) return new LockInfo { kind = w == world - 1 ? LockKind.WorldPaws : LockKind.PreviousWorld, world = w, have = have, need = WorldIds.PawsToUnlock };
+                int have = WorldBadges(w);
+                if (have < WorldIds.BadgesToUnlock) return new LockInfo { kind = w == world - 1 ? LockKind.WorldBadges : LockKind.PreviousWorld, world = w, have = have, need = WorldIds.BadgesToUnlock };
             }
             if (Def(MissionId(world, index)) == null) return new LockInfo { kind = LockKind.ComingSoon };
             for (int i = index - 1; i >= 1; i--)
@@ -128,7 +128,7 @@ namespace Example.Meta
 
         public LockInfo LockOf(MissionDefinition m) => LockOf(m.world, m.index);
 
-        /// <summary>Suggested mission: an unfinished one, then one with missing paw prints, then the last one.</summary>
+        /// <summary>Suggested mission: an unfinished one, then one with missing badges, then the last one.</summary>
         public MissionDefinition Suggested(string except = null)
         {
             MissionDefinition incomplete = null, last = null;
@@ -138,7 +138,7 @@ namespace Example.Meta
                 last = m;
                 if (m.id == except) continue;
                 if (!Completed(m.id)) return m;
-                if (incomplete == null && PawBits(m.id) != 7) incomplete = m;
+                if (incomplete == null && BadgeBits(m.id) != 7) incomplete = m;
             }
             return incomplete ?? last;
         }
@@ -151,21 +151,21 @@ namespace Example.Meta
             int world = def?.world ?? 1;
             var record = Data.Mission(result.missionId, true);
             var x = new RewardExtras { replay = record.completions > 0 };
-            var r = Economy.Reward(def != null && def.baseReward > 0 ? def.baseReward : Economy.DefaultBase(world), x.replay, result.fishCollected, result.maxCombo);
+            var r = Economy.Reward(def != null && def.baseReward > 0 ? def.baseReward : Economy.DefaultBase(world), x.replay, result.gemCollected, result.maxCombo);
 
             bool nextWorldWasOpen = WorldUnlocked(world + 1);
-            int bits = Economy.PawBits(result);
-            x.newPawBits = bits & ~record.pawBits;
-            record.pawBits |= bits;
-            x.pawBits = record.pawBits;
-            r.newPaws = Count(x.newPawBits);
-            r.paws = record.PawCount;
+            int bits = Economy.BadgeBits(result);
+            x.newBadgeBits = bits & ~record.badgeBits;
+            record.badgeBits |= bits;
+            x.badgeBits = record.badgeBits;
+            r.newBadges = Count(x.newBadgeBits);
+            r.badges = record.BadgeCount;
             record.completions++;
             if (record.bestTime <= 0f || result.duration < record.bestTime) record.bestTime = result.duration;
             record.bestCombo = Mathf.Max(record.bestCombo, result.maxCombo);
 
-            foreach (string k in result.kittensFound ?? Array.Empty<string>())
-                if (!string.IsNullOrEmpty(k) && !Data.kittens.Contains(k)) { Data.kittens.Add(k); x.newKittens++; }
+            foreach (string k in result.buddiesFound ?? Array.Empty<string>())
+                if (!string.IsNullOrEmpty(k) && !Data.buddies.Contains(k)) { Data.buddies.Add(k); x.newBuddies++; }
 
             r.worldUnlocked = !nextWorldWasOpen && world < WorldIds.Count && WorldUnlocked(world + 1);
             r.nextMissionId = NextAfter(def)?.id;
@@ -180,7 +180,7 @@ namespace Example.Meta
             r.total += x.dailyBonus;
             if (Supporter) { x.supporterBonus = r.total; r.total *= 2; }
 
-            AddFish(r.total);
+            AddGem(r.total);
             r.rewardId = "r" + ++Data.rewardCounter;
             Data.doubleId = Supporter ? "" : r.rewardId;
             Data.doubleAmount = Supporter ? 0 : r.total;
@@ -190,8 +190,8 @@ namespace Example.Meta
             paid.Add(result, new Paid { summary = r, extras = x });
             Commit();
 
-            Track("mission_complete", ("mission", result.missionId), ("duration", result.duration), ("paws", r.paws), ("new_paws", r.newPaws),
-                ("air_share", result.duration > 0f ? result.airTime / result.duration : 0f), ("fish", result.fishCollected), ("fish_total", result.fishTotal), ("max_combo", result.maxCombo));
+            Track("mission_complete", ("mission", result.missionId), ("duration", result.duration), ("badges", r.badges), ("new_badges", r.newBadges),
+                ("air_share", result.duration > 0f ? result.airTime / result.duration : 0f), ("gems", result.gemCollected), ("gems_total", result.gemTotal), ("max_combo", result.maxCombo));
             Track("landing", ("mission", result.missionId), ("smooth", result.smoothLandings), ("okay", result.okayLandings), ("splash", result.splashes));
             return r;
         }
@@ -212,7 +212,7 @@ namespace Example.Meta
         }
 
         static int Count(int bits) => (bits & 1) + ((bits >> 1) & 1) + ((bits >> 2) & 1);
-        void AddFish(int n) { Data.fish += n; Data.fishEver += n; }
+        void AddGem(int n) { Data.gems += n; Data.gemEver += n; }
 
         // ---------- Upgrades ----------
         public int Level(Upgrade u) => Data.upgrades[(int)u];
@@ -224,8 +224,8 @@ namespace Example.Meta
             int level = Level(u);
             if (level != fromLevel || level >= Economy.MaxLevel) return BuyResult.NotAllowed;
             int cost = Economy.UpgradeCost(level + 1);
-            if (Data.fish < cost) return BuyResult.NotEnough;
-            Data.fish -= cost;
+            if (Data.gems < cost) return BuyResult.NotEnough;
+            Data.gems -= cost;
             Data.upgrades[(int)u] = level + 1;
             Commit();
             Track("upgrade_buy", ("item", u.ToString()), ("level", level + 1), ("price", cost));
@@ -234,20 +234,20 @@ namespace Example.Meta
 
         // ---------- Costume ----------
         public bool Owns(CosmeticItem i) => i.Free || Data.cosmetics.Contains(i.Key) ||
-            (i.paws > 0 && TotalPaws >= i.paws) || (i.kittens > 0 && Data.kittens.Count >= i.kittens);
+            (i.badges > 0 && TotalBadges >= i.badges) || (i.buddies > 0 && Data.buddies.Count >= i.buddies);
 
         public bool Wearing(CosmeticItem i) => Cosmetics.Get(Data.loadout, i.slot) == i.id;
 
         public BuyResult BuyCosmetic(CosmeticItem i)
         {
-            if (Owns(i) || i.fish <= 0) return BuyResult.NotAllowed;
-            if (Data.fish < i.fish) return BuyResult.NotEnough;
-            Data.fish -= i.fish;
+            if (Owns(i) || i.gems <= 0) return BuyResult.NotAllowed;
+            if (Data.gems < i.gems) return BuyResult.NotEnough;
+            Data.gems -= i.gems;
             Data.cosmetics.Add(i.Key);
             Data.loadout = Cosmetics.With(Data.loadout, i.slot, i.id);
             trial = null;
             Commit(true);
-            Track("cosmetic_equip", ("item", i.Key), ("price", i.fish));
+            Track("cosmetic_equip", ("item", i.Key), ("price", i.gems));
             return BuyResult.Ok;
         }
 
@@ -299,14 +299,14 @@ namespace Example.Meta
             return true;
         }
 
-        /// <summary>Doubles the last mission's reward. Returns the extra fish, 0 when cancelled or already done.</summary>
+        /// <summary>Doubles the last mission's reward. Returns the extra gems, 0 when cancelled or already done.</summary>
         public void DoubleReward(string rewardId, Action<int> done)
         {
             if (!CanOfferAd || Data.doubleId != rewardId || string.IsNullOrEmpty(rewardId)) { done(0); return; }
-            Ads.ShowRewarded("double_fish", (outcome, token) =>
+            Ads.ShowRewarded("double_gems", (outcome, token) =>
             {
                 int extra = outcome == AdOutcome.Completed ? ClaimDouble(rewardId, token) : 0;
-                Track("ad_reward", ("placement", "double_fish"), ("result", outcome.ToString()), ("fish", extra));
+                Track("ad_reward", ("placement", "double_gems"), ("result", outcome.ToString()), ("gems", extra));
                 done(extra);
             });
         }
@@ -316,7 +316,7 @@ namespace Example.Meta
             if (Data.doubleId != rewardId || !SpendAd(token)) return 0;
             int extra = Data.doubleAmount;
             Data.doubleId = ""; Data.doubleAmount = 0;
-            AddFish(extra);
+            AddGem(extra);
             Commit();
             return extra;
         }

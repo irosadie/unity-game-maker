@@ -19,7 +19,7 @@ namespace Example.Tests.EditMode
             using var vm = new HudViewModel(NewSession(), new DriveTelemetry(), new TurboTank(), new FuelTank(), Clear());
             Assert.That(vm.ClockText, Is.EqualTo("07.00"));
             Assert.That(vm.DeadlineText, Is.EqualTo("Target 08.30"));
-            Assert.That(vm.CargoText, Is.EqualTo("Ompreng 60/60"));
+            Assert.That(vm.CargoText, Is.EqualTo("Paket 60/60"));
             Assert.That(vm.CargoWidth.value.value, Is.EqualTo(100f));
             Assert.That(vm.ThirdStar.value, Is.EqualTo(1f));
         }
@@ -47,11 +47,11 @@ namespace Example.Tests.EditMode
 
             telemetry.Report(41.6f, 432f, 864f, "Ground");
             Assert.That(vm.SpeedText, Is.EqualTo("42"));
-            Assert.That(vm.DistanceText, Is.EqualTo("Sekolah 440 m"));
+            Assert.That(vm.DistanceText, Is.EqualTo("Gudang 440 m"));
             Assert.That(vm.SurfaceText, Is.EqualTo("Ground"));
 
             telemetry.Report(10f, 40f, 864f, "Aspal");
-            Assert.That(vm.DistanceText, Is.EqualTo("Berhenti di depan sekolah"));
+            Assert.That(vm.DistanceText, Is.EqualTo("Berhenti di depan gudang"));
         }
 
         [Test]
@@ -107,7 +107,7 @@ namespace Example.Tests.EditMode
         }
 
         [Test]
-        public void TellsAboutTheFineAtTheSchoolGate()
+        public void TellsAboutTheFineAtTheDepotGate()
         {
             var session = NewSession();
             using var vm = new HudViewModel(session, new DriveTelemetry(), new TurboTank(), new FuelTank(), Clear());
@@ -115,7 +115,7 @@ namespace Example.Tests.EditMode
             session.Tally.FineOnArrival = PoliceChase.Fine;
             session.Arrive();
             Assert.That(vm.ResultTitle, Is.EqualTo("Terkirim: 2 dari 3 bintang"));
-            Assert.That(vm.ResultDetail, Does.Contain("Polisi menyusul sampai sekolah, denda 25 koin"));
+            Assert.That(vm.ResultDetail, Does.Contain("Polisi menyusul sampai gudang, denda 25 koin"));
         }
 
         [Test]

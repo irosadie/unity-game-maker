@@ -6,9 +6,9 @@ namespace Example.Feedback
     /// <summary>Vibration following the table in PRD section 10. Devices without a vibration motor, or desktop: silent.</summary>
     public sealed class HapticDirector
     {
-        const float FishGap = 0.07f;
+        const float GemGap = 0.07f;
         readonly IHapticDevice device = HapticDevice.Create();
-        float fishClock, diveClock, diveTime;
+        float gemClock, diveClock, diveTime;
         bool diving;
 
         public bool Enabled { get; set; } = true;
@@ -18,15 +18,15 @@ namespace Example.Feedback
         public void Canopy() => Fire(Haptic.Medium);
         public void Swoop() => Fire(Haptic.Light);
         public void Finished() => Fire(Haptic.DoubleKnock);
-        public void Kitten() => Fire(Haptic.DoubleLight);
-        public void Fish() { if (fishClock > 0f) return; fishClock = FishGap; Fire(Haptic.VeryLight); }
+        public void Buddy() => Fire(Haptic.DoubleLight);
+        public void Gem() { if (gemClock > 0f) return; gemClock = GemGap; Fire(Haptic.VeryLight); }
         public void Landed(LandingKind kind) => Fire(kind == LandingKind.Smooth ? Haptic.SoftLong : kind == LandingKind.Okay ? Haptic.Medium : Haptic.Heavy);
         public void DiveStart() { diving = true; diveTime = 0f; diveClock = 0f; }
 
         /// <summary>Diving: a soft pulse that gets stronger and faster as the dive goes on.</summary>
         public void Tick(float dt, in GlideState s)
         {
-            fishClock -= dt;
+            gemClock -= dt;
             if (!diving) return;
             if (s.mode != GlideMode.Dive) { diving = false; return; }
             diveTime += dt; diveClock -= dt;

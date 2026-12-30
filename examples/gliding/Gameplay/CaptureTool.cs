@@ -66,10 +66,10 @@ namespace Example.Gameplay
             float t0 = Time.time;
             if (Arg("--fps") != null)
             {
-                // Moment notes (video seconds) for choosing cuts: combo, fish, jump, landing.
+                // Moment notes (video seconds) for choosing cuts: combo, gems, jump, landing.
                 void Note(string what) => Debug.Log(string.Format(System.Globalization.CultureInfo.InvariantCulture, "EV {0:0.00} {1}", Time.time - t0, what));
                 GameEvents.ComboChanged += c => Note("combo " + c);
-                GameEvents.FishCollected += (_, streak) => Note("fish " + streak);
+                GameEvents.GemCollected += (_, streak) => Note("gems " + streak);
                 GameEvents.Launched += (_, speed) => Note("launch " + Mathf.RoundToInt(speed));
                 GameEvents.Landed += e => Note("land " + e.kind);
                 int step = Mathf.Max(1, 60 / int.Parse(Arg("--fps")));

@@ -21,9 +21,8 @@ def camera(d): d.rounded_rectangle([90, 280, 934, 830], 90, fill=255); d.polygon
 def pause(d): d.rounded_rectangle([250, 200, 440, 824], 60, fill=255); d.rounded_rectangle([584, 200, 774, 824], 60, fill=255)
 
 
-def tray(d):
-    d.rounded_rectangle([70, 250, 954, 774], 110, fill=255)
-    for b in ([140, 320, 480, 500], [520, 320, 884, 500], [140, 540, 380, 704], [420, 540, 620, 704], [660, 540, 884, 704]): d.rounded_rectangle(b, 36, fill=0)
+def parcel(d):
+    d.rounded_rectangle([120, 250, 904, 830], 60, fill=255); d.rectangle([120, 410, 904, 440], fill=0); d.rectangle([462, 250, 562, 590], fill=0)
 
 
 def truck(d):
@@ -31,8 +30,10 @@ def truck(d):
     for x in (230, 780): d.ellipse([x-115, 590, x+115, 820], fill=0); d.ellipse([x-85, 620, x+85, 790], fill=255)
 
 
-def school(d): d.rectangle([150, 480, 874, 860], fill=255); d.polygon([(90, 500), (512, 250), (934, 500)], fill=255); d.rectangle([440, 640, 584, 860], fill=0); [d.rectangle([x, 580, x+110, 690], fill=0) for x in (240, 674)]; d.rectangle([496, 60, 526, 260], fill=255); d.polygon([(526, 60), (720, 115), (526, 170)], fill=255)
+def depot(d):
+    d.polygon([(80, 420), (512, 220), (944, 420), (944, 860), (80, 860)], fill=255); d.rectangle([260, 520, 764, 860], fill=0)
+    for y in (560, 650, 740): d.rectangle([260, y, 764, y+36], fill=255)
 
 
 os.makedirs(OUT, exist_ok=True)
-for f in (left, right, gas, brake, bolt, star, coin, pause, tray, truck, school, horn, camera): icon(f.__name__.capitalize(), f)
+for f in (left, right, gas, brake, bolt, star, coin, pause, parcel, truck, depot, horn, camera): icon(f.__name__.capitalize(), f)

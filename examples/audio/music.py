@@ -12,7 +12,7 @@ RATE = 22050
 def bars(n): return np.zeros(int(round(n * 4 * BEAT * SR)))
 
 
-# Chord voices: (bass, [pad notes]). C pentatonic plus F in the bass/pad, never clashing with the fish notes.
+# Chord voices: (bass, [pad notes]). C pentatonic plus F in the bass/pad, never clashing with the gems notes.
 C9, C_E, AM7, FM7, FM9, G6, GS, DM7 = (36, [55, 60, 62, 64]), (40, [55, 60, 62, 67]), (33, [55, 57, 60, 64]), (41, [53, 57, 60, 64]), (41, [57, 60, 64, 67]), (43, [55, 59, 62, 64]), (43, [55, 60, 62, 67]), (38, [53, 57, 60, 62])
 
 

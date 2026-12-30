@@ -29,14 +29,14 @@ namespace Example.Core
                 if (k > 1f) { s.length = length * k; s.drop *= k; s.bend *= BendFactor; }
             }
 
-            var spots = m.islands.Concat(m.thermals).Concat(m.kittens).Append(m.secret).Append(m.landmark).Append(m.target)
+            var spots = m.islands.Concat(m.thermals).Concat(m.buddies).Append(m.secret).Append(m.landmark).Append(m.target)
                 .Where(p => p != null && p.Exists).ToArray();
             foreach (var p in spots) p.z = Remap(p.z, from, to);
 
             // Longer route: challenges that count something get a higher count.
             var goal = m.optionalGoal;
             if (goal != null && goal.type == "air_time") goal.count = Mathf.Round(goal.count * (m.world == WorldIds.CloudLake ? 6.3f : m.world == WorldIds.SunsetBay ? 5.2f : 5.5f));
-            if (goal != null && goal.type == "fish") goal.count = Mathf.Round(goal.count * 3f);
+            if (goal != null && goal.type == "gems") goal.count = Mathf.Round(goal.count * 3f);
             if (goal != null && (goal.type == "smooth_landing" || goal.type == "combo")) goal.count = Mathf.Round(goal.count * 2f);
             // Higher speed needs a roomier landing target.
             if (m.target != null && m.target.Exists) m.target.radius *= 1.4f;

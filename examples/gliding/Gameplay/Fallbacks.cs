@@ -8,7 +8,7 @@ namespace Example.Gameplay
     {
         public ICharacterView CreatePlayer(Transform parent) => Make("Hero (stand-in)", parent).AddComponent<FallbackCharacter>();
         public INpcView CreateNpc(string id, Transform parent) { var go = Make(id, parent); Shape(PrimitiveType.Capsule, go.transform, Vector3.up, Vector3.one); return go.AddComponent<FallbackNpc>(); }
-        public GameObject CreateKitten(string id, Transform parent) { var go = Make(id, parent); Shape(PrimitiveType.Sphere, go.transform, Vector3.up * 0.4f, Vector3.one * 0.8f); return go; }
+        public GameObject CreateBuddy(string id, Transform parent) { var go = Make(id, parent); Shape(PrimitiveType.Sphere, go.transform, Vector3.up * 0.4f, Vector3.one * 0.8f); return go; }
         internal static GameObject Make(string name, Transform parent) { var go = new GameObject(name); go.transform.SetParent(parent, false); return go; }
         internal static Transform Shape(PrimitiveType type, Transform parent, Vector3 pos, Vector3 scale)
         {
@@ -73,7 +73,7 @@ namespace Example.Gameplay
         sealed class View : IWorldView
         {
             public Vector3 RecipientPoint { get; }
-            public Vector3[] KittenPoints { get; } = System.Array.Empty<Vector3>();
+            public Vector3[] BuddyPoints { get; } = System.Array.Empty<Vector3>();
             public View(RouteProfile r, Transform parent)
             {
                 if (r == null) return;

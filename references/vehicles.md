@@ -1,6 +1,6 @@
 # Driving games and simulators
 
-Results from Ruang Kemudi (Android + Windows, Unity 6.3, URP). Example code: `examples/simulator/`. General formulas (braking, paths, camera) are in [math.md](math.md). For relaxed driving games (racing the clock, police, weather, easy mode, button steering) use [road-driving.md](road-driving.md); it also shows how traffic avoids passing through itself.
+Results from a driving simulator (Android + Windows, Unity 6.3, URP). Example code: `examples/simulator/`. General formulas (braking, paths, camera) are in [math.md](math.md). For relaxed driving games (racing the clock, police, weather, easy mode, button steering) use [road-driving.md](road-driving.md); it also shows how traffic avoids passing through itself.
 
 Contents: [What the user asked for](#what-the-user-asked-for) · [Structure](#structure) · [Engine to wheels](#engine-to-wheels) · [Steering and tires](#steering-and-tires) · [Standing still and hills](#standing-still-and-hills) · [Parking](#parking) · [Traffic](#traffic) · [Cabin and mirrors](#cabin-and-mirrors) · [Tests](#tests) · [Code map](#code-map)
 
@@ -76,14 +76,14 @@ The plan is made of straight pieces and fixed-radius arcs at the **rear axle**, 
 
 ## Cabin and mirrors
 
-- The driver's eyes in Ruang Kemudi: 69° vertical, looking ±107° sideways, ±22° up and down. Separate layers for the cabin (not visible in mirrors) and outer glass (not visible from the cabin).
+- The driver's eyes in the simulator example: 69° vertical, looking ±107° sideways, ±22° up and down. Separate layers for the cabin (not visible in mirrors) and outer glass (not visible from the cabin).
 - Mirrors are expensive: three small cameras (288×144 on phones) are drawn **in turn**, one per frame, without MSAA and HDR, distance 82 m.
 - The head nods only 52 % and rolls 34 % of the car's body. The full amount makes people sick.
 - The dashboard in the model must really move: needles, levers, pedals, wheel, wipers, lamps.
 
 ## Tests
 
-The proof of correct physics is numbers, not feel. All pass in Ruang Kemudi:
+The proof of correct physics is numbers, not feel. All pass in the simulator example:
 
 | Scenario | Must |
 |---|---|

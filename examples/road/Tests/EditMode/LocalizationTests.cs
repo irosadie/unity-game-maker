@@ -53,13 +53,13 @@ namespace Example.Tests.EditMode
             using (var hud = Hud())
             {
                 Assert.That(hud.ClockText, Is.EqualTo("07:00"));
-                Assert.That(hud.CargoText, Is.EqualTo("Trays 60/60"));
+                Assert.That(hud.CargoText, Is.EqualTo("Parcels 60/60"));
                 Assert.That(hud.WeatherText, Is.EqualTo("Weather: Clear"));
             }
             Assert.That(Achievements.All[0].Name, Is.EqualTo("First Day"));
 
             Loc.Language = Language.Indonesian;
-            using (var hud = Hud()) Assert.That(hud.CargoText, Is.EqualTo("Ompreng 60/60"));
+            using (var hud = Hud()) Assert.That(hud.CargoText, Is.EqualTo("Paket 60/60"));
             Assert.That(Achievements.All[0].Name, Is.EqualTo("Hari Pertama"));
         }
     }

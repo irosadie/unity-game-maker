@@ -31,7 +31,7 @@ using Object = UnityEngine.Object;
 
 namespace Example.Tests.PlayMode
 {
-    /// <summary>Drives the real scene from kitchen to school with an automatic driver.</summary>
+    /// <summary>Drives the real scene from warehouse to depot with an automatic driver.</summary>
     public sealed class PrototypeDriveTests
     {
         private const float MaxGameSeconds = 560f;
@@ -115,7 +115,7 @@ namespace Example.Tests.PlayMode
             RemoveTraffic();
             Click("start-simulator");
             yield return new WaitForSeconds(7f);
-            Assert.That(Text("cargo"), Is.EqualTo("Ompreng 60/60"));
+            Assert.That(Text("cargo"), Is.EqualTo("Paket 60/60"));
             Assert.That(Text("clock"), Is.EqualTo("07.31"));
             Assert.That(Text("surface"), Is.EqualTo("Aspal mulus"));
             Assert.That(_vehicle.SpeedKmh, Is.LessThan(0.5f));
@@ -306,7 +306,7 @@ namespace Example.Tests.PlayMode
             }
             Assert.That(right, Is.InRange(1.5f, _track.Width / 2f), "Holding right reaches the other side of the road.");
             Assert.That(left, Is.InRange(-_track.Width / 2f, -1.5f));
-            Assert.That(Text("cargo"), Does.Match("Ompreng (5[789]|60)/60"));
+            Assert.That(Text("cargo"), Does.Match("Paket (5[789]|60)/60"));
         }
 
         [UnityTest]
@@ -459,8 +459,8 @@ namespace Example.Tests.PlayMode
             Click("buy-horn.musical");
             Click("buy-horn.musical");
             Click("garage-driver");
-            Click("buy-driver.sari");
-            Click("buy-driver.sari");
+            Click("buy-driver.junior");
+            Click("buy-driver.junior");
             yield return null;
 
             var style = Object.FindAnyObjectByType<VehicleStyle>();
@@ -492,13 +492,13 @@ namespace Example.Tests.PlayMode
             yield return Load();
 
             var police = Object.FindAnyObjectByType<PoliceCar>(FindObjectsInactive.Include);
-            yield return RunTheRedLightAndStop(new AutoDriver(), police, "Surat Tugas");
+            yield return RunTheRedLightAndStop(new AutoDriver(), police, "Kartu Prioritas");
             var card = _hud.Q("ticket");
             for (var shown = Time.time; Time.time - shown < 45f && card.resolvedStyle.display == DisplayStyle.None;) yield return null;
             Assert.That(card.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
-            Assert.That(Text("ticket-title"), Is.EqualTo("SURAT TUGAS DARURAT"));
+            Assert.That(Text("ticket-title"), Is.EqualTo("KARTU PRIORITAS"));
             Assert.That(Text("ticket-fine"), Is.EqualTo("Tidak kena denda"));
-            Assert.That(Text("ticket-lost"), Is.EqualTo("Waktu tidak terbuang. Sisa surat: 2"));
+            Assert.That(Text("ticket-lost"), Is.EqualTo("Waktu tidak terbuang. Sisa kartu: 2"));
             ClickHud("ticket-continue");
             yield return new WaitForSeconds(1f);
             Assert.That(card.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
@@ -508,7 +508,7 @@ namespace Example.Tests.PlayMode
             (T)owner.GetType().GetField(field, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(owner);
 
         [UnityTest]
-        public IEnumerator AChaseBurnsNoFuelAndEndsWithThePlainFineAtTheSchool()
+        public IEnumerator AChaseBurnsNoFuelAndEndsWithThePlainFineAtTheDepot()
         {
             var repository = new JsonProgressRepository(SaveFolder);
             var prepared = new PlayerProgress();
@@ -549,7 +549,7 @@ namespace Example.Tests.PlayMode
 
             Assert.That(session.Status, Is.EqualTo(DeliveryStatus.Delivered));
             Assert.That(session.Coins, Is.EqualTo(Mathf.Max(0, coins - PoliceChase.Fine)));
-            Assert.That(Text("result-detail"), Does.Contain("Polisi menyusul sampai sekolah"));
+            Assert.That(Text("result-detail"), Does.Contain("Polisi menyusul sampai gudang"));
             var progress = new JsonProgressRepository(SaveFolder).Load();
             Assert.That(progress.Letters, Is.EqualTo(3), "No letter is spent when there is no time to save.");
             Assert.That(progress.Value(Metric.PulledOver), Is.Zero, "Nobody pulled over.");
@@ -600,7 +600,7 @@ namespace Example.Tests.PlayMode
                 yield return new WaitForFixedUpdate();
             }
             Assert.That(Text("notice"), Does.StartWith(settled));
-            Assert.That(Text("cargo"), Does.Match("Ompreng (5[789]|60)/60"), "Pulling over spills nothing.");
+            Assert.That(Text("cargo"), Does.Match("Paket (5[789]|60)/60"), "Pulling over spills nothing.");
             Assert.That(_hud.Q("result").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
         }
 
@@ -702,7 +702,7 @@ namespace Example.Tests.PlayMode
             Assert.That(body.Find("Cargo").gameObject.activeSelf, Is.False);
             Click("start-easy");
             yield return null;
-            Assert.That(Text("cargo"), Is.EqualTo("Ompreng 80/80"));
+            Assert.That(Text("cargo"), Is.EqualTo("Paket 80/80"));
             yield return UntilResult(null);
             Assert.That(Text("result-title"), Does.StartWith("Terkirim"), Text("result-detail"));
         }
@@ -840,7 +840,7 @@ namespace Example.Tests.PlayMode
             }
             Assert.That(inWater, Is.InRange(5f, 24f), "Through the water slowly.");
             Assert.That(thrown, Is.GreaterThan(200), "Water flies even at a crawl.");
-            Assert.That(Text("cargo"), Is.EqualTo("Ompreng 60/60"));
+            Assert.That(Text("cargo"), Is.EqualTo("Paket 60/60"));
             Assert.That(Shader.GetGlobalFloat("_Puddles"), Is.EqualTo(1f));
         }
 
@@ -902,11 +902,11 @@ namespace Example.Tests.PlayMode
             Click("start-easy");
             yield return UntilResult(null);
             Assert.That(Text("result-title"), Does.StartWith("Terkirim"), Text("result-detail"));
-            Assert.That(Text("deadline"), Is.Not.EqualTo("Target 07.16"), "The school allows for the storm.");
+            Assert.That(Text("deadline"), Is.Not.EqualTo("Target 07.16"), "The depot allows for the storm.");
         }
 
         [UnityTest, Timeout(300000)]
-        public IEnumerator EasyModeReachesTheSchoolWithoutTouchingAnything()
+        public IEnumerator EasyModeReachesTheDepotWithoutTouchingAnything()
         {
             Click("start-easy");
             var turning = new HashSet<TrafficVehicle>();
@@ -965,7 +965,7 @@ namespace Example.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ASpeedBumpTakenFastShakesSomeTraysOff()
+        public IEnumerator ASpeedBumpTakenFastShakesSomeParcelsOff()
         {
             RemoveTraffic();
             Click("start-simulator");

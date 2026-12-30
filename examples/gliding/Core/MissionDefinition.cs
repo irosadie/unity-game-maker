@@ -12,7 +12,7 @@ namespace Example.Core
         public string id;                 // "w1_m03"
         public int world;                 // 1..3
         public int index;                 // 1..10
-        /// <summary>delivery | landing | kittens</summary>
+        /// <summary>delivery | landing | buddies</summary>
         public string type;
         public string titleId, titleEn;
         public string briefId, briefEn;
@@ -23,8 +23,8 @@ namespace Example.Core
         public SegmentDefinition[] segments = Array.Empty<SegmentDefinition>();
         public SpotDefinition[] islands = Array.Empty<SpotDefinition>();
         public SpotDefinition[] thermals = Array.Empty<SpotDefinition>();
-        public SpotDefinition[] kittens = Array.Empty<SpotDefinition>();
-        /// <summary>The secret kitten, for the third paw print.</summary>
+        public SpotDefinition[] buddies = Array.Empty<SpotDefinition>();
+        /// <summary>The secret buddy, for the third badge.</summary>
         public SpotDefinition secret;
         public SpotDefinition landmark;
         /// <summary>Only for type "landing".</summary>
@@ -65,7 +65,7 @@ namespace Example.Core
     [Serializable]
     public sealed class GoalDefinition
     {
-        /// <summary>smooth_landing | fish | all_kittens | bullseye | combo | air_time</summary>
+        /// <summary>smooth_landing | gems | all_buddies | bullseye | combo | air_time</summary>
         public string type;
         public float count;
     }
@@ -73,7 +73,7 @@ namespace Example.Core
     public static class WorldIds
     {
         public const int MorningRiver = 1, CloudLake = 2, SunsetBay = 3;
-        public const int Count = 3, MissionsPerWorld = 10, PawsToUnlock = 15;
+        public const int Count = 3, MissionsPerWorld = 10, BadgesToUnlock = 15;
     }
 
     public static class NpcIds
@@ -82,8 +82,8 @@ namespace Example.Core
         public static readonly string[] All = { Otter, Tapir, Turtle, Hornbill, Monkey, Dolphin };
     }
 
-    /// <summary>Kitten id. Every mission hides one; the Characters module decides how it looks.</summary>
-    public static class KittenIds
+    /// <summary>Buddy id. Every mission hides one; the Characters module decides how it looks.</summary>
+    public static class BuddyIds
     {
         public static readonly string[] All =
         {

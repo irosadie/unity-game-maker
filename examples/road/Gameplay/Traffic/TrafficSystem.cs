@@ -221,7 +221,7 @@ namespace Example.Gameplay.Traffic
             spare.gameObject.SetActive(true);
         }
 
-        // Just ahead of the player and away from crossings and the school. Crossing to the right also
+        // Just ahead of the player and away from crossings and the depot. Crossing to the right also
         // needs the other lane to be clear for a moment.
         private bool CanTurn(TrafficVehicle vehicle, bool across)
         {
@@ -240,7 +240,7 @@ namespace Example.Gameplay.Traffic
         private void Respawn(TrafficVehicle vehicle)
         {
             var distance = _player.Distance + AheadMeters * Mathf.Lerp(0.75f, 1f, (float)_random.NextDouble());
-            // Nobody appears in view near the school, where the road ends.
+            // Nobody appears in view near the depot, where the road ends.
             if (distance > track.Length - 12f || !IsFree(distance, vehicle.Forward)) return;
             if (police.Present && Mathf.Abs(police.Distance - distance) < 20f) return;
             Send(vehicle, distance, vehicle.Forward);

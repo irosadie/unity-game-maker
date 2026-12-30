@@ -1,6 +1,6 @@
 # Rules, economy and screens
 
-Lessons from Antar Ompreng that hold for any game with several rules at once, coins and menus. Example code in `examples/road/`: rules in `Domain/`, screens in `Presentation/` and `UI/`.
+Lessons that hold for any game with several rules at once, coins and menus. Example code in `examples/road/`: rules in `Domain/`, screens in `Presentation/` and `UI/`.
 
 Contents: [Rules that meet](#rules-that-meet) · [One warning](#only-one-warning) · [Chances](#chances-and-expected-value) · [Coins and garage](#coins-and-the-garage) · [Achievements and daily missions](#achievements-and-daily-missions) · [Saves](#saves) · [HUD and buttons](#hud-and-buttons) · [Languages](#languages) · [Online features](#online-features) · [Architecture](#architecture)
 
@@ -20,7 +20,7 @@ Every row of the table becomes one test.
 
 ## Only one warning
 
-Stacked warnings are not read. Choose one through a pure function (`NoticeBoard.Choose`) that can be tested: whatever needs action **now**, then fresh news, then advice. The order in Antar Ompreng: chased, out of fuel, red light while moving, news (weather, bonus, spill), red light while already stopped, puddle, speed bump, bend, fuel running low. Notice the red light appears twice: once the player has stopped, other news may replace it.
+Stacked warnings are not read. Choose one through a pure function (`NoticeBoard.Choose`) that can be tested: whatever needs action **now**, then fresh news, then advice. The order in the road example: chased, out of fuel, red light while moving, news (weather, bonus, spill), red light while already stopped, puddle, speed bump, bend, fuel running low. Notice the red light appears twice: once the player has stopped, other news may replace it.
 
 The message says what can be done, not the formula behind it.
 
@@ -36,7 +36,7 @@ The message says what can be done, not the formula behind it.
 ## Coins and the garage
 
 - Coins without a use were questioned by the user at once. Provide somewhere to spend them from the first coin on.
-- The Antar Ompreng garage: paint 300 (4 colours), horns 400-500, other drivers 700, upgrades 800-1,500 (tank, turbo, bumper, rain tires), a fine waiver 400 for 3 uses. Once-in-a-lifetime spending totals 7,800; all achievements give 3,900. So half must come from playing. Recompute these two numbers whenever you add an item.
+- The road example's garage: paint 300 (4 colours), horns 400-500, other drivers 700, upgrades 800-1,500 (tank, turbo, bumper, rain tires), a fine waiver 400 for 3 uses. Once-in-a-lifetime spending totals 7,800; all achievements give 3,900. So half must come from playing. Recompute these two numbers whenever you add an item.
 - Time to save up = price / net income per level. A sensible starting target: the first item within 2-3 plays, the most expensive within 10-15. This is a proposal, not tested on players.
 - An upgrade softens one particular difficulty, it does not make everything easy. Rain tires give back **part** of the grip (`Lerp(grip, 1, help)`).
 - Buying asks for confirmation first. A free item is always there as the starting choice.
@@ -76,7 +76,7 @@ Reference 1920 × 1080, UI Toolkit.
 
 ## Languages
 
-- **English is the starting language**, Indonesian can be chosen in settings (an Antar Ompreng decision; for other games ask about the market). A game always offers both.
+- **English is the starting language**, Indonesian can be chosen in settings (ask about the market). A game always offers both.
 - One table (`Strings`: key, English, Indonesian) and `Loc.T("key")`. No text directly in code or UXML. Avoid `const` or `static readonly` for text because the value locks to the first language.
 - Tests: every key has both languages with the same `{0}` holes, and every key on screen is in the table.
 - Capture every screen in both languages; the text lengths differ.

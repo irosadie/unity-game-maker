@@ -63,11 +63,11 @@ def modes(f, d, partials, strike=0.02): t = T(d); return sum(a*np.exp(-t*q)*np.s
 
 def one_shots():
     c = np.concatenate([modes(1568, .07, [(1, 1, 8), (2.01, .4, 14)]), modes(2093, .55, [(1, 1, 7), (2.0, .45, 11), (3.01, .2, 18)])]); save("Coin", c*np.minimum(1, np.arange(len(c))/60), 0.7)
-    for k in range(3):  # Stainless trays hitting the road.
+    for k in range(3):  # Parcels hitting the road.
         x = np.zeros(int(SR*1.1)); f = [640, 780, 560][k]
         for h, (at, g) in enumerate(((0, 1), (.13, .6), (.24, .42), (.31, .3), (.36, .2), (.40, .12))):
             s = modes(f*R.uniform(.96, 1.05), .5, [(1, .8, 13), (1.58, .9, 16), (2.31, .8, 20), (3.17, .7, 24), (4.42, .5, 30), (5.9, .4, 38)], .5); i = int(at*SR); x[i:i+len(s)] += s[:len(x)-i]*g
-        save(f"Tray_{k+1}", x)
+        save(f"Parcel_{k+1}", x)
     n = SR*1; t = np.arange(n)/SR; h = sum(np.sin(2*np.pi*f*k*t)/k**0.9 for f in (415, 523) for k in range(1, 9)); save("Horn_Loop", np.tanh(h*0.7), 0.6)
     u = T(.6); f = 300+1500*(u/.6)**2; w = np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-u*2)+0.5*band(R.normal(size=len(u)), 800, 6000)*(u/.6); save("Turbo_Pickup", w*np.minimum(1, (0.6-u)*20), 0.7)
     bar = lambda f, d=1.4: modes(f, d, [(1, 1, 3.2), (2.76, .35, 7), (5.4, .15, 14), (1.004, .6, 3.0)], .05)

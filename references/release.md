@@ -6,14 +6,14 @@ Commit and push only when asked. First check what would go in: `Library/`, `Buil
 
 ## "Is it ready to upload?"
 
-Do not agree straight away. Run `scripts/check_apk.sh Builds/NAME.apk`, open the icon image it produces, then answer what is already safe and what stands in the way. In Sluncur the game was good, but its icon was still the Unity logo and its key was still the debug key.
+Do not agree straight away. Run `scripts/check_apk.sh Builds/NAME.apk`, open the icon image it produces, then answer what is already safe and what stands in the way. A typical case: the game is good, but its icon is still the Unity logo and its key is still the debug key.
 
 | Requirement | How to meet it |
 |---|---|
 | Your own icon | `Assets/Game/Icon.png` 1024x1024, then `tools/unity.sh setup`. That is a plain icon; Android 8+ shrinks it inside a frame, so for release also make an adaptive icon (separate foreground and background) and look at it on the home screen |
 | Final package name | cannot change after the first upload; confirm with the user. See "Package name" |
 | No imitation of brands or institutions | see "Real names and emblems" |
-| Licenses that must ship along | the texts of MIT, OFL, Apache and the like are inside the app or on a credits page. CC BY needs three things: the author's name, links to the work and its license, and a "modified" note. NARIK's way: the Credits screen holds the summary, a "License text" button reads `Resources/licenses.txt`. Match it with `docs/LICENSES.md` whenever an asset is added |
+| Licenses that must ship along | the texts of MIT, OFL, Apache and the like are inside the app or on a credits page. CC BY needs three things: the author's name, links to the work and its license, and a "modified" note. A way that works: the Credits screen holds the summary, a "License text" button reads `Resources/licenses.txt`. Match it with `docs/LICENSES.md` whenever an asset is added |
 | An AAB with your own key | see "Keys" |
 | Target API, 64-bit, 16 KB pages | checked by `check_apk.sh`. Google's rules change every year, so check the official page |
 | Version number rises with every upload | `GAME_VERSION_CODE=2 tools/unity.sh aab` |
@@ -28,7 +28,7 @@ Do not agree straight away. Run `scripts/check_apk.sh Builds/NAME.apk`, open the
 
 A lost key makes updating the app a struggle, so the user holds and backs it up (file and password) outside this Mac. Passwords never go into git, chat or logs. There are two ways:
 
-**Automatic** (used in Antar Ompreng because the user did not want to type a password for every build). A `keystore/` folder in the project, already ignored by git in the skeleton, holds the key file and `release.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). `tools/unity.sh aab` reads it by itself. Lock the folder (`chmod 700 keystore; chmod 600 keystore/*`), never display its contents, and remind the user that copying or sending the project folder takes the key along.
+**Automatic** (for when the user does not want to type a password for every build). A `keystore/` folder in the project, already ignored by git in the skeleton, holds the key file and `release.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). `tools/unity.sh aab` reads it by itself. Lock the folder (`chmod 700 keystore; chmod 600 keystore/*`), never display its contents, and remind the user that copying or sending the project folder takes the key along.
 
 **Through variables**, when the user wants the file outside the project. Ask for the password through a secret field when the tool is available (`request_secret` with `delivery: "file"` in T3 Code), not through chat, and do not write it directly in a command:
 ```
@@ -43,11 +43,11 @@ The key is created only once; never overwrite an existing one. A one-time secret
 
 ### Package name
 
-Propose 2-3 names and explain: it cannot change, it shows in the Play Store address, and its effect on search ranking is small (title and description matter far more). Antar Ompreng's choice: the user's own domain reversed + an English word people search for, without any name that might change.
+Propose 2-3 names and explain: it cannot change, it shows in the Play Store address, and its effect on search ranking is small (title and description matter far more). A good pattern: the user's own domain reversed + an English word people search for, without any name that might change.
 
 ### Real names and emblems
 
-The Antar Ompreng truck originally carried the emblem of a real government institution. The risk is high: the Play Store rejects apps that seem official or imitate others ([impersonation](https://support.google.com/googleplay/android-developer/answer/9888374)). What was used in the end: a parody abbreviation with its own expansion and a self-made emblem, not shown in the app name, icon or store title, and a description that says the story is fictional and unrelated to any institution. The same holds for car brands, shops and uniforms. Check the textures inside the build, not only the visible screens.
+A vehicle or uniform that carries the emblem of a real government institution is a high risk: the Play Store rejects apps that seem official or imitate others ([impersonation](https://support.google.com/googleplay/android-developer/answer/9888374)). Use a parody abbreviation with its own expansion and a self-made emblem, keep it out of the app name, icon and store title, and say in the description that the story is fictional and unrelated to any institution. The same holds for car brands, shops and uniforms. Check the textures inside the build, not only the visible screens.
 
 ### Opening, size and ads
 

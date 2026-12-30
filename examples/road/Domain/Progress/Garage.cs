@@ -44,8 +44,8 @@ namespace Example.Domain.Progress
         public const string StandardHorn = "horn.standard";
         public const string MusicalHorn = "horn.musical";
         public const string ShipHorn = "horn.ship";
-        public const string Budi = "driver.budi";
-        public const string Sari = "driver.sari";
+        public const string SeniorDriver = "driver.senior";
+        public const string JuniorDriver = "driver.junior";
         public const string BigTank = "upgrade.tank";
         public const string LongTurbo = "upgrade.turbo";
         public const string Bumper = "upgrade.bumper";
@@ -65,8 +65,8 @@ namespace Example.Domain.Progress
             new GarageItem(StandardHorn, GarageSlot.Horn, 0),
             new GarageItem(MusicalHorn, GarageSlot.Horn, 500),
             new GarageItem(ShipHorn, GarageSlot.Horn, 400),
-            new GarageItem(Budi, GarageSlot.Driver, 0),
-            new GarageItem(Sari, GarageSlot.Driver, 700),
+            new GarageItem(SeniorDriver, GarageSlot.Driver, 0),
+            new GarageItem(JuniorDriver, GarageSlot.Driver, 700),
             new GarageItem(BigTank, GarageSlot.Upgrade, 800),
             new GarageItem(LongTurbo, GarageSlot.Upgrade, 1200),
             new GarageItem(Bumper, GarageSlot.Upgrade, 1500),

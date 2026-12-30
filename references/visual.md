@@ -6,7 +6,7 @@ Contents: [Order of work](#order-of-work) · [CC0 assets](#cc0-assets) · [Plant
 
 Choose the mood (time, weather, sky colour), then work on: sky and fog, water or ground, path edges, plants, landmarks, and only then details. Fog hides the end of the world and makes near and far felt. Sky, sea and fog use the same horizon colour function so there is no seam.
 
-Characters may have a soft cartoon style; rocks, wood, ground and water are made realistic. That mix is what was approved for Sluncur. When the game is asked to be realistic (Antar Ompreng), the people must be realistic too: see [Realistic worlds](#realistic-worlds).
+Characters may have a soft cartoon style; rocks, wood, ground and water are made realistic. That mix suits a casual game. When the game is asked to be realistic, the people must be realistic too: see [Realistic worlds](#realistic-worlds).
 
 ## CC0 assets
 
@@ -16,7 +16,7 @@ Characters may have a soft cartoon style; rocks, wood, ground and water are made
 4. Scans are usually too dark and brownish next to the game's colours. Provide brightness, colour neutralizing, moss and a wet line in the shader (`World/Shaders/Scan.shader`).
 5. Record name, source and license in `SOURCES.md` in the asset folder.
 
-**Assets with an Indonesian feel:** [Asia 3D Assets](https://github.com/PandhuWibowo/asia-3d-assets) (glTF, CC BY 4.0, credit required) contains underbone and maxi motorbikes, minibuses, buses, pickups, MPVs, pedicabs, riders, passengers, food stalls, shophouses, village houses, joglo houses, mosques, petrol stations, minimarkets, rice fields. Used in NARIK; download from that address (about 500 MB), its catalogue and triangle counts are in `examples/motorbike/ASSETS.md`, how to prepare them in `examples/motorbike/tools/prepare_assets.py`. The repo is new (December 2026) and made by one person, so its provenance is untested: keep a copy and mention this before release.
+**Assets with an Indonesian feel:** [Asia 3D Assets](https://github.com/PandhuWibowo/asia-3d-assets) (glTF, CC BY 4.0, credit required) contains underbone and maxi motorbikes, minibuses, buses, pickups, MPVs, pedicabs, riders, passengers, food stalls, shophouses, village houses, joglo houses, mosques, petrol stations, minimarkets, rice fields. Used by the motorbike example; download from that address (about 500 MB), its catalogue and triangle counts are in `examples/motorbike/ASSETS.md`, how to prepare them in `examples/motorbike/tools/prepare_assets.py`. The repo is new (December 2026) and made by one person, so its provenance is untested: keep a copy and mention this before release.
 
 - Read it through the `com.unity.cloud.gltfast` package, then bake your own meshes and prefabs. Look at triangle counts per level: MPV 200 / 70 / 24 thousand, underbone 72 / 25 / 9 thousand. The player's vehicle uses level 1, traffic level 2.
 - Simplify **per part** and compare surface area before and after; below 92 %, repeat with edges preserved. Skirts, headscarves and belts once vanished without a message.
@@ -31,7 +31,7 @@ No suitable CC0 asset? Make it in code, but give it curves, thickness, colour va
 
 ## Plants and fields
 
-- Draw with `Graphics.RenderMeshInstanced`, two to three levels of detail and a limited view distance. Sluncur's worlds hold 25-77 thousand plants this way.
+- Draw with `Graphics.RenderMeshInstanced`, two to three levels of detail and a limited view distance. The gliding example's worlds hold 25-77 thousand plants this way.
 - Fields (sample: `Core/LotusPlan.cs`): scatter from large to small, refuse whatever touches the lane, thinner towards the edge so it does not look like a cut-out circle. The layout is in Core so its open lane can be tested.
 - Decorations that can be run over part and sink through the shader (the player's position is sent as a global value), without collision.
 - Trees start a few metres from the water's edge so they do not cover the camera.
@@ -58,7 +58,7 @@ The rules on when and how much are in final-decisions.md. Technically: take `_Ca
 
 ## Colour and contrast
 
-The approved post-processing (already in the skeleton; the numbers are in `Settings/EffectSettings.asset`): ACES, contrast +22, saturation +22, exposure +0.28, bloom 0.3-0.5, vignette 0.2. Those values were tuned for Sluncur's light; measure again in a new game. For realistic worlds the numbers are far calmer, see [Realistic worlds](#realistic-worlds).
+The approved post-processing (already in the skeleton; the numbers are in `Settings/EffectSettings.asset`): ACES, contrast +22, saturation +22, exposure +0.28, bloom 0.3-0.5, vignette 0.2. Those values were tuned for the gliding example's light; measure again in a new game. For realistic worlds the numbers are far calmer, see [Realistic worlds](#realistic-worlds).
 
 `swift ~/.agents/skills/unity-game-maker/scripts/contrast.swift photo.png` gives the numbers. The results the user approved:
 
@@ -73,12 +73,12 @@ When a picture feels lacking, usually one colour is wrong (water too dark, glari
 
 ## Realistic worlds
 
-From Antar Ompreng: village, rice fields, market, roads, vehicles and people. All from the scripts in `examples/blender/world/`, so it can be rebuilt; the scripts are fixed, not the FBX files.
+In the road example: village, rice fields, market, roads, vehicles and people. All from the scripts in `examples/blender/world/`, so it can be rebuilt; the scripts are fixed, not the FBX files.
 
 - **Vehicles and buildings**: windowless Blender with a small library of its own (`kit.py`: loft, tube, lathe, cut). Textures, skies and some plants from Poly Haven (`fetch.py`).
 - **People**: Microsoft Rocketbox (MIT license; the license text ships along). Bodies and motions are separate, bones are matched by name, so one motion serves everyone (`people.py`, `examples/road/Editor/CharacterBuilder.cs`).
 - **The world is placed by code along the road** (`examples/road/Gameplay/World/`): land is divided into rice fields, village, groves, market. The mood changes every 200-300 m so it is not monotonous.
-- **Post-processing**: ACES, exposure +0.42, contrast +7, saturation -4, bloom 0.28 (threshold 1.15), vignette 0.16. Sluncur's contrast and saturation of +22 make a real world look like plastic.
+- **Post-processing**: ACES, exposure +0.42, contrast +7, saturation -4, bloom 0.28 (threshold 1.15), vignette 0.16. The casual gliding values (contrast and saturation +22) make a real world look like plastic.
 - **Mobile URP** (before quality tiers existed; new games use the tiers in visual-techniques.md): render scale 0.9, MSAA 4x, HDR, shadows 75 m with two 2048 cascades, no depth or opaque copy. Corner shadows (SSAO) are not used: too strong looks like soot on car bodies. When baking corner shadows into vertex colours, clamp the darkest to 0.22.
 - **Import settings by file name** (`examples/road/Editor/ArtImporter.cs`): ASTC 6x6, normals 5x5, tiled textures 1024 on phones, leaves and hair with `mipMapsPreserveCoverage` at a threshold of 0.4 so they do not thin out in the distance.
 - **Weather and wetness** through global shader values. Changing materials one by one is slow and leaves residue in the Editor.
@@ -88,7 +88,7 @@ Final sizes: characters 64 MB, vehicles 46, textures 45, nature 7.4; APK about 1
 
 ## Budget
 
-About 125-175 draw calls and 200-480 thousand triangles on screen. Shadows 130 m with two cascades, MSAA 4x (the High tier). Ruang Kemudi uses 60 m and MSAA 2x because its cabin is seen up close; how to compute shadow fineness is in math.md. The Sluncur APK is 52 MB. Check the numbers with a logger such as `WorldStats` in `World/WorldFactory.cs`.
+About 125-175 draw calls and 200-480 thousand triangles on screen. Shadows 130 m with two cascades, MSAA 4x (the High tier). The simulator example uses 60 m and MSAA 2x because its cabin is seen up close; how to compute shadow fineness is in math.md. The gliding example's APK was 52 MB. Check the numbers with a logger such as `WorldStats` in `World/WorldFactory.cs`.
 
 ## Example code map
 

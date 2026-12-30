@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Example.Core
 {
-    /// <summary>Automatic player. Used to place fish trails that are guaranteed reachable, for tests, and for recording.</summary>
+    /// <summary>Automatic player. Used to place gems trails that are guaranteed reachable, for tests, and for recording.</summary>
     public sealed class RoutePilot
     {
         readonly RouteProfile route;
@@ -68,7 +68,7 @@ namespace Example.Core
             return goal;
         }
 
-        /// <summary>Moves the lane to the nearest side of an island so the fish trail does not run into land.</summary>
+        /// <summary>Moves the lane to the nearest side of an island so the gems trail does not run into land.</summary>
         float AroundIslands(float goal, float from, float to)
         {
             foreach (var isl in route.Mission.islands)
@@ -102,12 +102,12 @@ namespace Example.Core
         }
     }
 
-    /// <summary>Places fish on the pilot's path, in rhythmic groups, in two lanes when the path widens.</summary>
-    public static class FishPlanner
+    /// <summary>Places gems on the pilot's path, in rhythmic groups, in two lanes when the path widens.</summary>
+    public static class GemPlanner
     {
         public static List<Vector3> Plan(RouteProfile route, GlideTuning tuning)
         {
-            var fish = new List<Vector3>();
+            var gems = new List<Vector3>();
             var rng = new System.Random(route.Mission.seed + 17);
             float phase = (float)rng.NextDouble() * 6f;
             for (int lane = 0; lane < 2; lane++)
@@ -129,12 +129,12 @@ namespace Example.Core
                     if (side == 1 && !wide) continue;
                     float spacing = Mathf.Max(4f, sample.state.speed * 0.26f);
                     if ((p - last).sqrMagnitude < spacing * spacing) continue;
-                    fish.Add(p + Vector3.up * 1.1f);
+                    gems.Add(p + Vector3.up * 1.1f);
                     last = p;
                     if (++inGroup >= 7) { inGroup = 0; gapUntil = p.z + 45f + 35f * (float)rng.NextDouble(); }
                 }
             }
-            return fish;
+            return gems;
         }
 
         /// <summary>The main lane leads the player into updrafts.</summary>

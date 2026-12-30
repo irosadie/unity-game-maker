@@ -15,8 +15,8 @@ namespace Example.Gameplay.World
         private const float VergeInnerMeters = 5.3f;
 
         [SerializeField] private RoadTrack track;
-        [Tooltip("The village gate stands this far before the school.")]
-        [SerializeField] private float gateBeforeSchool = 95f;
+        [Tooltip("The village gate stands this far before the depot.")]
+        [SerializeField] private float gateBeforeDepot = 95f;
 
         [Header("Ground")]
         [SerializeField] private Material ground;
@@ -27,8 +27,8 @@ namespace Example.Gameplay.World
         [SerializeField] private Material wire;
 
         [Header("Landmarks")]
-        [SerializeField] private GameObject kitchen;
-        [SerializeField] private GameObject school;
+        [SerializeField] private GameObject warehouse;
+        [SerializeField] private GameObject depot;
         [SerializeField] private GameObject mosque;
         [SerializeField] private GameObject gate;
 
@@ -40,7 +40,7 @@ namespace Example.Gameplay.World
         [SerializeField] private GameObject[] shadeTrees;
         [SerializeField] private GameObject[] bushes;
         [SerializeField] private GameObject powerPole;
-        [SerializeField] private GameObject schoolSign;
+        [SerializeField] private GameObject depotSign;
         [SerializeField] private GameObject curveSign;
         [SerializeField] private GameObject marker;
 
@@ -92,12 +92,12 @@ namespace Example.Gameplay.World
 
         private void PlaceLandmarks(Transform parent)
         {
-            PlaceBuilding(kitchen, 15f, -1f, 6.4f, 13f, parent);
-            PlaceBuilding(school, track.FinishDistance, 1f, 6.2f, 18f, parent);
+            PlaceBuilding(warehouse, 15f, -1f, 6.4f, 13f, parent);
+            PlaceBuilding(depot, track.FinishDistance, 1f, 6.2f, 18f, parent);
             if (mosqueDistance >= 0f) PlaceBuilding(mosque, mosqueDistance, 1f, 9.5f, 9f, parent);
 
-            Place(gate, track.FlatPoseAt(track.FinishDistance - gateBeforeSchool), 0f, 0f, parent);
-            Place(schoolSign, track.FlatPoseAt(track.FinishDistance - 75f), -5.4f, 0f, parent);
+            Place(gate, track.FlatPoseAt(track.FinishDistance - gateBeforeDepot), 0f, 0f, parent);
+            Place(depotSign, track.FlatPoseAt(track.FinishDistance - 75f), -5.4f, 0f, parent);
             foreach (var distance in track.Bends) Place(curveSign, track.FlatPoseAt(distance), -5.5f, 0f, parent);
             for (var distance = 100f; distance < track.FinishDistance - 20f; distance += 100f) Place(marker, track.FlatPoseAt(distance), 5.3f, 90f, parent);
         }

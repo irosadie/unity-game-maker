@@ -20,9 +20,9 @@
 .icon--coin { background-image: url("Icons/Coin.png"); -unity-background-image-tint-color: var(--accent); }
 .icon--pause { background-image: url("Icons/Pause.png"); }
 .icon--camera { background-image: url("Icons/Camera.png"); }
-.icon--tray { background-image: url("Icons/Tray.png"); }
+.icon--parcel { background-image: url("Icons/Parcel.png"); }
 .icon--truck { background-image: url("Icons/Truck.png"); }
-.icon--school { background-image: url("Icons/School.png"); }
+.icon--depot { background-image: url("Icons/Depot.png"); }
 
 .title {
     -unity-font-definition: url("Fonts/Barlow-Bold.ttf");

@@ -19,9 +19,9 @@ namespace Example.Core
         public static event Action<float> SwoopStarted;
         public static event Action<LandingEvent> Landed;
         /// <summary>position, index in the string (0, 1, 2, ...) for the scale</summary>
-        public static event Action<Vector3, int> FishCollected;
-        /// <summary>kitten id, position, secret or not</summary>
-        public static event Action<string, Vector3, bool> KittenFound;
+        public static event Action<Vector3, int> GemCollected;
+        /// <summary>buddy id, position, secret or not</summary>
+        public static event Action<string, Vector3, bool> BuddyFound;
         public static event Action<int> ComboChanged;
         /// <summary>1 = fireflies, 2 = screen edge marker, 0 = done. Vector = world direction towards the path.</summary>
         public static event Action<int, Vector3> GuideChanged;
@@ -36,8 +36,8 @@ namespace Example.Core
         public static void RaiseDiveStarted() => DiveStarted?.Invoke();
         public static void RaiseSwoopStarted(float speed) => SwoopStarted?.Invoke(speed);
         public static void RaiseLanded(in LandingEvent e) => Landed?.Invoke(e);
-        public static void RaiseFishCollected(Vector3 p, int streak) => FishCollected?.Invoke(p, streak);
-        public static void RaiseKittenFound(string id, Vector3 p, bool secret) => KittenFound?.Invoke(id, p, secret);
+        public static void RaiseGemCollected(Vector3 p, int streak) => GemCollected?.Invoke(p, streak);
+        public static void RaiseBuddyFound(string id, Vector3 p, bool secret) => BuddyFound?.Invoke(id, p, secret);
         public static void RaiseComboChanged(int combo) => ComboChanged?.Invoke(combo);
         public static void RaiseGuideChanged(int level, Vector3 dir) => GuideChanged?.Invoke(level, dir);
         public static void RaiseLandmarkSeen(Vector3 p) => LandmarkSeen?.Invoke(p);
@@ -49,7 +49,7 @@ namespace Example.Core
         static void Clear()
         {
             MissionStarted = null; MissionFinished = null; Launched = null; CanopyOpened = null; DiveStarted = null;
-            SwoopStarted = null; Landed = null; FishCollected = null; KittenFound = null; ComboChanged = null;
+            SwoopStarted = null; Landed = null; GemCollected = null; BuddyFound = null; ComboChanged = null;
             GuideChanged = null; LandmarkSeen = null; ScreenChanged = null; SettingsChanged = null;
         }
     }
@@ -69,16 +69,16 @@ namespace Example.Core
     {
         public string missionId;
         public float duration;
-        public int fishCollected, fishTotal;
+        public int gemCollected, gemTotal;
         public int smoothLandings, okayLandings, splashes;
         public int maxCombo;
         public float airTime;
         /// <summary>Landing distance to the target centre divided by the radius. Negative when never landed on the target.</summary>
         public float bullseye = -1f;
-        public string[] kittensFound = Array.Empty<string>();
+        public string[] buddiesFound = Array.Empty<string>();
         public bool secretFound;
         public bool optionalDone;
-        public int Paws => 1 + (optionalDone ? 1 : 0) + (secretFound ? 1 : 0);
+        public int Badges => 1 + (optionalDone ? 1 : 0) + (secretFound ? 1 : 0);
     }
 
     public enum GameScreen { Boot, Home, Playing, Paused, Results }

@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from synth import *
-from sfx import FISH
+from sfx import GEMS
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../Assets/Example/Feedback/Resources/Feedback')
 LOOPS = ('water_loop', 'wind_loop', 'w1', 'w2', 'w3', 'home')
@@ -71,11 +71,11 @@ if __name__ == '__main__':
                 s, dl = seam(x, r); line += f'  seam {s:4.2f}x  difference {dl:+.1f} dB'; bad += s > 1.5
             else:
                 line += f'  start {db(abs(x[0])):.0f} end {db(np.abs(x[-20:]).max()):.0f} dB'; bad += db(np.abs(x[-20:]).max()) > -50
-            if n.startswith('fish'):
-                c, dom = pitch(x, r, float(hz(FISH[int(n[-2:])]))); line += f'  pitch {c:+.1f} cents (dominant {dom:.2f})'; bad += abs(c) > 6 or dom < .9
+            if n.startswith('gems'):
+                c, dom = pitch(x, r, float(hz(GEMS[int(n[-2:])]))); line += f'  pitch {c:+.1f} cents (dominant {dom:.2f})'; bad += abs(c) > 6 or dom < .9
             if folder == 'Music': line += f'  out of scale {off_scale(x, r) * 100:.1f}%'
             bad += pk > -1; print(line)
-            if not n.startswith('fish') or n in ('fish_00', 'fish_07', 'fish_14'): groups[folder].append((n, x, r))
+            if not n.startswith('gems') or n in ('gems_00', 'gems_07', 'gems_14'): groups[folder].append((n, x, r))
         sheet(f'{out}/{folder.lower()}.png', groups[folder], 5 if folder == 'Audio' else 2, 360 if folder == 'Audio' else 900)
     M = {n: x if x.ndim == 2 else np.stack([x, x], 1) for n, x, r in groups['Music']}
     for w in ('w1', 'w2', 'w3'):

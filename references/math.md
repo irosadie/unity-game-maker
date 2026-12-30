@@ -1,6 +1,6 @@
 # Game math
 
-Formulas really used in Sluncur, Ruang Kemudi (driving simulator), Antar Ompreng (road driving) and NARIK (motorbike), with their traps. Those marked **R** already exist as functions in `Core/Formulas.cs` in the skeleton, complete with tests in `FormulasTests.cs`; use those, do not rewrite them.
+Formulas really used in working builds (gliding, driving simulator, road driving, motorbike), with their traps. Those marked **R** already exist as functions in `Core/Formulas.cs` in the skeleton, complete with tests in `FormulasTests.cs`; use those, do not rewrite them.
 
 Contents: [Ground rules](#ground-rules) · [Smoothing](#smoothing) · [Jumps](#jumps) · [Path shape](#path-shape) · [Turning and following a path](#turning-and-following-a-path) · [Braking and safe distance](#braking-and-safe-distance) · [Input](#input) · [Camera](#camera) · [Overlap](#overlap-on-the-road) · [Shadows, depth, fog](#shadows-depth-fog) · [Sound](#sound) · [Randomness](#randomness) · [Balance](#balancing-numbers) · [Checking formulas](#checking-formulas)
 
@@ -38,11 +38,11 @@ With upward speed `v` and gravity `g` (game gravity may be larger than 9.81):
 | Air time (**R** `AirTime`) | `2v/g`; when landing `d` lower: `(v + √(v² + 2gd))/g` |
 | Distance | horizontal speed × air time |
 
-Sluncur's jump ramp (v 15, g 14): peak 8 m, 2.1 seconds, 36 m at cruise speed and 77 m when held. Waves (v 6.5): 1.5 m, 0.9 seconds. These are without the paraglider.
+The gliding example's jump ramp (v 15, g 14): peak 8 m, 2.1 seconds, 36 m at cruise speed and 77 m when held. Waves (v 6.5): 1.5 m, 0.9 seconds. These are without the paraglider.
 
 Designing from feel: first decide the height `h` and the time to the peak `t`, then `g = 2h/t²` and `v = 2h/t`. Far quicker than guessing gravity.
 
-For coins on an arc, do not use the parabola formula when the real motion has drag, a glider or changing gravity. Run the same `Motor` and place coins at its positions (`RewardFish.cs`).
+For coins on an arc, do not use the parabola formula when the real motion has drag, a glider or changing gravity. Run the same `Motor` and place coins at its positions (`RewardGem.cs`).
 
 Simulation: `y += vy*dt - g*dt²/2` then `vy -= g*dt` is exact for constant gravity. Swapping the order without the `dt²` term makes the peak vary slightly with fps.
 
@@ -50,7 +50,7 @@ Simulation: `y += vy*dt - g*dt²/2` then `vy -= g*dt` is exact for constant grav
 
 A path as a function `x = f(z)`:
 - Heading: `yaw = atan(f'(z))`, computed with a central difference `Atan2(f(z+1) - f(z-1), 2)`.
-- For `A sin(2πz/L)`: steepest heading `atan(2πA/L)`, largest curvature `A(2π/L)²`. Sluncur's curve (A 22, L 280) = 26° and 0.63°/m; with the ripple (A 4, L 170) at worst 33° and 0.95°/m.
+- For `A sin(2πz/L)`: steepest heading `atan(2πA/L)`, largest curvature `A(2π/L)²`. The gliding example's curve (A 22, L 280) = 26° and 0.63°/m; with the ripple (A 4, L 170) at worst 33° and 0.95°/m.
 - **Check before shrinking L:** curvature × speed must stay below the turning ability. 0.95°/m × 48 m/s = 45°/s, still below 68°/s. Because L is squared, half the L means turning four times sharper.
 - Fade curves in and out at the start and end with `SmoothStep` (3u²-2u³). If the acceleration feels jerky, use `6u⁵-15u⁴+10u³`, which is smooth in its second derivative too.
 - Per-metre data is read with Catmull-Rom, not straight lines, so the slope (and the force) does not break.
@@ -59,7 +59,7 @@ A freely winding road through points (**R** `Through`, centripetal Catmull-Rom):
 
 A broken line turned into a road (**R** `Rounded`, true circular arcs): cut each leg by `R·tan(θ/2)`, θ = change of direction.
 
-**Trap:** a quadratic Bezier with the same cut is not an arc. Its smallest radius is `R·cos(θ/2)`: in a 90° turn only 71 % of R, at 120° only 50 %. A vehicle whose turning radius just matches R cannot follow it. `RoadMap.Rounded` in Ruang Kemudi still uses Bezier (safe there because R 8.5 is far above the car's 3.6), so for new games use the one in the skeleton.
+**Trap:** a quadratic Bezier with the same cut is not an arc. Its smallest radius is `R·cos(θ/2)`: in a 90° turn only 71 % of R, at 120° only 50 %. A vehicle whose turning radius just matches R cannot follow it. `RoadMap.Rounded` in the simulator example still uses Bezier (safe there because R 8.5 is far above the car's 3.6), so for new games use the one in the skeleton.
 
 Hills (**R** `Hill`): `y = h·sin²(πu)`, u = 0..1. The derivative is zero at both feet, so it joins flat ground without a crease. Steepest slope `π·h/L`; a plain `h·sin(πu)` is just as steep but creased at its feet. First decide the climb that can be managed (`m·g·sin θ` against wheel torque), then h and L.
 
@@ -80,7 +80,7 @@ Back to the line (**R** `FollowCurvature`), for the autopilot, traffic cars and 
 - `side` in metres to the right, `heading` in radians to the right, `direction` +1 forward and -1 reverse. Forgetting to flip the sign in reverse makes the car move further away.
 - It is computed per metre, not per second, so it behaves the same at any speed and needs no retuning.
 - The factors `w²` and `2w` are critical damping: back as fast as possible without weaving. If the car weaves, the `heading` term is too small; if it is sluggish, `recovery_distance` is too large.
-- Ruang Kemudi uses 0.85 and 1.7 (recovery distance about 4.3 m) and parks in 8 bays without touching anything.
+- The simulator example uses 0.85 and 1.7 (recovery distance about 4.3 m) and parks in 8 bays without touching anything.
 
 Chasing a point (**R** `AimCurvature`): an arc from the rear axle through a point `(x, z)` in vehicle space has `κ = 2x/(x² + z²)`, wheel angle `atan(L·κ)`. Simpler than `FollowCurvature` and enough for steering help on a road; the aim distance grows with speed (5.5 m + 0.13 × km/h). Aiming too close = weaving, too far = cutting corners. A point behind the vehicle is handled separately: full lock towards it.
 
@@ -96,7 +96,7 @@ Following a target speed uses PI: `pedal = error·0.5 + integral`, with the inte
 
 - Stopping distance (**R** `StoppingDistance`): `v·t_reaction + v²/(2a)`. Twice the speed means four times the braking distance. 50 km/h with a = 8 m/s²: 12 m.
 - Safe speed at distance `d` (**R** `SafeSpeed`): `√(v_end² + 2ad)`. One formula for stop lines, bends, the car ahead (`v_end` = its speed) and pedestrians. Take the **smallest value** of them all as the target; traffic becomes smooth without branching states.
-- Plan with a smaller `a` than the brakes can do. Ruang Kemudi plans 3.1-3.6 and can do 6.2, so there is reserve when someone cuts in.
+- Plan with a smaller `a` than the brakes can do. The simulator example plans 3.1-3.6 and can do 6.2, so there is reserve when someone cuts in.
 - Following the car ahead smoothly (**R** `FollowAcceleration`, IDM): `A·(1 - (v/v₀)⁴ - (s*/gap)²)`, `s* = s₀ + v·T + v·Δv/(2√(A·B))`. Stop lines and obstacles = a car ahead at speed 0. Unlike `SafeSpeed`, which gives a target speed, this gives an acceleration, so queues move in waves like real traffic.
 - Cornering speed (**R** `CornerSpeed`): `√(R·a_lateral)`. Comfortable 2-3 m/s², the dry tire limit is about `0.9·g`.
 - Amber light: carry on when `distance < v²/(2a)` because a comfortable stop is no longer possible.
@@ -135,7 +135,7 @@ A move is allowed when the overlap **does not grow**. Checking "must not overlap
 
 ## Shadows, depth, fog
 
-- **Jagged shadows**: the size of one shadow texel ≈ `2 × radius of the cascade's bounding sphere / cascade resolution`. In Ruang Kemudi (2048, two cascades, distance 60, angle 69°) the first cascade has only 1024 texels for about 50 m, so one texel ≈ 5 cm: visibly blocky on the door up close. Shortening the shadow distance is cheaper than raising the resolution; halving it makes shadows twice as fine.
+- **Jagged shadows**: the size of one shadow texel ≈ `2 × radius of the cascade's bounding sphere / cascade resolution`. In the simulator example (2048, two cascades, distance 60, angle 69°) the first cascade has only 1024 texels for about 50 m, so one texel ≈ 5 cm: visibly blocky on the door up close. Shortening the shadow distance is cheaper than raising the resolution; halving it makes shadows twice as fine.
 - **Speckled close layers (z-fighting)**: the smallest distinguishable distance ≈ `z²/(near × 2²⁴)` at 24-bit depth. Near 1 mm, object at 7.6 m: 3.4 mm, so a lamp glued on at 4 mm already speckles. Move the camera's near plane, not the object.
 - **Fog** `ExponentialSquared`: what remains is `exp(-(density·distance)²)`. 0.0019: 96 % at 100 m, 72 % at 300 m, 27 % at 600 m. To make objects vanish (2 %) at distance D: density = 2/D.
 
@@ -162,16 +162,16 @@ A move is allowed when the overlap **does not grow**. Checking "must not overlap
 
 Compute these every time a number changes, before playing:
 
-| Relation | Sluncur example |
+| Relation | Gliding example |
 |---|---|
 | level length = average speed × duration | 8.5 km / 6.5 minutes = 22 m/s, between cruise 17 and hold 36 |
 | boost distance = speed × duration must be < the distance between boost sources | 48 × 4 = 192 m < a portal every 230-340 m, so not invincible all the time |
 | time to see an obstacle = visible distance / speed ≥ 1.5 seconds | at 48 m/s it must be visible from 72 m |
 | time to dodge = shift width / lateral speed < time to see | |
 | income per level × number of levels ≈ price of everything players should be able to buy | tested in the economy tests |
-| supplies on the road = (length × use per metre - starting amount) / amount per pickup, rounded up + 1 | Antar Ompreng fuel: (1.3 - 0.55)/0.2 = 3.75, so 5 jerrycans |
+| supplies on the road = (length × use per metre - starting amount) / amount per pickup, rounded up + 1 | Road example fuel: (1.3 - 0.55)/0.2 = 3.75, so 5 jerrycans |
 | once-in-a-lifetime spending - all one-time rewards = what must be earned by playing | 7,800 - 3,900 coins |
-| longest route that may be offered = (session limit - time now - reserve) × speed × 0.8 | NARIK: a session cannot pass 7 minutes |
+| longest route that may be offered = (session limit - time now - reserve) × speed × 0.8 | For a session that may not pass 7 minutes |
 | level length × 3 means coin targets × 3 too | forgotten once |
 
 ## Checking formulas

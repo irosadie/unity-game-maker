@@ -139,7 +139,7 @@ def bridge():
     B.box((-edge-1.2, -L/2-.8, -.9), (-edge+.2, -L/2-.75, 1.5), "Concrete", (.85, .85, .83))  # Abutment faces.
     B.box((edge-.2, L/2+.75, -.9), (edge+1.2, L/2+.8, 1.5), "Concrete", (.85, .85, .83))
     B.pole(-edge-.7, -L/2-1.4, 0, 2.4, .035, "Trim", (.45, .46, .47)); B.box((-edge-1.4, -L/2-1.43, 1.75), (-edge, -L/2-1.4, 2.35), "Trim", (.05, .30, .55), .01)
-    B.label("ASRI RIVER BRIDGE", .14, (.95, .95, .95), (-edge-.7, -L/2-1.44, 2.05))
+    B.label("OLD RIVER BRIDGE", .14, (.95, .95, .95), (-edge-.7, -L/2-1.44, 2.05))
     return B
 
 

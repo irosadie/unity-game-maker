@@ -1,4 +1,4 @@
-// Smooth vertex-coloured objects: golden fish, target, whale, dolphins, boats. Instanced like Foliage.
+// Smooth vertex-coloured objects: golden gems, target, whale, dolphins, boats. Instanced like Foliage.
 Shader "Example/World/Solid"
 {
     Properties

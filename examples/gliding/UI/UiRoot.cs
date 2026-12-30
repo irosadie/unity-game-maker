@@ -169,7 +169,7 @@ namespace Example.UI
             var group = toast.gameObject.AddComponent<CanvasGroup>(); group.blocksRaycasts = false;
             var card = Kit.Card(toast, "card", 0, 0, w, 130f, 65f, Theme.Ink, 0.25f);
             float left = icon != null ? 120f : 48f;
-            if (icon != null) Kit.Icon(card, icon, icon == "fish" ? Color.white : Theme.Paper, 72f, 65f, 68f);
+            if (icon != null) Kit.Icon(card, icon, icon == "gems" ? Color.white : Theme.Paper, 72f, 65f, 68f);
             var t = Kit.Label(card, text, 40, Theme.Paper, left, 0, w - left - 48f, 130f, icon != null ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter);
             Shrink(t, 120f);
             Tween.Slide(toast, toast.anchoredPosition + Vector2.up * 60f, 0.25f);
@@ -270,7 +270,7 @@ namespace Example.UI
             float right = balance ? 300f : 0f;
             Kit.Line(Safe, title, 72, Theme.Ink, M + 156f, 24, W - M * 2f - 156f - right - 16f, 128, TextAnchor.MiddleLeft, true);
             if (!balance) return null;
-            return Kit.PillFit(Safe, "fish", Color.white, Example.Meta.L.Num(Meta.Fish), W - M, 34, 108, true).text;
+            return Kit.PillFit(Safe, "gems", Color.white, Example.Meta.L.Num(Meta.Gem), W - M, 34, 108, true).text;
         }
     }
 }

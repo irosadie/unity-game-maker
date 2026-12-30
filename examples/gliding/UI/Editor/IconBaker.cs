@@ -126,10 +126,10 @@ namespace Example.UI.EditorTools
         static Sdf At(Sdf a, float x, float y, float s = 1f) => p => a((p - V(x, y)) / s) * s;
         static Vector2 Turn(Vector2 p, float deg) { float c = Mathf.Cos(deg * Mathf.Deg2Rad), s = Mathf.Sin(deg * Mathf.Deg2Rad); return V(p.x * c - p.y * s, p.x * s + p.y * c); }
 
-        static Sdf PawShape() => U(Sm(0.35f, Ell(0, -0.32f, 0.44f, 0.36f), C(-0.26f, -0.46f, 0.2f), C(0.26f, -0.46f, 0.2f)),
+        static Sdf BadgeShape() => U(Sm(0.35f, Ell(0, -0.32f, 0.44f, 0.36f), C(-0.26f, -0.46f, 0.2f), C(0.26f, -0.46f, 0.2f)),
             Mir(Ell(0.66f, 0.1f, 0.19f, 0.26f, -22f)), Mir(Ell(0.27f, 0.5f, 0.2f, 0.28f, -6f)));
         static Sdf CatHead() => Sm(0.12f, Ell(0, -0.12f, 0.78f, 0.62f), Mir(Poly(0.07f, 0.2f, 0.36f, 0.62f, 0.72f, 0.68f, 0.05f)));
-        static Sdf FishShape() => Sm(0.12f, Ell(0.14f, 0, 0.62f, 0.42f), Poly(0.07f, -0.36f, 0, -0.8f, 0.36f, -0.72f, 0f, -0.8f, -0.36f));
+        static Sdf GemShape() => Poly(0.07f, -0.36f, 0.62f, 0.36f, 0.62f, 0.74f, 0.2f, 0f, -0.74f, -0.74f, 0.2f);
         static Sdf StarShape(float r, float inner) { var v = new float[20]; for (int i = 0; i < 10; i++) { float a = (90 + i * 36) * Mathf.Deg2Rad, q = i % 2 == 0 ? r : inner; v[i * 2] = Mathf.Cos(a) * q; v[i * 2 + 1] = Mathf.Sin(a) * q; } return Poly(0.07f, v); }
         static Sdf CanopyShape() => Sm(0.05f, Sub(And(C(0, -0.42f, 0.98f), p => -0.02f - p.y - p.x * p.x * 0.1f), C(0, -0.86f, 0.98f)), Mir(Poly(0.05f, 0.3f, 0.45f, 0.5f, 0.82f, 0.68f, 0.3f)));
         static Sdf BoardShape() => Rot(Sm(0.3f, Ell(0, 0.02f, 0.35f, 0.88f), Ell(0, -0.3f, 0.32f, 0.5f)), -28f);
@@ -177,16 +177,16 @@ namespace Example.UI.EditorTools
                 case "lock":
                     Fill(U(Box(0, -0.24f, 0.52f, 0.42f, 0.14f), Arc(0, 0.2f, 0.32f, 0f, 180f, 0.1f), Mir(Seg(0.32f, 0.2f, 0.32f, 0, 0.1f))), W);
                     Cut(U(C(0, -0.18f, 0.11f), Seg(0, -0.2f, 0, -0.4f, 0.05f))); break;
-                case "paw": Fill(PawShape(), W); break;
-                case "paw_empty": Fill(p => Mathf.Abs(PawShape()(p) + 0.05f) - 0.05f, W); break;
-                case "fish":
-                    Fill(FishShape(), H("F0A92B"));
-                    FillAt(And(FishShape(), p => p.y + 0.06f - 0.05f * Mathf.Sin(p.x * 5f)), _ => H("FFD27A"));
-                    Fill(And(Poly(0.06f, -0.08f, 0.3f, 0.3f, 0.34f, 0.0f, 0.62f), p => -FishShape()(p) - 0.03f), H("D98A16"));
+                case "badge": Fill(BadgeShape(), W); break;
+                case "badge_empty": Fill(p => Mathf.Abs(BadgeShape()(p) + 0.05f) - 0.05f, W); break;
+                case "gems":
+                    Fill(GemShape(), H("F0A92B"));
+                    FillAt(And(GemShape(), p => p.y + 0.06f - 0.05f * Mathf.Sin(p.x * 5f)), _ => H("FFD27A"));
+                    Fill(And(Poly(0.06f, -0.08f, 0.3f, 0.3f, 0.34f, 0.0f, 0.62f), p => -GemShape()(p) - 0.03f), H("D98A16"));
                     Fill(Ell(0.02f, -0.06f, 0.16f, 0.1f, -20f), H("D98A16"));
                     Fill(C(0.46f, 0.1f, 0.085f), Ink); Fill(C(0.49f, 0.13f, 0.03f), W); break;
                 case "pin":
-                    Fill(Sm(0.1f, C(0, 0.24f, 0.5f), Poly(0.05f, -0.3f, -0.05f, 0.3f, -0.05f, 0, -0.76f)), W); Cut(At(PawShape(), 0, 0.24f, 0.34f)); break;
+                    Fill(Sm(0.1f, C(0, 0.24f, 0.5f), Poly(0.05f, -0.3f, -0.05f, 0.3f, -0.05f, 0, -0.76f)), W); Cut(At(BadgeShape(), 0, 0.24f, 0.34f)); break;
                 case "arrow": Fill(Poly(0.12f, 0, 0.7f, 0.56f, -0.5f, 0, -0.22f, -0.56f, -0.5f), W); break;
                 case "thumb":
                     Fill(Off(Sm(0.2f, Seg(0.02f, 0.5f, 0.02f, -0.3f, 0.22f), Box(0.12f, -0.5f, 0.42f, 0.36f, 0.22f), Seg(0.3f, -0.05f, 0.3f, -0.3f, 0.16f), Seg(-0.38f, -0.18f, -0.1f, -0.5f, 0.15f)), 0.07f), Ink);
@@ -230,7 +230,7 @@ namespace Example.UI.EditorTools
                     Fill(Box(0, -0.06f, 0.66f, 0.58f, 0.12f), W); Cut(U(Seg(-0.7f, 0.2f, 0.7f, 0.2f, 0.035f), Mir(Seg(0.13f, 0.2f, 0.13f, 0.6f, 0.035f)))); break;
                 case "t_landing":
                     Fill(p => Mathf.Abs(p.magnitude - 0.68f) - 0.09f, W); Fill(p => Mathf.Abs(p.magnitude - 0.36f) - 0.08f, W); Fill(C(0, 0, 0.13f), W); break;
-                case "t_kittens": case "cat":
+                case "t_buddies": case "cat":
                     Fill(CatHead(), W); Cut(U(Mir(Ell(0.32f, -0.06f, 0.085f, 0.12f)), Poly(0.03f, -0.06f, -0.24f, 0.06f, -0.24f, 0, -0.3f), Arc(-0.09f, -0.33f, 0.09f, 180f, 360f, 0.028f), Arc(0.09f, -0.33f, 0.09f, 180f, 360f, 0.028f))); break;
                 default: throw new Exception("Icon not drawn yet: " + name);
             }
@@ -265,14 +265,14 @@ namespace Example.UI.EditorTools
         static void Board(string id)
         {
             var b = BoardShape(); Sdf inner = Off(b, -0.09f);
-            Color edge = H(id switch { "watermelon" => "2F8A55", "fish" => "2F7FA0", "cloud" => "8FB6CF", "wood" => "7A4E2D", _ => "6B4630" });
+            Color edge = H(id switch { "watermelon" => "2F8A55", "gems" => "2F7FA0", "cloud" => "8FB6CF", "wood" => "7A4E2D", _ => "6B4630" });
             Fill(b, edge);
             switch (id)
             {
                 case "watermelon":
                     Fill(inner, H("F7F2D8")); Fill(Off(b, -0.15f), H("E85D5B"));
                     Fill(And(Off(b, -0.2f), U(Ell(0.1f, 0.42f, 0.04f, 0.07f), Ell(0.36f, 0.34f, 0.04f, 0.07f), Ell(-0.08f, 0.08f, 0.04f, 0.07f), Ell(0.16f, 0f, 0.04f, 0.07f), Ell(-0.24f, -0.3f, 0.04f, 0.07f), Ell(0f, -0.36f, 0.04f, 0.07f))), Ink); break;
-                case "fish":
+                case "gems":
                     Fill(inner, H("66BCD3"));
                     Fill(And(inner, p => { var q = Turn(p, 28f); float row = Mathf.Repeat(q.y, 0.24f) - 0.12f; float x = Mathf.Repeat(q.x + (Mathf.FloorToInt(q.y / 0.24f) % 2 == 0 ? 0.12f : 0f), 0.24f) - 0.12f; return Mathf.Abs(V(x, row + 0.05f).magnitude - 0.12f) - 0.02f + (row > 0.02f ? 0 : 1); }), H("BFE8EE"));
                     Fill(Rot(C(0.1f, 0.52f, 0.075f), -28f), W); Fill(Rot(C(0.1f, 0.52f, 0.04f), -28f), Ink); break;
@@ -312,7 +312,7 @@ namespace Example.UI.EditorTools
                 case "courier_cap":
                     Fill(Ell(0.12f, -0.3f, 0.78f, 0.2f), H("1B4F5B")); Fill(And(Ell(0, -0.22f, 0.62f, 0.7f), p => -0.24f - p.y), H("2C7A85"));
                     Fill(And(Ell(0, -0.22f, 0.62f, 0.7f), Box(0, -0.18f, 0.7f, 0.1f, 0.02f)), H("1B4F5B"));
-                    Fill(C(0, 0.12f, 0.2f), H("F8E3B4")); Fill(At(PawShape(), 0, 0.12f, 0.15f), H("1B4F5B")); break;
+                    Fill(C(0, 0.12f, 0.2f), H("F8E3B4")); Fill(At(BadgeShape(), 0, 0.12f, 0.15f), H("1B4F5B")); break;
                 case "caping":
                     Fill(Ell(0, -0.32f, 0.84f, 0.18f), H("B98A45")); Fill(Poly(0.07f, -0.72f, -0.28f, 0, 0.5f, 0.72f, -0.28f), H("E5BF76"));
                     Fill(And(Poly(0.05f, -0.72f, -0.28f, 0, 0.5f, 0.72f, -0.28f), p => Mathf.Abs(Mathf.Repeat((p - V(0, 0.55f)).magnitude, 0.2f) - 0.1f) - 0.016f), H("C1944D"));

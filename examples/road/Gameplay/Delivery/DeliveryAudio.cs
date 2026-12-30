@@ -11,7 +11,7 @@ namespace Example.Gameplay.Delivery
         [SerializeField] private AudioSource horn;
         [SerializeField] private AudioClip coin;
         [SerializeField] private AudioClip turbo;
-        [SerializeField] private AudioClip[] trayFalls;
+        [SerializeField] private AudioClip[] parcelFalls;
         [SerializeField] private AudioClip success;
         [SerializeField] private AudioClip failure;
         [SerializeField] private AudioClip fuel;
@@ -54,7 +54,7 @@ namespace Example.Gameplay.Delivery
         public void PlayTurboPickup() => Play(turbo, 0.7f);
         public void PlayFuel() => Play(fuel, 0.8f);
         public void PlayWarning() => Play(warning, 0.7f);
-        public void PlayTrayFall() => Play(trayFalls[Random.Range(0, trayFalls.Length)], 0.8f);
+        public void PlayParcelFall() => Play(parcelFalls[Random.Range(0, parcelFalls.Length)], 0.8f);
         public void PlayResult(bool delivered) => Play(delivered ? success : failure, 0.8f);
 
         private void Play(AudioClip clip, float volume)

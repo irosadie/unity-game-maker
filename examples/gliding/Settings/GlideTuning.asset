@@ -49,7 +49,7 @@ MonoBehaviour:
   ringSeconds: 1.6
   boostMinEnergy: 0.25
   startEnergy: 0.5
-  fishEnergy: 0.025
+  gemEnergy: 0.025
   landingEnergy: 0.12
   smashEnergy: 0.08
   crashStun: 0.9

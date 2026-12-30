@@ -142,7 +142,7 @@ Before a model or texture counts as finished:
 | Dark edge around leaves | black behind the cutout | fill the colour outside the leaf too |
 | Leaves lit from behind stay dark | the leaf shades its own back | look up the shadow 0.2 m closer to the light (in `Surface.shader`) |
 | Black outlines around objects | SSAO too strong, or it reads bumped normals | intensity about 1.5, radius 0.3 m, flat normals in the DepthNormals pass |
-| Soot on car bodies | SSAO on smooth paint (Antar Ompreng) | leave SSAO off in that game, bake AO into vertex colours |
+| Soot on car bodies | SSAO on smooth paint (a road scene) | leave SSAO off in that game, bake AO into vertex colours |
 | Wood grain runs sideways on posts | world mapping | `_Turn` = 1 |
 | Texture swims on a moving object | `_WORLD_UV` on something that moves | normal UVs |
 | Mural vanishes after loading | matrices are not saved in a material | `MuralProjector` sets them again at start |

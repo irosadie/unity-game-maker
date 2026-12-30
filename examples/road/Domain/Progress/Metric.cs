@@ -6,7 +6,7 @@ namespace Example.Domain.Progress
     public enum Metric
     {
         Deliveries,
-        TraysDelivered,
+        ParcelsDelivered,
         CleanDeliveries,
         OnTimeDeliveries,
         ThreeStarDeliveries,

@@ -49,7 +49,7 @@ namespace Example.World.EditorTools
             Mat("Puff", "Example/World/Puff"); var glow = Mat("PuffGlow", "Example/World/Puff"); glow.SetFloat("_Additive", 1f);
             var leaf = Mat("PuffLeaf", "Example/World/Puff"); leaf.SetTexture("_MainTex", atlas); leaf.EnableKeyword("_LEAF"); leaf.SetFloat("_Leaf", 1f);
             void Solid(string n, float gloss, float emission, float rim, string rimColor, float wiggle = 0f) { var m = Mat(n, "Example/World/Solid"); m.SetFloat("_Gloss", gloss); m.SetFloat("_Emission", emission); m.SetFloat("_Rim", rim); m.SetColor("_RimColor", WorldLook.Hex(rimColor)); m.SetFloat("_Wiggle", wiggle); }
-            Solid("Fish", .9f, .5f, .7f, "FFF0B0", .32f); Solid("Creature", .5f, .06f, .4f, "FFE0C0"); Solid("Glow", 0f, 2.2f, 0f, "FFFFFF"); Solid("Boat", .15f, .05f, .25f, "FFE0C0");
+            Solid("Gem", .9f, .5f, .7f, "FFF0B0", .32f); Solid("Creature", .5f, .06f, .4f, "FFE0C0"); Solid("Glow", 0f, 2.2f, 0f, "FFFFFF"); Solid("Boat", .15f, .05f, .25f, "FFE0C0");
             // URP's post-process data is referenced here because the project renderer does not store it yet.
             string cfg = Root + "/WorldConfig.asset"; var c = AssetDatabase.LoadAssetAtPath<WorldConfig>(cfg); if (c == null) { c = ScriptableObject.CreateInstance<WorldConfig>(); AssetDatabase.CreateAsset(c, cfg); }
             c.postProcess = AssetDatabase.LoadAssetAtPath<PostProcessData>("Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset"); EditorUtility.SetDirty(c);

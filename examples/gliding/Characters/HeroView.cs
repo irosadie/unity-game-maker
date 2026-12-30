@@ -19,7 +19,7 @@ namespace Example.Characters
         Rig hero; CanopyView canopy;
         Transform board, parcel; MeshFilter boardMesh, hat;
         readonly List<Transform> passengers = new List<Transform>(MaxPassengers);
-        readonly List<KittenView> passengerViews = new List<KittenView>(MaxPassengers);
+        readonly List<BuddyView> passengerViews = new List<BuddyView>(MaxPassengers);
         readonly float[] passengerLean = new float[MaxPassengers];
         CosmeticLoadout worn;
         MaterialPropertyBlock tint;
@@ -72,10 +72,10 @@ namespace Example.Characters
         }
 
         // ---------- Passengers ----------
-        public void AddPassenger(string kittenId)
+        public void AddPassenger(string buddyId)
         {
             if (passengers.Count >= MaxPassengers) return;
-            int i = passengers.Count; var go = CharacterFactory.Child("Passenger " + kittenId, board); var k = go.AddComponent<KittenView>(); k.Build(kittenId); k.RideAlong();
+            int i = passengers.Count; var go = CharacterFactory.Child("Passenger " + buddyId, board); var k = go.AddComponent<BuddyView>(); k.Build(buddyId); k.RideAlong();
             go.transform.localPosition = Seats[i]; go.transform.localScale = Vector3.one * 0.52f;
             passengers.Add(go.transform); passengerViews.Add(k); passengerLean[i] = 0f; gladTime = 1.4f; twitch = 0.45f;
         }

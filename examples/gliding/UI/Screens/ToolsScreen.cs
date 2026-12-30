@@ -52,9 +52,9 @@ namespace Example.UI
                 Kit.Line(c, Str.MaxLevel, 38, Theme.Ink, CW - 32 - BW + 90, h - 142, BW - 110, 110, TextAnchor.MiddleLeft);
                 return;
             }
-            int cost = Meta.NextCost(u); bool can = Meta.Fish >= cost;
+            int cost = Meta.NextCost(u); bool can = Meta.Gem >= cost;
             UiButton b = null;
-            b = Kit.TextButton(c, L.Num(cost), CW - 32 - BW, h - 156, BW, 132, can ? Look.Teal : Look.Quiet, () => Buy(u, level, b), "fish", 56);
+            b = Kit.TextButton(c, L.Num(cost), CW - 32 - BW, h - 156, BW, 132, can ? Look.Teal : Look.Quiet, () => Buy(u, level, b), "gems", 56);
         }
 
         void Buy(Upgrade u, int level, UiButton b)
@@ -64,10 +64,10 @@ namespace Example.UI
                 case BuyResult.Ok:
                     foreach (Transform t in list) Object.Destroy(t.gameObject);
                     Cards();
-                    balance.text = L.Num(Meta.Fish);
+                    balance.text = L.Num(Meta.Gem);
                     Tween.Pop(list.GetChild(list.childCount - Economy.UpgradeCount + (int)u), 0f, 0.96f, 0.3f);
                     break;
-                case BuyResult.NotEnough: b.Refuse(); Ui.Toast(Str.Short(Meta.NextCost(u) - Meta.Fish), "fish"); break;
+                case BuyResult.NotEnough: b.Refuse(); Ui.Toast(Str.Short(Meta.NextCost(u) - Meta.Gem), "gems"); break;
             }
         }
     }

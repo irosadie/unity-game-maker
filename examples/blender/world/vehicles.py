@@ -280,15 +280,13 @@ def van(m):
     return smooth(tidy(join("Van", parts)), 35)
 
 
-def tray(m, name="Tray"):
-    """Stainless meal tray with its lid; the lid is pressed around five compartments."""
-    st = material("stainless", (0.62, 0.63, 0.64), 0.24, 1.0); w, d, h = 0.178, 0.148, 0.088
-    o = fillet(rect(-w, -d, w, d), 0.035, 3)
-    rings = [(0.0, grow(o, -0.020)), (0.004, grow(o, -0.012)), (0.050, grow(o, -0.004)), (0.052, o), (0.061, o), (0.064, grow(o, -0.005)), (h-0.004, grow(o, -0.012)), (h, grow(o, -0.018))]
-    b = loft(name, "z", rings, st)
-    cells = [rect(-0.145, -0.118, 0.022, -0.006), rect(0.036, -0.118, 0.145, -0.006), rect(-0.145, 0.010, -0.055, 0.118), rect(-0.042, 0.010, 0.050, 0.118), rect(0.063, 0.010, 0.145, 0.118)]
-    for c in cells: boolean(b, loft("c", "z", [(h-0.006, grow(fillet(c, 0.02, 2), -0.006)), (h+0.001, fillet(c, 0.02, 2)), (h+0.01, fillet(c, 0.02, 2))]))
-    return smooth(tidy(b), 30)
+def parcel(m, name="Parcel"):
+    """Cardboard parcel with a strip of tape over the lid."""
+    card = material("cardboard", (0.42, 0.27, 0.13), 0.78, 0.0); tape = material("tape", (0.62, 0.50, 0.30), 0.35, 0.0); w, d, h = 0.178, 0.148, 0.088
+    o = fillet(rect(-w, -d, w, d), 0.012, 2)
+    b = loft(name, "z", [(0.0, grow(o, -0.004)), (0.004, o), (h-0.004, o), (h, grow(o, -0.004))], card)
+    strip = fillet(rect(-w-0.001, -0.022, w+0.001, 0.022), 0.003, 1)
+    return smooth(tidy(join(name, [b, loft("tape", "z", [(h-0.001, strip), (h+0.0015, strip)], tape)])), 30)
 
 
 if __name__ == "__main__":
@@ -300,7 +298,7 @@ if __name__ == "__main__":
         c = copy(w); c.location = (x, y, WHEEL_R); c.rotation_euler = (0, 0, math.pi if x < 0 else 0)
     w.location = (TRACK, FRONT_AXLE, WHEEL_R)
     if which != "van":
-        t = tray(m); print("TRIS tray", tris(t))
+        t = parcel(m); print("TRIS parcel", tris(t))
         for l in range(5):
             for i in range(4):
                 for j in range(3):

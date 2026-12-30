@@ -6,32 +6,32 @@ using UnityEngine;
 
 namespace Example.Tests
 {
-    public class RewardFishTests
+    public class RewardGemTests
     {
-        static (RouteProfile route, GlideTuning tuning, CourseField course, List<RewardPoint> fish) Build()
+        static (RouteProfile route, GlideTuning tuning, CourseField course, List<RewardPoint> gems) Build()
         {
             var route = new RouteProfile(MissionCatalog.All[0]);
             var tuning = ScriptableObject.CreateInstance<GlideTuning>();
-            var course = CoursePlanner.Plan(route, tuning, FishPlanner.Plan(route, tuning));
-            return (route, tuning, course, RewardFish.Plan(route, tuning, course));
+            var course = CoursePlanner.Plan(route, tuning, GemPlanner.Plan(route, tuning));
+            return (route, tuning, course, RewardGem.Plan(route, tuning, course));
         }
 
         [Test]
-        public void EveryRampAndPortalCarriesManyFish()
+        public void EveryRampAndPortalCarriesManyGem()
         {
-            var (route, _, course, fish) = Build();
+            var (route, _, course, gems) = Build();
             for (int i = 0; i < course.Items.Count; i++)
             {
                 var item = course.Items[i];
                 if (item.kind != CourseKind.Ramp && item.kind != CourseKind.Ring) continue;
                 if (item.position.z > route.Length - route.FinishZone - 90f) continue;
-                var mine = fish.Where(f => f.item == i).ToList();
+                var mine = gems.Where(f => f.item == i).ToList();
                 Assert.That(mine.Count, Is.GreaterThanOrEqualTo(9), $"{item.kind} z={item.position.z}");
                 // Above a jump ramp the arrangement really rises into the air.
                 if (item.kind == CourseKind.Ramp)
                     Assert.That(mine.Max(f => f.position.y - item.position.y), Is.GreaterThan(5f));
             }
-            foreach (var f in fish) Assert.That(f.position.y, Is.GreaterThan(route.SurfaceHeight(f.position.x, f.position.z) + 0.5f));
+            foreach (var f in gems) Assert.That(f.position.y, Is.GreaterThan(route.SurfaceHeight(f.position.x, f.position.z) + 0.5f));
         }
 
         [Test]
@@ -51,10 +51,10 @@ namespace Example.Tests
         [Test]
         public void JumpingFromTheRampFliesThroughItsArc()
         {
-            var (route, tuning, course, fish) = Build();
+            var (route, tuning, course, gems) = Build();
             int index = course.Items.FindIndex(i => i.kind == CourseKind.Ramp);
             var ramp = course.Items[index];
-            var arc = fish.Where(f => f.item == index).Select(f => f.position).ToList();
+            var arc = gems.Where(f => f.item == index).Select(f => f.position).ToList();
 
             var motor = new GlideMotor(route, tuning) { Course = new CourseField(new[] { ramp }) };
             motor.Place(ramp.position - Quaternion.Euler(0f, ramp.yaw, 0f) * Vector3.forward * 6f, ramp.yaw, 25f);

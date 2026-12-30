@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Example.Feedback
 {
-    public enum Sfx { Tick, Combo, Takeoff, Canopy, Dive, Swoop, LandSmooth, LandOkay, LandGround, Splash, FurShake, Fish, Meow, Mrrp, Kitten, Complete, Package }
+    public enum Sfx { Tick, Combo, Takeoff, Canopy, Dive, Swoop, LandSmooth, LandOkay, LandGround, Splash, FurShake, Gem, Meow, Mrrp, Buddy, Complete, Package }
 
     /// <summary>Sound effects: a pool of one-shot sources, water and wind loops, and a small queue for delayed sounds.</summary>
     public sealed class SoundDirector
@@ -12,7 +12,7 @@ namespace Example.Feedback
         static readonly (string name, int count)[] Files =
         {
             ("tick", 0), ("combo", 0), ("takeoff", 0), ("canopy", 0), ("dive", 0), ("swoop", 0), ("land_smooth", 3), ("land_okay", 0),
-            ("land_ground", 0), ("splash", 2), ("fur_shake", 0), ("fish", 15), ("meow", 3), ("mrrp", 3), ("kitten", 0), ("complete", 0), ("package", 0)
+            ("land_ground", 0), ("splash", 2), ("fur_shake", 0), ("gems", 15), ("meow", 3), ("mrrp", 3), ("buddy", 0), ("complete", 0), ("package", 0)
         };
 
         struct Pending { public Sfx sfx; public float wait, volume, pitch; public bool on; }
@@ -36,7 +36,7 @@ namespace Example.Feedback
                 var (name, count) = Files[i];
                 bank[i] = new AudioClip[Mathf.Max(1, count)];
                 for (int k = 0; k < bank[i].Length; k++)
-                    bank[i][k] = Resources.Load<AudioClip>("Feedback/Audio/" + name + (count == 0 ? "" : name == "fish" ? $"_{k:00}" : $"_{k}"));
+                    bank[i][k] = Resources.Load<AudioClip>("Feedback/Audio/" + name + (count == 0 ? "" : name == "gems" ? $"_{k:00}" : $"_{k}"));
                 lastPlayed[i] = -10f;
             }
             var go = new GameObject("One-shot"); go.transform.SetParent(host, false);
@@ -130,15 +130,15 @@ namespace Example.Feedback
             }
         }
 
-        /// <summary>One step of the pentatonic scale per fish. After the highest note, it goes back and forth in the top octave.</summary>
-        public void Fish(int streak)
+        /// <summary>One step of the pentatonic scale per gems. After the highest note, it goes back and forth in the top octave.</summary>
+        public void Gem(int streak)
         {
-            int top = bank[(int)Sfx.Fish].Length, i = streak;
+            int top = bank[(int)Sfx.Gem].Length, i = streak;
             if (i >= top) { int w = (streak - top + 1) % 10; i = top - 1 - (w < 5 ? w : 10 - w); }
-            Play(Sfx.Fish, 0.62f - 0.012f * i, 1f, i, 0f);
+            Play(Sfx.Gem, 0.62f - 0.012f * i, 1f, i, 0f);
         }
 
-        public void Kitten() => Play(Sfx.Kitten, 0.95f);
+        public void Buddy() => Play(Sfx.Buddy, 0.95f);
         public void Combo(int combo) { if (combo > 1) Play(Sfx.Combo, Mathf.Lerp(0.55f, 0.9f, combo / 10f), 1f, -1, 0.25f); }
         public void Finished()
         {

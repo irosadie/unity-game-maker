@@ -15,11 +15,11 @@ namespace Example.Domain.Delivery
         private float _condition = 1f;
 
         /// <param name="die">Throws one die, 1 to 6. Chance, unless a test says otherwise.</param>
-        public CargoCondition(int trayCount, float suspensionQuality, Func<int> die = null)
+        public CargoCondition(int parcelCount, float suspensionQuality, Func<int> die = null)
         {
-            if (trayCount <= 0) throw new ArgumentOutOfRangeException(nameof(trayCount));
+            if (parcelCount <= 0) throw new ArgumentOutOfRangeException(nameof(parcelCount));
             if (!(suspensionQuality > 0f)) throw new ArgumentOutOfRangeException(nameof(suspensionQuality));
-            TotalTrays = trayCount;
+            TotalParcels = parcelCount;
             _suspensionQuality = suspensionQuality;
             if (die == null)
             {
@@ -34,21 +34,21 @@ namespace Example.Domain.Delivery
         /// <summary>Divides what a crash spills, on top of the suspension: a stronger bumper.</summary>
         public float Protection { get; set; } = 1f;
 
-        public int TotalTrays { get; }
-        public int IntactTrays => (int)Math.Round(TotalTrays * _condition, MidpointRounding.AwayFromZero);
+        public int TotalParcels { get; }
+        public int IntactParcels => (int)Math.Round(TotalParcels * _condition, MidpointRounding.AwayFromZero);
 
-        /// <summary>Based on whole trays so the rating always matches the number the player sees.</summary>
-        public float IntactRatio => (float)IntactTrays / TotalTrays;
+        /// <summary>Based on whole parcels so the rating always matches the number the player sees.</summary>
+        public float IntactRatio => (float)IntactParcels / TotalParcels;
 
         /// <param name="severity">How hard the hit was, 0 to 1.</param>
-        /// <returns>How many trays it spilled: none, or a share that goes with how hard it was.</returns>
+        /// <returns>How many parcels it spilled: none, or a share that goes with how hard it was.</returns>
         public int ApplyCrash(float severity)
         {
             if (severity < SpillSeverity || Die() < SpillsFrom) return 0;
-            var before = IntactTrays;
+            var before = IntactParcels;
             var loss = Math.Min(severity, 1f) * LossAtWorst / (_suspensionQuality * Protection);
             _condition = Math.Max(0f, _condition - loss);
-            return before - IntactTrays;
+            return before - IntactParcels;
         }
     }
 }

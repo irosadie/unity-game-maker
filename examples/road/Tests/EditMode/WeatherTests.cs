@@ -81,7 +81,7 @@ namespace Example.Tests.EditMode
         }
 
         [Test]
-        public void TheSchoolForgivesBadWeatherButFoodSafetyDoesNotMove()
+        public void TheDepotForgivesBadWeatherButCargoSafetyDoesNotMove()
         {
             var session = new DeliverySession(new DeliveryMission("m", 10, 240, 420, 466));
 

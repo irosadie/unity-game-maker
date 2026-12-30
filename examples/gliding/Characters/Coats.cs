@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Example.Characters
 {
-    /// <summary>Colour sample indices shared by the Hero and the kittens.</summary>
+    /// <summary>Colour sample indices shared by the Hero and the buddies.</summary>
     public static class Swatch
     {
         public const int Pink = 0, Eye = 1, Shine = 2, Iris = 3, Line = 4, Bag = 5, BagTrim = 6, Scarf = 7, Mouth = 8, Whisker = 9, Accent = 10, Accent2 = 11, Count = 12;
@@ -44,67 +44,67 @@ namespace Example.Characters
             }
         }
 
-        /// <summary>Kitten accessory; mesh name is "acc_" + id.</summary>
+        /// <summary>Buddy accessory; mesh name is "acc_" + id.</summary>
         public static readonly string[] Accessories = { "ribbon", "flower", "leaf", "bell", "scarf", "star", "hat" };
 
-        public readonly struct KittenLook
+        public readonly struct BuddyLook
         {
             public readonly Palette palette; public readonly string accessory;
-            public KittenLook(Palette p, string accessory, string accent, string accent2) { palette = p; this.accessory = accessory; p.swatch[Swatch.Accent] = Hex(accent); p.swatch[Swatch.Accent2] = Hex(accent2); }
+            public BuddyLook(Palette p, string accessory, string accent, string accent2) { palette = p; this.accessory = accessory; p.swatch[Swatch.Accent] = Hex(accent); p.swatch[Swatch.Accent2] = Hex(accent2); }
         }
 
-        static readonly Dictionary<string, KittenLook> Kittens = new Dictionary<string, KittenLook>();
+        static readonly Dictionary<string, BuddyLook> Buddies = new Dictionary<string, BuddyLook>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Clear() => Kittens.Clear();
+        static void Clear() => Buddies.Clear();
 
-        public static KittenLook Kitten(string id)
+        public static BuddyLook Buddy(string id)
         {
             id ??= "marmalade";
-            if (Kittens.TryGetValue(id, out var look)) return look;
-            look = MakeKitten(id); Kittens[id] = look; return look;
+            if (Buddies.TryGetValue(id, out var look)) return look;
+            look = MakeBuddy(id); Buddies[id] = look; return look;
         }
 
-        static KittenLook MakeKitten(string id)
+        static BuddyLook MakeBuddy(string id)
         {
             switch (id)
             {
-                case "marmalade": return new KittenLook(Fur("FFA040", "E0701E", "FFF6E8", Tabby), "ribbon", "3FA9E0", "FFFFFF");
-                case "grey": return new KittenLook(Fur("A3ABBA", "737C90", "FFFFFF", Tabby, "4E9BC4"), "bell", "E8483F", "FFD24A");
-                case "stripes": return new KittenLook(Fur("FFF6E9", "E8D5C0", "FFFFFF", Calico, "7FA843"), "flower", "FF7FA8", "FFD24A");
-                case "snow": return new KittenLook(Fur("FFFDF8", "EDE4DA", "FFFFFF", Solid, "55B4E8"), "scarf", "5FB0E8", "FFFFFF");
-                case "coffee": return new KittenLook(Fur("8A5A3C", "5E3A26", "F3DEC2", Tabby, "D9A441"), "hat", "F2E2C4", "8A5A3C");
-                case "sesame": return new KittenLook(Fur("EAD9BE", "3A3234", "FFFFFF", SolidTabby, "9A7B3A"), "leaf", "6DB04A", "3F7F35");
-                case "ginger": return new KittenLook(Fur("E88B4A", "B95A24", "FFE8CC", SolidTabby), "star", "FFD24A", "FFF2B8");
-                case "cloudy": return new KittenLook(Fur("6F7A92", "4C556B", "E4EAF4", Bicolor, "F2C94C"), "scarf", "F2C94C", "FFFFFF");
-                case "honey": return new KittenLook(Fur("FFC65C", "E09A2A", "FFF8E2", Tabby), "flower", "FFFFFF", "F29A2E");
-                case "charcoal": return new KittenLook(Fur("37323C", "262230", "FFFFFF", Solid, "F2C230"), "bell", "FF6B8B", "FFD24A");
-                case "milk": return new KittenLook(Fur("FFF3E2", "F0D9BA", "FFFFFF", SolidTabby, "C98A4A"), "ribbon", "FF8FB0", "FFFFFF");
-                case "caramel": return new KittenLook(Fur("D08A4C", "A86428", "FFF1DC", Bicolor), "hat", "E8483F", "FFE9C2");
-                case "ash": return new KittenLook(Fur("8E8A92", "68646E", "D9D6DC", SolidTabby, "79B255"), "star", "7EC8F0", "FFFFFF");
-                case "rice": return new KittenLook(Fur("FFFFFF", "EEEEEE", "FFFFFF", Cow, "79B255"), "leaf", "8CC152", "4F8A2E");
-                case "turmeric": return new KittenLook(Fur("FFB52E", "E88A12", "FFFFFF", Bicolor), "scarf", "7A4BB0", "FFD24A");
-                case "clove": return new KittenLook(Fur("5B3A34", "3E2622", "E8CDB8", Bicolor, "E0A53A"), "flower", "FF9A5A", "FFE08A");
-                case "cloud": return new KittenLook(Fur("E6EEF8", "C3D0E2", "FFFFFF", Tabby, "5AA9E6"), "star", "FFE27A", "FFFFFF");
-                case "spots": return new KittenLook(Fur("F3D9A8", "FFFFFF", "FFFFFF", FurBit.PatchA | FurBit.White, patchA: "8A5A34"), "bell", "37A58C", "FFD24A");
-                case "jasmine": return new KittenLook(Fur("FFFBF0", "F1E6D0", "FFFFFF", Points, "4AA3D8", point: "E9B08A"), "flower", "FFFFFF", "FFD24A");
-                case "meatball": return new KittenLook(Fur("A88470", "83604E", "F2E2D4", Tabby, "8FB84E"), "hat", "FFFFFF", "E8483F");
-                case "sunset": return new KittenLook(Fur("F58A6B", "C95A5E", "FFE6D2", Tabby, "8A5AC8"), "scarf", "8A5AC8", "FFC27A");
-                case "sand": return new KittenLook(Fur("E3C79A", "C29E68", "FFF5E2", Tabby, "4FA3A0"), "leaf", "4FB39A", "2E7F6E");
-                case "salt": return new KittenLook(Fur("F2F4F7", "9AA3B5", "FFFFFF", SolidTabby, "6FB7E8"), "ribbon", "2F6FB8", "FFFFFF");
-                case "pepper": return new KittenLook(Fur("4A4650", "2A2730", "DAD6E0", Tabby, "9BC84A"), "scarf", "E8483F", "FFFFFF");
-                case "coconut": return new KittenLook(Fur("FFF8EC", "E9D9C2", "FFFFFF", Points, "3F8FE0", point: "6B4A3E"), "leaf", "6DB04A", "3F7F35");
-                case "wave": return new KittenLook(Fur("7FA3C0", "54789A", "F2FAFF", Tabby, "F2B53A"), "star", "FF8A6B", "FFE2C8");
-                case "coral": return new KittenLook(Fur("FFB59A", "F08468", "FFF4EC", Bicolor, "3FA79E"), "ribbon", "FF5E6E", "FFFFFF");
-                case "tempeh": return new KittenLook(Fur("D9BC8A", "FFFFFF", "FFFFFF", Calico, "8A6A2E", patchA: "7A5636", patchB: "F0DDB8"), "hat", "4F8A4A", "F2D27A");
-                case "squid": return new KittenLook(Fur("B7A3C8", "8D77A4", "FFF6FF", Tabby, "E07AA8"), "bell", "4E5FC4", "FFD24A");
-                case "moon": return new KittenLook(Fur("4F5678", "363C5A", "FFF3CF", Bicolor, "FFE27A"), "star", "FFE27A", "FFFFFF");
+                case "marmalade": return new BuddyLook(Fur("FFA040", "E0701E", "FFF6E8", Tabby), "ribbon", "3FA9E0", "FFFFFF");
+                case "grey": return new BuddyLook(Fur("A3ABBA", "737C90", "FFFFFF", Tabby, "4E9BC4"), "bell", "E8483F", "FFD24A");
+                case "stripes": return new BuddyLook(Fur("FFF6E9", "E8D5C0", "FFFFFF", Calico, "7FA843"), "flower", "FF7FA8", "FFD24A");
+                case "snow": return new BuddyLook(Fur("FFFDF8", "EDE4DA", "FFFFFF", Solid, "55B4E8"), "scarf", "5FB0E8", "FFFFFF");
+                case "coffee": return new BuddyLook(Fur("8A5A3C", "5E3A26", "F3DEC2", Tabby, "D9A441"), "hat", "F2E2C4", "8A5A3C");
+                case "sesame": return new BuddyLook(Fur("EAD9BE", "3A3234", "FFFFFF", SolidTabby, "9A7B3A"), "leaf", "6DB04A", "3F7F35");
+                case "ginger": return new BuddyLook(Fur("E88B4A", "B95A24", "FFE8CC", SolidTabby), "star", "FFD24A", "FFF2B8");
+                case "cloudy": return new BuddyLook(Fur("6F7A92", "4C556B", "E4EAF4", Bicolor, "F2C94C"), "scarf", "F2C94C", "FFFFFF");
+                case "honey": return new BuddyLook(Fur("FFC65C", "E09A2A", "FFF8E2", Tabby), "flower", "FFFFFF", "F29A2E");
+                case "charcoal": return new BuddyLook(Fur("37323C", "262230", "FFFFFF", Solid, "F2C230"), "bell", "FF6B8B", "FFD24A");
+                case "milk": return new BuddyLook(Fur("FFF3E2", "F0D9BA", "FFFFFF", SolidTabby, "C98A4A"), "ribbon", "FF8FB0", "FFFFFF");
+                case "caramel": return new BuddyLook(Fur("D08A4C", "A86428", "FFF1DC", Bicolor), "hat", "E8483F", "FFE9C2");
+                case "ash": return new BuddyLook(Fur("8E8A92", "68646E", "D9D6DC", SolidTabby, "79B255"), "star", "7EC8F0", "FFFFFF");
+                case "rice": return new BuddyLook(Fur("FFFFFF", "EEEEEE", "FFFFFF", Cow, "79B255"), "leaf", "8CC152", "4F8A2E");
+                case "turmeric": return new BuddyLook(Fur("FFB52E", "E88A12", "FFFFFF", Bicolor), "scarf", "7A4BB0", "FFD24A");
+                case "clove": return new BuddyLook(Fur("5B3A34", "3E2622", "E8CDB8", Bicolor, "E0A53A"), "flower", "FF9A5A", "FFE08A");
+                case "cloud": return new BuddyLook(Fur("E6EEF8", "C3D0E2", "FFFFFF", Tabby, "5AA9E6"), "star", "FFE27A", "FFFFFF");
+                case "spots": return new BuddyLook(Fur("F3D9A8", "FFFFFF", "FFFFFF", FurBit.PatchA | FurBit.White, patchA: "8A5A34"), "bell", "37A58C", "FFD24A");
+                case "jasmine": return new BuddyLook(Fur("FFFBF0", "F1E6D0", "FFFFFF", Points, "4AA3D8", point: "E9B08A"), "flower", "FFFFFF", "FFD24A");
+                case "meatball": return new BuddyLook(Fur("A88470", "83604E", "F2E2D4", Tabby, "8FB84E"), "hat", "FFFFFF", "E8483F");
+                case "sunset": return new BuddyLook(Fur("F58A6B", "C95A5E", "FFE6D2", Tabby, "8A5AC8"), "scarf", "8A5AC8", "FFC27A");
+                case "sand": return new BuddyLook(Fur("E3C79A", "C29E68", "FFF5E2", Tabby, "4FA3A0"), "leaf", "4FB39A", "2E7F6E");
+                case "salt": return new BuddyLook(Fur("F2F4F7", "9AA3B5", "FFFFFF", SolidTabby, "6FB7E8"), "ribbon", "2F6FB8", "FFFFFF");
+                case "pepper": return new BuddyLook(Fur("4A4650", "2A2730", "DAD6E0", Tabby, "9BC84A"), "scarf", "E8483F", "FFFFFF");
+                case "coconut": return new BuddyLook(Fur("FFF8EC", "E9D9C2", "FFFFFF", Points, "3F8FE0", point: "6B4A3E"), "leaf", "6DB04A", "3F7F35");
+                case "wave": return new BuddyLook(Fur("7FA3C0", "54789A", "F2FAFF", Tabby, "F2B53A"), "star", "FF8A6B", "FFE2C8");
+                case "coral": return new BuddyLook(Fur("FFB59A", "F08468", "FFF4EC", Bicolor, "3FA79E"), "ribbon", "FF5E6E", "FFFFFF");
+                case "tempeh": return new BuddyLook(Fur("D9BC8A", "FFFFFF", "FFFFFF", Calico, "8A6A2E", patchA: "7A5636", patchB: "F0DDB8"), "hat", "4F8A4A", "F2D27A");
+                case "squid": return new BuddyLook(Fur("B7A3C8", "8D77A4", "FFF6FF", Tabby, "E07AA8"), "bell", "4E5FC4", "FFD24A");
+                case "moon": return new BuddyLook(Fur("4F5678", "363C5A", "FFF3CF", Bicolor, "FFE27A"), "star", "FFE27A", "FFFFFF");
             }
             // New id: pick a fixed look from its letters.
             int h = 17; foreach (char c in id) h = h * 31 + c; h &= 0x7fffffff;
             Color fur = Color.HSVToRGB((h % 100) / 100f * 0.12f + 0.02f, 0.2f + h % 7 * 0.08f, 0.6f + h % 5 * 0.09f);
             string f = ColorUtility.ToHtmlStringRGB(fur), st = ColorUtility.ToHtmlStringRGB(fur * 0.7f);
-            return new KittenLook(Fur(f, st, "FFF8EE", h % 3 == 0 ? Tabby : h % 3 == 1 ? Bicolor : SolidTabby), Accessories[h / 7 % Accessories.Length], "3FA9E0", "FFD24A");
+            return new BuddyLook(Fur(f, st, "FFF8EE", h % 3 == 0 ? Tabby : h % 3 == 1 ? Bicolor : SolidTabby), Accessories[h / 7 % Accessories.Length], "3FA9E0", "FFD24A");
         }
 
         // ---------- Canopy ----------
@@ -133,7 +133,7 @@ namespace Example.Characters
             }
         }
 
-        public static readonly HashSet<string> Boards = new HashSet<string> { "coconut", "watermelon", "fish", "cloud", "wood" };
+        public static readonly HashSet<string> Boards = new HashSet<string> { "coconut", "watermelon", "gems", "cloud", "wood" };
         public static readonly HashSet<string> Hats = new HashSet<string> { "courier_cap", "caping", "leaf_crown", "pilot_goggles" };
     }
 }

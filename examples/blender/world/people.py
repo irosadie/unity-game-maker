@@ -149,7 +149,7 @@ def dress():
     save("Officer_Vest_Base", np.dstack([colour, alpha]), 1024)
     save("Officer_Vest_Mask", np.dstack([np.zeros_like(shine), np.ones_like(shine), np.zeros_like(shine), shine]), 512)
 
-    # ---- The driver: his track suit in the blue of the kitchen.
+    # ---- The driver: his track suit in company blue.
     body = load("m024", "body", "color"); r, g, b = body[..., 0], body[..., 1], body[..., 2]
     red = (r > g*1.9) & (np.abs(g-b) < .10) & (y < .93)
     blue = np.clip(r*1.5+.10, 0, 1)[..., None]*np.array([.24, .42, .78])

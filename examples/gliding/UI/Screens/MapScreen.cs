@@ -56,7 +56,7 @@ namespace Example.UI
             Kit.Round(Safe, "back", M, 28, 120, Ui.Back);
             var title = Kit.Card(Safe, "title", M + 148, 34, 250, 108, 54, Theme.Paper, 0.2f);
             Kit.Line(title, Str.Map, 60, Theme.Ink, 20, 0, 210, 106, TextAnchor.MiddleCenter, true);
-            Kit.PillFit(Safe, "paw", Theme.Rose, Meta.TotalPaws + "/90", W - M, 34, 108, true);
+            Kit.PillFit(Safe, "badge", Theme.Rose, Meta.TotalBadges + "/90", W - M, 34, 108, true);
 
             FocusOn(suggested != null ? StopY(suggested.world, suggested.index) : 0f);
         }
@@ -71,12 +71,12 @@ namespace Example.UI
         void WorldHead(int w, float mid)
         {
             const float CardW = 820f;
-            bool open = Meta.WorldUnlocked(w); int have = Meta.WorldPaws(w); var info = Meta.LockOf(w, 1); bool counting = info.kind == LockKind.WorldPaws;
+            bool open = Meta.WorldUnlocked(w); int have = Meta.WorldBadges(w); var info = Meta.LockOf(w, 1); bool counting = info.kind == LockKind.WorldBadges;
             float y = StartOf(w) + 70f, h = open ? 210f : counting ? 330f : 260f;
             var c = Kit.Card(content, "world" + w, mid - CardW * 0.5f, y, CardW, h, 48, Theme.Paper, 0.2f);
             Kit.AirMail(c, 48, 0, CardW - 96, 14);
             Kit.Line(c, Str.World(w), 68, Theme.Ink, 40, 34, CardW - 80, 86, TextAnchor.MiddleCenter, true);
-            if (open) { Kit.Line(c, Str.PawsOf(have, 30), 42, Theme.InkSoft, 40, 122, CardW - 80, 60); return; }
+            if (open) { Kit.Line(c, Str.BadgesOf(have, 30), 42, Theme.InkSoft, 40, 122, CardW - 80, 60); return; }
             Kit.Icon(c, "lock", Theme.Teal, 86, 178, 70);
             Kit.Label(c, Str.Lock(info), 40, Theme.Ink, 146, 122, CardW - 186, 112, TextAnchor.MiddleLeft);
             if (!counting) return;
@@ -99,8 +99,8 @@ namespace Example.UI
 
             if (done)
             {
-                var tag = Kit.Card(content, "paws", x - 100, y + size * 0.5f + 6, 200, 66, 33, Theme.Paper, 0.14f);
-                Kit.Paws(tag, Meta.PawBits(id), 100, 33, 46, 10);
+                var tag = Kit.Card(content, "badges", x - 100, y + size * 0.5f + 6, 200, 66, 33, Theme.Paper, 0.14f);
+                Kit.Badges(tag, Meta.BadgeBits(id), 100, 33, 46, 10);
             }
             if (here)
             {

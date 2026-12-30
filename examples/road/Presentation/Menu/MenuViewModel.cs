@@ -65,7 +65,7 @@ namespace Example.Presentation.Menu
             var mission = _levels[Level];
             var vehicle = Loc.T(mission.Vehicle == VehicleKind.BoxTruck ? "vehicle.box" : "vehicle.pickup");
             LevelTitleText = Loc.T("menu.level", Level + 1, Loc.Or($"place.{mission.Id}", mission.Place));
-            StartText = Loc.T("menu.brief", mission.TrayCount, vehicle, mission.School, Loc.Clock(mission.TargetAt));
+            StartText = Loc.T("menu.brief", mission.ParcelCount, vehicle, mission.Depot, Loc.Clock(mission.TargetAt));
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
             _repository = repository ?? throw new ArgumentNullException(nameof(repository));
             SetCoins(coins);

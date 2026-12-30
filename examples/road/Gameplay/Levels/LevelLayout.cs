@@ -17,7 +17,7 @@ namespace Example.Gameplay.Levels
         [SerializeField] private int roadSeed = 1;
         [SerializeField] private Hill[] hills;
 
-        [Header("Along the road, in meters from the kitchen")]
+        [Header("Along the road, in meters from the warehouse")]
         [SerializeField] private float[] lights;
         [SerializeField] private float[] speedBumps;
         [SerializeField] private FloodPatch[] floods;

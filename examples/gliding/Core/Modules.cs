@@ -36,8 +36,8 @@ namespace Example.Core
         ICharacterView CreatePlayer(Transform parent);
         /// <summary>Origin at the soles of the feet, facing +Z. For ids see NpcIds. Already has an idle animation.</summary>
         INpcView CreateNpc(string npcId, Transform parent);
-        /// <summary>A sitting kitten waving to be picked up. Origin at the base.</summary>
-        GameObject CreateKitten(string kittenId, Transform parent);
+        /// <summary>A sitting buddy waving to be picked up. Origin at the base.</summary>
+        GameObject CreateBuddy(string buddyId, Transform parent);
     }
 
     public interface ICharacterView
@@ -50,8 +50,8 @@ namespace Example.Core
         Transform RightTip { get; }
         void Bind(IGlideReadout readout);
         void SetCosmetics(in CosmeticLoadout loadout);
-        /// <summary>Kittens line up on the board and lean along.</summary>
-        void AddPassenger(string kittenId);
+        /// <summary>Buddies line up on the board and lean along.</summary>
+        void AddPassenger(string buddyId);
         void ClearPassengers();
         /// <summary>Celebrates facing this point, then hands over the package.</summary>
         void PlayFinish(Vector3 lookAt);
@@ -77,7 +77,7 @@ namespace Example.Core
         IWorldView BuildMission(RouteProfile route, Transform parent);
         /// <summary>The pier (home). The main cat sits at the origin facing the camera in the -Z direction.</summary>
         IWorldView BuildHome(Transform parent);
-        /// <summary>"fish", "package". Material and mesh are shared.</summary>
+        /// <summary>"gems", "package". Material and mesh are shared.</summary>
         GameObject CreateProp(string propId, Transform parent);
     }
 
@@ -85,8 +85,8 @@ namespace Example.Core
     {
         /// <summary>Where the receiver stands: (CenterX(Length) + 2.6, pier floor, Length + 8). The Hero stops around Length + 4. At home: the main cat's point.</summary>
         Vector3 RecipientPoint { get; }
-        /// <summary>Kitten seats at home; empty for missions.</summary>
-        Vector3[] KittenPoints { get; }
+        /// <summary>Buddy seats at home; empty for missions.</summary>
+        Vector3[] BuddyPoints { get; }
         /// <summary>Called every frame: manages active chunks and distant objects.</summary>
         void SetFocus(Vector3 player, Vector3 camera);
         void Dispose();
@@ -141,8 +141,8 @@ namespace Example.Core
         /// <summary>0..1</summary>
         float MusicVolume { get; }
         float SfxVolume { get; }
-        /// <summary>Kittens already found, for the home screen.</summary>
-        string[] KittensOwned { get; }
+        /// <summary>Buddies already found, for the home screen.</summary>
+        string[] BuddiesOwned { get; }
         /// <summary>Calculates rewards, saves progress and returns the breakdown. Called exactly once per finished mission.</summary>
         RewardSummary CompleteMission(MissionResult result);
         void Track(string eventName, params (string key, object value)[] properties);
@@ -151,10 +151,10 @@ namespace Example.Core
     [Serializable]
     public struct RewardSummary
     {
-        public int baseFish, collectedFish, comboBonus, total;
-        /// <summary>New paw prints earned this time.</summary>
-        public int newPaws;
-        public int paws;
+        public int baseGem, collectedGem, comboBonus, total;
+        /// <summary>New badges earned this time.</summary>
+        public int newBadges;
+        public int badges;
         public bool worldUnlocked;
         public string nextMissionId;
         public string rewardId;

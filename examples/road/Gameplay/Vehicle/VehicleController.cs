@@ -28,7 +28,7 @@ namespace Example.Gameplay.Vehicle
         private const float TurnAssist = 8f;
         private const float TurboTorque = 1.7f;
         private const float TurboTopSpeed = 1.2f;
-        private const float HaltBrake = 0.3f; // Stops without throwing the trays.
+        private const float HaltBrake = 0.3f; // Stops without throwing the parcels.
         private const float MinGrip = 0.4f; // Slippery, but a child can still hold it.
 
         [Serializable]

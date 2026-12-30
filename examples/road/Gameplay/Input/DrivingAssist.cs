@@ -109,7 +109,7 @@ namespace Example.Gameplay.Input
             return Mathf.Min(cruise, stopping, FollowKmh(), LightKmh(), _track.SafeKmh(_cursor.Distance), SpeedBumpKmh());
         }
 
-        // Slow enough over a speed bump that the trays do not feel it.
+        // Slow enough over a speed bump that the parcels do not feel it.
         private float SpeedBumpKmh()
         {
             var limit = float.MaxValue;

@@ -16,7 +16,7 @@ namespace Example.Domain.Delivery
         public float Y { get; }
     }
 
-    /// <summary>The way to the school from above, and who is where on it. Positions are meters along the road.</summary>
+    /// <summary>The way to the depot from above, and who is where on it. Positions are meters along the road.</summary>
     public sealed class RouteMap
     {
         private const float WorthDrawingMeters = 3f;
@@ -25,7 +25,7 @@ namespace Example.Domain.Delivery
         private readonly float[] _lights;
         private readonly bool[] _stopping;
 
-        /// <param name="road">Points evenly spaced along the road, the first at the start and the last at the school.</param>
+        /// <param name="road">Points evenly spaced along the road, the first at the start and the last at the depot.</param>
         public RouteMap(IReadOnlyList<MapPoint> road, float routeMeters, IReadOnlyList<float> lights)
         {
             if (road == null || road.Count < 2) throw new ArgumentException("A route needs at least two points.", nameof(road));

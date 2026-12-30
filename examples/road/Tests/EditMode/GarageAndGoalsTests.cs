@@ -97,7 +97,7 @@ namespace Example.Tests.EditMode
             for (var i = 0; i < 3; i++) spilled.Crash(1f);
             Assert.That(spilled.Status, Is.EqualTo(DeliveryStatus.Failed));
             new SaveDeliveryResultUseCase(_repository).Execute(spilled, 40f, Today, 30f);
-            Assert.That(Streak(), Is.EqualTo(2), "Spilled food is no offence.");
+            Assert.That(Streak(), Is.EqualTo(2), "Dropped cargo is no offence.");
 
             _player.GiveUp(false);
             Assert.That(Streak(), Is.EqualTo(2));
@@ -215,7 +215,7 @@ namespace Example.Tests.EditMode
             Assert.That(progress.Coins, Is.EqualTo(2898));
             Assert.That(progress.BestStars["m1"], Is.EqualTo(3));
             Assert.That(progress.Name, Is.EqualTo(PlayerProgress.GuestName));
-            Assert.That(progress.EquippedIn(GarageSlot.Driver), Is.EqualTo(GarageCatalog.Budi));
+            Assert.That(progress.EquippedIn(GarageSlot.Driver), Is.EqualTo(GarageCatalog.SeniorDriver));
 
             // What was delivered then still earns its achievements, once.
             var today = _player.StartDay(Today);

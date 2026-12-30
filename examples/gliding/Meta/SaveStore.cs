@@ -110,13 +110,13 @@ namespace Example.Meta
         {
             if (d.version < 2)
             {
-                // v1 only stored the number of paw prints; the first one is always "reached the destination".
+                // v1 only stored the number of badges; the first one is always "reached the destination".
                 if (d.missions != null) foreach (var m in d.missions)
                 {
-                    if (m == null || m.paws <= 0) continue;
-                    m.pawBits |= m.paws >= 3 ? 7 : m.paws == 2 ? 3 : 1;
+                    if (m == null || m.badges <= 0) continue;
+                    m.badgeBits |= m.badges >= 3 ? 7 : m.badges == 2 ? 3 : 1;
                     m.completions = Math.Max(1, m.completions);
-                    m.paws = 0;
+                    m.badges = 0;
                 }
                 d.version = 2;
             }

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Example.World.EditorTools
 {
-    /// <summary>Giant and unique objects: landmarks, karst towers, whale, boats, golden fish, target, package.</summary>
+    /// <summary>Giant and unique objects: landmarks, karst towers, whale, boats, golden gems, target, package.</summary>
     static class LandmarkBaker
     {
         static System.Random rnd = new System.Random(5);
@@ -23,7 +23,7 @@ namespace Example.World.EditorTools
             for (int i = 0; i < 3; i++) { S("tower" + (i + 1) + "_0", Tower(i, 46)); S("tower" + (i + 1) + "_1", Tower(i, 22)); S("tower" + (i + 1) + "_2", Tower(i, 13)); }
             S("lighthouse", Lighthouse()); S("lighthouse_lamp", LighthouseLamp());
             S("paus", Whale()); S("dolphin", Dolphin()); S("pinisi", Pinisi()); S("lantern", LanternPost()); S("lantern_ball", LanternGlow());
-            S("fish", Fish()); S("package", Package());
+            S("gems", Gem()); S("package", Package());
         }
 
         // ---------- tools ----------
@@ -279,17 +279,11 @@ namespace Example.World.EditorTools
         static MeshBrush LanternGlow() { var b = new MeshBrush(); b.Blob(Vector3.zero, V(.26f, .32f, .26f), 9, 6, d => Color.Lerp(H("FF9A4A"), H("FFE2A0"), 1f - Mathf.Abs(d.y)), 0f, Atlas.Solid); return b; }
 
         // ---------- game objects ----------
-        static MeshBrush Fish()
+        static MeshBrush Gem()
         {
             var b = new MeshBrush(); Color gold = H("FFB52E"), lite = H("FFE27A"), deep = H("FF8A1F");
-            float Sd(Vector3 p)
-            {
-                var m = Sdf.MirrorX(p); float d = Sdf.Ellipsoid(p, V(0f, 0f, .07f), V(.125f, .165f, .25f)); d = Sdf.Smooth(d, Sdf.Capsule(p, V(0f, 0f, -.1f), V(0f, .01f, -.3f), .085f, .05f), .07f);
-                var q = p - V(0f, .01f, -.31f); q.y = Mathf.Abs(q.y); d = Sdf.Smooth(d, Sdf.Ellipsoid(Quaternion.Euler(38f, 0f, 0f) * (q - V(0f, .075f, 0f)), Vector3.zero, V(.042f, .07f, .125f)), .035f);
-                d = Sdf.Smooth(d, Sdf.Ellipsoid(Quaternion.Euler(-24f, 0f, 0f) * (p - V(0f, .165f, .02f)), Vector3.zero, V(.036f, .075f, .11f)), .035f); return Sdf.Smooth(d, Sdf.Ellipsoid(Quaternion.Euler(0f, -40f, 24f) * (m - V(.155f, -.06f, .1f)), Vector3.zero, V(.085f, .02f, .05f)), .03f);
-            }
-            Sculpt(b, Box(V(-.25f, -.22f, -.46f), V(.25f, .27f, .35f)), 16, Sd, (p, n) => Ao(Color.Lerp(Color.Lerp(lite, gold, Mathf.Clamp01(p.y * 5f + .6f)), deep, Mathf.Clamp01((-p.z - .15f) * 5f) + (Mathf.Abs(p.y) > .17f ? .7f : 0f)), 1f));
-            for (int s = -1; s <= 1; s += 2) { b.Blob(V(s * .098f, .035f, .222f), V(.03f, .042f, .042f), 7, 5, d => Ao(H("2A1C1C"), 0f), 0f, Atlas.Solid); b.Blob(V(s * .12f, .052f, .238f), Vector3.one * .014f, 4, 3, d => Color.white, 0f, Atlas.Solid); }
+            float Sd(Vector3 p) => (Mathf.Abs(p.x) / .17f + Mathf.Abs(p.y) / .25f + Mathf.Abs(p.z) / .17f - 1f) * .09f;
+            Sculpt(b, Box(V(-.22f, -.3f, -.22f), V(.22f, .3f, .22f)), 16, Sd, (p, n) => Ao(Color.Lerp(Color.Lerp(deep, gold, Mathf.Clamp01(p.y * 4f + 1f)), lite, Mathf.Clamp01(p.y * 5f)), 1f));
             return b;
         }
 

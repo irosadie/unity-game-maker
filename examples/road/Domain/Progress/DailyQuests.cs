@@ -8,7 +8,7 @@ namespace Example.Domain.Progress
     /// <summary>What a quest is about. A day has one of each, so that no two are done by the same thing.</summary>
     public enum QuestKind
     {
-        /// <summary>Getting to the school.</summary>
+        /// <summary>Getting to the depot.</summary>
         Delivery,
 
         /// <summary>Driving well.</summary>
@@ -69,7 +69,7 @@ namespace Example.Domain.Progress
         {
             new Quest("deliver", QuestKind.Delivery, Metric.Deliveries, 2, 60),
             new Quest("on_time", QuestKind.Delivery, Metric.OnTimeDeliveries, 2, 80),
-            new Quest("trays", QuestKind.Delivery, Metric.TraysDelivered, 150, 60),
+            new Quest("parcels", QuestKind.Delivery, Metric.ParcelsDelivered, 150, 60),
             new Quest("rain", QuestKind.Delivery, Metric.RainDeliveries, 1, 50),
             new Quest("clean", QuestKind.Care, Metric.CleanDeliveries, 1, 60),
             new Quest("three_stars", QuestKind.Care, Metric.ThreeStarDeliveries, 1, 80),

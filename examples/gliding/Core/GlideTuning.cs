@@ -65,7 +65,7 @@ namespace Example.Core
         public float ringSeconds = 1.6f;
         public float boostMinEnergy = 0.25f;
         public float startEnergy = 0.5f;
-        public float fishEnergy = 0.025f;
+        public float gemEnergy = 0.025f;
         public float landingEnergy = 0.12f;
         public float smashEnergy = 0.08f;
         public int lives = 6;

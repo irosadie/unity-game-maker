@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Level_03
   m_EditorClassIdentifier: Example.Data::Example.Data.Missions.MissionDefinition
   id: level_03
-  trayCount: 80
+  parcelCount: 80
   vehicle: 1
   place: Banana Grove
-  school: Sukamulya Elementary School
-  cookedAt: 420
+  depot: Hillside Depot
+  packedAt: 420
   departAt: 555
   targetAt: 600

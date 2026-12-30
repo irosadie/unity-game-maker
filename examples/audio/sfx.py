@@ -3,7 +3,7 @@ import os
 import numpy as np
 from synth import *
 
-FISH = [67, 69, 72, 74, 76, 79, 81, 84, 86, 88, 91, 93, 96, 98, 100]
+GEMS = [67, 69, 72, 74, 76, 79, 81, 84, 86, 88, 91, 93, 96, 98, 100]
 
 
 def bubbles(rng, n, count, lo=350, hi=1700, wrap=True, spread=None):
@@ -193,7 +193,7 @@ def mrrp(rng, pitch=1.0, dur=0.40, end=1.55):
 
 
 # ---------- notes ----------
-def kitten(rng):
+def buddy(rng):
     y = np.zeros(int(2.4 * SR))
     for i, (m, at) in enumerate(((76, 0), (79, .10), (84, .20), (88, .34), (91, .34), (96, .50))): add(y, kalimba(float(hz(m)), 0.30, 1.8), at)
     add(y, mrrp(rng, 1.55, 0.30), 0.28, 0.22)
@@ -244,7 +244,7 @@ def build(out):
     for i, c in enumerate(((60, 67, 72, 74, 76), (57, 64, 67, 72, 76), (55, 62, 67, 69, 76))): s(f'land_smooth_{i}', land_smooth(R(10 + i), c), -16)
     s('land_okay', land_okay(R(20)), -16); s('land_ground', ground(R(21)), -19)
     s('splash_0', splash(R(22)), -13); s('splash_1', splash(R(23), 1.3), -13); s('fur_shake', fur_shake(R(24)), -22)
-    for i, m in enumerate(FISH): s(f'fish_{i:02d}', kalimba(float(hz(m)), 1.0, 1.1), -17.5, -5)
+    for i, m in enumerate(GEMS): s(f'gems_{i:02d}', kalimba(float(hz(m)), 1.0, 1.1), -17.5, -5)
     s('meow_0', meow(R(30)), -17); s('meow_1', meow(R(31), 1.14, 0.50), -17); s('meow_2', meow(R(32), 0.9, 0.78), -17)
     s('mrrp_0', mrrp(R(33)), -17); s('mrrp_1', mrrp(R(34), 1.16, 0.34, 1.7), -17); s('mrrp_2', mrrp(R(35), 0.92, 0.46, 1.4), -17)
-    s('kitten', kitten(R(40)), -16); s('combo', combo(R(41)), -20); s('tick', tick(R(42)), -24); s('complete', complete(R(43)), -15); s('package', package(R(44)), -18)
+    s('buddy', buddy(R(40)), -16); s('combo', combo(R(41)), -20); s('tick', tick(R(42)), -24); s('complete', complete(R(43)), -15); s('package', package(R(44)), -18)

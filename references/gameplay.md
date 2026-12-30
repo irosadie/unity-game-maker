@@ -29,7 +29,7 @@ Formulas for jumps, bends, braking and smoothing are in [math.md](math.md); the 
 - the path can be predicted (to place coins on the jump arc that is really travelled),
 - the autopilot plays any level for tests, captures and video.
 
-All feel numbers live in the `Tuning` ScriptableObject. The final Sluncur values are in `examples/gliding/Settings/GlideTuning.asset`; the most important: turning 68 degrees/s, steering response 9, gravity 14, dive angle 48, upswing 42, jump ramp push 15, wave jump 6.5.
+All feel numbers live in the `Tuning` ScriptableObject. The tuned values of the gliding example are in `examples/gliding/Settings/GlideTuning.asset`; the most important: turning 68 degrees/s, steering response 9, gravity 14, dive angle 48, upswing 42, jump ramp push 15, wave jump 6.5.
 
 Give input some timing slack (about 0.15 seconds) and remember a jump pressed slightly too early (0.3 seconds). The player feels "skilled", not "late".
 
@@ -53,7 +53,7 @@ The planner's order (`CoursePlanner`): portals on the autopilot's path, jump ram
 - jump ramps are placed without caring whether the autopilot is flying. They once followed the autopilot and the first ramp only appeared at 3.4 km;
 - the ramp's trigger box is made tall (about 4 m) so a player who is bouncing still triggers it.
 
-Reward coins (`RewardFish.cs`): put the `Motor` 2 m before a ramp or portal, run it forward, and scatter coins on its path. When the trigger succeeds, that group is marked and pulled in automatically as the player gets close.
+Reward coins (`RewardGem.cs`): put the `Motor` 2 m before a ramp or portal, run it forward, and scatter coins on its path. When the trigger succeeds, that group is marked and pulled in automatically as the player gets close.
 
 ## Camera
 
@@ -95,7 +95,7 @@ In `examples/gliding/`:
 |---|---|
 | Full motion: surfing, flying, boost, collisions, lives | `Core/GlideMotor.cs`, `Core/GlideTuning.cs` |
 | Path shape, lengthening levels | `Core/RouteProfile.cs`, `Core/MissionStretch.cs` |
-| Obstacles, ramps, portals, reward coins | `Core/Course.cs`, `Core/RewardFish.cs`, `Gameplay/CourseView.cs`, `Gameplay/PickupField.cs` |
+| Obstacles, ramps, portals, reward coins | `Core/Course.cs`, `Core/RewardGem.cs`, `Gameplay/CourseView.cs`, `Gameplay/PickupField.cs` |
 | Autopilot, ordinary coins | `Core/RoutePilot.cs` |
 | One thumb for holding and sliding | `Core/GestureReader.cs` |
 | Stars and bump after a hit | `Characters/HeroView.Bonk.cs` |

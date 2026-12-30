@@ -1,6 +1,6 @@
 # Writing a PRD
 
-The goal is one document that can be worked from directly. Write it in the user's language (normally Indonesian), with tables for numbers and sentences for reasons. Complete samples are in `examples/prd/`: `casual-gliding.md` for casual games, `driving-simulator.md` for simulators, `road-driving.md` for driving on roads, `timed-sessions-and-economy.md` for fixed-length sessions, random events and a 30-day economy, and `standard-features.md` for the list of features people expect (accounts, achievements, settings, sound, privacy). Remember that some numbers there have been overtaken by revisions; what counts is final-decisions.md.
+The goal is one document that can be worked from directly. Write it in the user's language (normally Indonesian), with tables for numbers and sentences for reasons. The shape and depth to aim for: `examples/prd/template.md` (fill-in reference), `standard-features.md` (what people expect around a game: accounts, achievements, settings, pause, privacy) and `online.md`. They hold no game ideas; the idea always comes from the user. Where a number there differs from final-decisions.md, final-decisions.md counts.
 
 ## Reading references
 
@@ -50,4 +50,4 @@ Fill it in for every important event; an event is not finished until its row is 
 
 ## Starting performance budget
 
-60 fps on mid-range phones and at least a steady 30 fps on 4 GB RAM phones; download under 150 MB; playing within 5 seconds. Sluncur ended up using about 125-175 draw calls and 200-480 thousand triangles. Those numbers run at a smooth 60 fps on an emulator with a Mac GPU, but **have never been measured on a real phone**, so do not use them as proof of safety.
+60 fps on mid-range phones and at least a steady 30 fps on 4 GB RAM phones; download under 150 MB; playing within 5 seconds. A casual gliding game used about 125-175 draw calls and 200-480 thousand triangles. Those numbers run at a smooth 60 fps on an emulator with a Mac GPU, but **have never been measured on a real phone**, so do not use them as proof of safety.

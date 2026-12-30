@@ -11,13 +11,13 @@ namespace Example.Meta
         public const int CurrentVersion = 2;
 
         public int version = CurrentVersion;
-        public int fish;
-        public int fishEver;
+        public int gems;
+        public int gemEver;
         public List<MissionRecord> missions = new List<MissionRecord>();
-        public List<string> kittens = new List<string>();
+        public List<string> buddies = new List<string>();
         /// <summary>The order follows <see cref="Upgrade"/>.</summary>
         public int[] upgrades = new int[Economy.UpgradeCount];
-        /// <summary>"slot/id". Free items and paw print rewards are not stored because they can be derived.</summary>
+        /// <summary>"slot/id". Free items and badge rewards are not stored because they can be derived.</summary>
         public List<string> cosmetics = new List<string>();
         public CosmeticLoadout loadout = CosmeticLoadout.Default;
         public SettingsData settings = new SettingsData();
@@ -45,13 +45,13 @@ namespace Example.Meta
         /// <summary>Cleans up missing or out-of-range data, for example from an old version.</summary>
         public void Repair()
         {
-            missions ??= new List<MissionRecord>(); kittens ??= new List<string>(); cosmetics ??= new List<string>();
+            missions ??= new List<MissionRecord>(); buddies ??= new List<string>(); cosmetics ??= new List<string>();
             adTokens ??= new List<string>(); purchases ??= new List<PurchaseRecord>();
             settings ??= new SettingsData(); daily ??= new DailyData();
             missions.RemoveAll(m => m == null || string.IsNullOrEmpty(m.id));
             if (upgrades == null || upgrades.Length != Economy.UpgradeCount) { var old = upgrades; upgrades = new int[Economy.UpgradeCount]; if (old != null) Array.Copy(old, upgrades, Math.Min(old.Length, upgrades.Length)); }
             for (int i = 0; i < upgrades.Length; i++) upgrades[i] = Math.Max(0, Math.Min(Economy.MaxLevel, upgrades[i]));
-            fish = Math.Max(0, fish);
+            gems = Math.Max(0, gems);
             var d = CosmeticLoadout.Default;
             if (string.IsNullOrEmpty(loadout.fur)) loadout.fur = d.fur;
             if (string.IsNullOrEmpty(loadout.board)) loadout.board = d.board;
@@ -66,13 +66,13 @@ namespace Example.Meta
     {
         public string id;
         /// <summary>Bit 1 = reached the destination, 2 = challenge, 4 = secret. Merged from all attempts.</summary>
-        public int pawBits;
-        /// <summary>Only used by version 1 saves (number of paw prints, without details).</summary>
-        public int paws;
+        public int badgeBits;
+        /// <summary>Only used by version 1 saves (number of badges, without details).</summary>
+        public int badges;
         public int completions, attempts;
         public float bestTime;
         public int bestCombo;
-        public int PawCount => (pawBits & 1) + ((pawBits >> 1) & 1) + ((pawBits >> 2) & 1);
+        public int BadgeCount => (badgeBits & 1) + ((badgeBits >> 1) & 1) + ((badgeBits >> 2) & 1);
     }
 
     [Serializable]

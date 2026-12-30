@@ -33,7 +33,7 @@ namespace Example.Gameplay
         GlideTuning runTuning;
         bool landmarkSeen, waved, busy;
         float started, slowMotion;
-        float fedFish;
+        float fedGem;
         CourseField course;
 
         public GameScreen Screen { get; private set; } = GameScreen.Boot;
@@ -54,7 +54,7 @@ namespace Example.Gameplay
             Modules.World ??= new FallbackWorld();
             feedback = Modules.CreateFeedback?.Invoke(new GameObject("Feedback"));
             ui = Modules.CreateUi?.Invoke(new GameObject("UI"), this);
-            GameEvents.KittenFound += OnKitten;
+            GameEvents.BuddyFound += OnBuddy;
             GameEvents.SettingsChanged += OnSettings;
             yield return null;
             // First launch: straight into gliding, no menu.
@@ -64,7 +64,7 @@ namespace Example.Gameplay
 
         void OnDestroy()
         {
-            GameEvents.KittenFound -= OnKitten;
+            GameEvents.BuddyFound -= OnBuddy;
             GameEvents.SettingsChanged -= OnSettings;
             Time.timeScale = 1f;
             if (Instance == this) Instance = null;
@@ -112,8 +112,8 @@ namespace Example.Gameplay
             pickups = new GameObject("Pickups").AddComponent<PickupField>();
             pickups.transform.SetParent(stage, false);
             pickups.Magnet = Mathf.Max(2f, mods.magnetRadius);
-            var fishPoints = FishPlanner.Plan(route, tuning);
-            course = CoursePlanner.Plan(route, tuning, fishPoints);
+            var gemPoints = GemPlanner.Plan(route, tuning);
+            course = CoursePlanner.Plan(route, tuning, gemPoints);
             player.Motor.Course = course;
             var ramps = course.Items.FindAll(i => i.kind == CourseKind.Ramp);
             Debug.Log($"EXAMPLE ROUTE {def.id}: {course.Items.Count} objects, {ramps.Count} ramps, first ramp z={(ramps.Count > 0 ? ramps[0].position.z : 0):0}, first portal z={course.Items.Find(i => i.kind == CourseKind.Ring).position.z:0}");
@@ -121,16 +121,16 @@ namespace Example.Gameplay
             var courseView = new GameObject("Course").AddComponent<CourseView>();
             courseView.transform.SetParent(stage, false);
             courseView.Build(course, player);
-            fedFish = 0f;
-            var rewards = RewardFish.Plan(route, tuning, course);
-            RewardFish.Clear(fishPoints, rewards);
-            pickups.Build(route, fishPoints, rewards, player);
+            fedGem = 0f;
+            var rewards = RewardGem.Plan(route, tuning, course);
+            RewardGem.Clear(gemPoints, rewards);
+            pickups.Build(route, gemPoints, rewards, player);
 
             recipient = Modules.Characters.CreateNpc(def.recipient, stage);
             recipient.Root.position = world.RecipientPoint;
             FaceFlat(recipient.Root, player.State.position);
 
-            result = new MissionResult { missionId = def.id, fishTotal = pickups.Total };
+            result = new MissionResult { missionId = def.id, gemTotal = pickups.Total };
             guide = new GuideSystem(route);
             landmarkSeen = false; waved = false; busy = false; started = Time.time;
             HookMotor(player.Motor);
@@ -207,11 +207,11 @@ namespace Example.Gameplay
             character.Root.rotation = Quaternion.Euler(0f, 180f, 0f);
             character.SetCosmetics(Modules.Meta?.Loadout ?? CosmeticLoadout.Default);
             character.PlayIdle();
-            var owned = Modules.Meta?.KittensOwned ?? System.Array.Empty<string>();
-            for (int i = 0; i < owned.Length && i < world.KittenPoints.Length; i++)
+            var owned = Modules.Meta?.BuddiesOwned ?? System.Array.Empty<string>();
+            for (int i = 0; i < owned.Length && i < world.BuddyPoints.Length; i++)
             {
-                var k = Modules.Characters.CreateKitten(owned[i], stage);
-                k.transform.position = world.KittenPoints[i];
+                var k = Modules.Characters.CreateBuddy(owned[i], stage);
+                k.transform.position = world.BuddyPoints[i];
                 k.transform.rotation = Quaternion.Euler(0f, 180f + (i * 47 % 70 - 35), 0f);
             }
             chaseCamera.Home(world.RecipientPoint);
@@ -245,9 +245,9 @@ namespace Example.Gameplay
                 var s = player.State;
                 if (s.Airborne) result.airTime += dt;
                 pickups.Tick(dt);
-                // Reward fish fill the turbo only a quarter as much, so the player is not invincible all the time.
-                float charge = player.FishCount - player.BonusFish * 0.75f;
-                if (charge > fedFish) { player.Motor.AddEnergy((charge - fedFish) * runTuning.fishEnergy); fedFish = charge; }
+                // Reward gems fill the turbo only a quarter as much, so the player is not invincible all the time.
+                float charge = player.GemCount - player.BonusGem * 0.75f;
+                if (charge > fedGem) { player.Motor.AddEnergy((charge - fedGem) * runTuning.gemEnergy); fedGem = charge; }
                 var keys = UnityEngine.InputSystem.Keyboard.current;
                 if (Autoplay ? s.energy > 0.6f : keys != null && (keys.leftShiftKey.wasPressedThisFrame || keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame)) Boost();
                 guide.Tick(s, dt);
@@ -287,9 +287,9 @@ namespace Example.Gameplay
             slowMotion = 0.5f;
             var m = mission;
             result.duration = Time.time - started;
-            result.fishCollected = player.FishCount;
+            result.gemCollected = player.GemCount;
             result.maxCombo = player.ComboState.Max;
-            result.kittensFound = pickups.Found.ToArray();
+            result.buddiesFound = pickups.Found.ToArray();
             result.secretFound = pickups.SecretFound;
             result.optionalDone = OptionalDone(m, result);
             GameEvents.RaiseMissionFinished(result);
@@ -299,7 +299,7 @@ namespace Example.Gameplay
             FaceFlat(recipient.Root, player.State.position + player.State.Forward * 3f);
             character.PlayFinish(npc);
             // Rewards are saved now, not after the animation, so closing the game does not lose them.
-            var reward = Modules.Meta?.CompleteMission(result) ?? new RewardSummary { baseFish = m.baseReward, collectedFish = result.fishCollected, total = m.baseReward + result.fishCollected, paws = result.Paws, newPaws = result.Paws, nextMissionId = MissionCatalog.Next(m.id)?.id };
+            var reward = Modules.Meta?.CompleteMission(result) ?? new RewardSummary { baseGem = m.baseReward, collectedGem = result.gemCollected, total = m.baseReward + result.gemCollected, badges = result.Badges, newBadges = result.Badges, nextMissionId = MissionCatalog.Next(m.id)?.id };
             yield return new WaitForSeconds(0.9f);
             recipient.ReceivePackage();
             yield return new WaitForSeconds(1.3f);
@@ -325,17 +325,17 @@ namespace Example.Gameplay
             switch (m.optionalGoal.type)
             {
                 case "smooth_landing": return r.smoothLandings >= n;
-                case "fish": return r.fishCollected >= n;
+                case "gems": return r.gemCollected >= n;
                 case "combo": return r.maxCombo >= n;
                 case "air_time": return r.airTime >= n;
                 case "bullseye": return r.bullseye >= 0f && r.bullseye <= n;
-                case "all_kittens": return r.kittensFound.Length - (r.secretFound ? 1 : 0) >= m.kittens.Length;
+                case "all_buddies": return r.buddiesFound.Length - (r.secretFound ? 1 : 0) >= m.buddies.Length;
                 default: return false;
             }
         }
 
         void TrackQuit() => Modules.Meta?.Track("mission_quit", ("mission", mission?.id), ("progress", player != null ? player.Progress : 0f));
-        void OnKitten(string id, Vector3 p, bool secret) => character?.AddPassenger(id);
+        void OnBuddy(string id, Vector3 p, bool secret) => character?.AddPassenger(id);
         void OnSettings() { if (character != null && Modules.Meta != null) character.SetCosmetics(Modules.Meta.Loadout); }
         void OnApplicationPause(bool paused) { if (paused && Screen == GameScreen.Playing) SetPaused(true); }
 

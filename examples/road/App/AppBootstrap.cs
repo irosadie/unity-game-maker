@@ -39,7 +39,7 @@ namespace Example.App
     public sealed class AppBootstrap : MonoBehaviour
     {
         private const int StartingTurbo = 1;
-        private const float StartMeters = 14f; // In front of the kitchen.
+        private const float StartMeters = 14f; // In front of the warehouse.
         private const float FadeSeconds = 0.35f;
 
         // What the upgrades from the garage do.
@@ -246,7 +246,7 @@ namespace Example.App
             s_startAgain = false;
         }
 
-        // The way to the school seen from above, for the small map.
+        // The way to the depot seen from above, for the small map.
         private RouteMap BuildMap(LevelLayout layout)
         {
             const float spacing = 10f;

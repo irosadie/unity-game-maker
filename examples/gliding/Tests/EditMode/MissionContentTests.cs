@@ -30,7 +30,7 @@ namespace Example.Tests
             Parallel.For(0, missions.Length, i =>
             {
                 audits[i] = new MissionAudit(missions[i], tuning);
-                mashers[i] = new MissionSim(audits[i].Route, tuning, audits[i].Fish) { Style = PilotStyle.Masher }.Run();
+                mashers[i] = new MissionSim(audits[i].Route, tuning, audits[i].Gem) { Style = PilotStyle.Masher }.Run();
             });
         }
 
@@ -52,15 +52,15 @@ namespace Example.Tests
                 CollectionAssert.AreEqual(Enumerable.Range(1, WorldIds.MissionsPerWorld), World(w).Select(a => a.Mission.index), $"order of world {w}");
                 Assert.AreEqual(5, World(w).Count(a => a.Mission.type == "delivery"), $"delivery world {w}");
                 Assert.AreEqual(2, World(w).Count(a => a.Mission.type == "landing"), $"landing world {w}");
-                Assert.AreEqual(3, World(w).Count(a => a.Mission.type == "kittens"), $"kittens world {w}");
+                Assert.AreEqual(3, World(w).Count(a => a.Mission.type == "buddies"), $"buddies world {w}");
                 Assert.GreaterOrEqual(World(w).Select(a => a.Mission.recipient).Distinct().Count(), 3, $"receivers of world {w} not varied enough");
                 Assert.AreEqual(2, World(w).Select(a => a.Mission.landmark.id).Distinct().Count(), $"both landmarks of world {w} must appear");
                 Assert.GreaterOrEqual(World(w).Select(a => a.Mission.optionalGoal.type).Distinct().Count(), 5, $"challenges of world {w} not varied enough");
             }
         }
 
-        [Test] public void SecretKittensAreAllDifferent_AndCoverEveryId() =>
-            CollectionAssert.AreEquivalent(KittenIds.All, audits.Select(a => a.Mission.secret.id));
+        [Test] public void SecretBuddiesAreAllDifferent_AndCoverEveryId() =>
+            CollectionAssert.AreEquivalent(BuddyIds.All, audits.Select(a => a.Mission.secret.id));
 
         [Test] public void TitlesAndSeedsAreUnique()
         {
@@ -80,7 +80,7 @@ namespace Example.Tests
             NoProblems(MissionAudit.Rule.Lanes);
             foreach (var run in mashers) Assert.IsTrue(run.finished && run.longestStuck < 2f, $"{run.mission} random presser got stuck (finished {run.finished}, stuck {run.longestStuck:0.0} s, {run.duration:0} s)");
         }
-        [Test] public void KittensAreReachable_ButNeedSteering() => NoProblems(MissionAudit.Rule.Kittens);
+        [Test] public void BuddiesAreReachable_ButNeedSteering() => NoProblems(MissionAudit.Rule.Buddies);
         [Test] public void SecretsAreReachable_ButOffTheMainLine() => NoProblems(MissionAudit.Rule.Secret);
         [Test] public void LandingTargetsCanBeHit() => NoProblems(MissionAudit.Rule.Target);
         [Test] public void OptionalGoalsAreAchievable_ButNotAutomatic() => NoProblems(MissionAudit.Rule.Goal);

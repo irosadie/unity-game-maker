@@ -6,7 +6,7 @@
             <Bindings><ui:DataBinding property="style.display" data-source-path="DriveDisplay" binding-mode="ToTarget" /></Bindings>
             <ui:VisualElement class="hud__cargo" picking-mode="Ignore">
                 <ui:VisualElement class="row" picking-mode="Ignore">
-                    <ui:VisualElement class="icon icon--tray" picking-mode="Ignore" />
+                    <ui:VisualElement class="icon icon--parcel" picking-mode="Ignore" />
                     <ui:Label name="cargo" class="hud__text">
                         <Bindings>
                             <ui:DataBinding property="text" data-source-path="CargoText" binding-mode="ToTarget" />

@@ -30,8 +30,8 @@ namespace Example.UI
             "hornbill" => P("Enggang", "Hornbill"), "proboscis" => P("Bekantan", "Long-nose Monkey"), "dolphin" => P("Lumba", "Dolphin"), _ => id
         };
 
-        public static string MissionType(string t) => t == "landing" ? P("Mendarat Tepat", "Precise Landing") : t == "kittens" ? P("Jemput Anak Kucing", "Pick Up Kittens") : P("Antar Paket", "Delivery");
-        public static string TypeIcon(string t) => t == "landing" ? "t_landing" : t == "kittens" ? "t_kittens" : "t_delivery";
+        public static string MissionType(string t) => t == "landing" ? P("Mendarat Tepat", "Precise Landing") : t == "buddies" ? P("Jemput sobat", "Pick Up Buddies") : P("Antar Paket", "Delivery");
+        public static string TypeIcon(string t) => t == "landing" ? "t_landing" : t == "buddies" ? "t_buddies" : "t_delivery";
 
         public static string Goal(GoalDefinition g)
         {
@@ -40,8 +40,8 @@ namespace Example.UI
             return g.type switch
             {
                 "smooth_landing" => P($"Mendarat mulus {n} kali", g.count == 1 ? "Land softly once" : $"Land softly {n} times"),
-                "fish" => P($"Kumpulkan {n} ikan", $"Collect {n} fish"),
-                "all_kittens" => P("Jemput semua anak kucing", "Pick up every kitten"),
+                "gems" => P($"Kumpulkan {n} permata", $"Collect {n} gems"),
+                "all_buddies" => P("Jemput semua sobat", "Pick up every buddy"),
                 "bullseye" => P("Mendarat tepat di tengah sasaran", "Land right in the middle of the target"),
                 "combo" => P($"Raih kombo {n}", $"Reach combo {n}"),
                 "air_time" => P($"Terbang selama {n} detik", $"Stay in the air for {n} seconds"),
@@ -51,18 +51,18 @@ namespace Example.UI
         }
 
         // Map
-        public static string PawsOf(int have, int all) => P($"{have} dari {all} jejak kaki", $"{have} of {all} paw prints");
-        public static string LockWorld(in LockInfo l) => P($"Butuh {l.need} jejak kaki dari {World(l.world)}. Kamu punya {l.have}.", $"Needs {l.need} paw prints from {World(l.world)}. You have {l.have}.");
+        public static string BadgesOf(int have, int all) => P($"{have} dari {all} lencana", $"{have} of {all} badges");
+        public static string LockWorld(in LockInfo l) => P($"Butuh {l.need} lencana dari {World(l.world)}. Kamu punya {l.have}.", $"Needs {l.need} badges from {World(l.world)}. You have {l.have}.");
         public static string Lock(in LockInfo l) => l.kind switch
         {
-            LockKind.WorldPaws => LockWorld(l),
+            LockKind.WorldBadges => LockWorld(l),
             LockKind.PreviousWorld => P($"Buka {World(l.world + 1)} dulu.", $"Open {World(l.world + 1)} first."),
             LockKind.PreviousMission => P($"Selesaikan misi {l.mission} dulu untuk membuka misi ini.", $"Finish mission {l.mission} first to open this one."),
             LockKind.ComingSoon => P("Misi ini belum tersedia.", "This mission is not available yet."),
             _ => ""
         };
-        public static string PawArrive => P("Sampai di tujuan", "Reach the goal");
-        public static string PawSecret => P("Temukan anak kucing yang bersembunyi", "Find the hidden kitten");
+        public static string BadgeArrive => P("Sampai di tujuan", "Reach the goal");
+        public static string BadgeSecret => P("Temukan sobat yang bersembunyi", "Find the hidden buddy");
         public static string MissionNo(int i) => P("Misi " + i, "Mission " + i);
         public static string For(string npc) => P("Untuk " + Npc(npc), "For " + Npc(npc));
         public static string Reward => P("Hadiah", "Reward");
@@ -70,7 +70,7 @@ namespace Example.UI
         // In a mission
         public static string Bonus(string goal) => P("Bonus: ", "Bonus: ") + goal;
         public static string Combo(int n) => P("Kombo ", "Combo ") + n;
-        public static string KittenJoined(string name) => P(name + " ikut pulang!", name + " is coming home!");
+        public static string BuddyJoined(string name) => P(name + " ikut pulang!", name + " is coming home!");
         public static string SecretFound(string name) => P(name + " ditemukan! Rahasia terbuka", name + " found! Secret unlocked");
         public static string ThisWay => P("Ke sini", "This way");
         public static string HintSteer => P("Geser untuk belok", "Slide to steer");
@@ -91,32 +91,32 @@ namespace Example.UI
         public static string ToDock => P("Ke dermaga", "To the dock");
 
         // Result
-        public static string Done(string type) => type == "landing" ? P("Mendarat di tujuan!", "Safe landing!") : type == "kittens" ? P("Semua sudah pulang!", "Home at last!") : P("Paket diterima!", "Delivered!");
-        public static string KittensPartial => P("Sampai di tujuan!", "You made it!");
+        public static string Done(string type) => type == "landing" ? P("Mendarat di tujuan!", "Safe landing!") : type == "buddies" ? P("Semua sudah pulang!", "Home at last!") : P("Paket diterima!", "Delivered!");
+        public static string BuddiesPartial => P("Sampai di tujuan!", "You made it!");
         public static string WorldOpen(int w) => P($"{World(w)} sekarang terbuka!", $"{World(w)} is now open!");
-        public static string NeedPaws(int n, int w) => P($"{n} jejak kaki lagi untuk membuka {World(w)}", $"{n} more paw prints to open {World(w)}");
-        public static string PawLabel(int i) => i == 0 ? P("Sampai", "Arrived") : i == 1 ? P("Tantangan", "Challenge") : P("Rahasia", "Secret");
+        public static string NeedBadges(int n, int w) => P($"{n} lencana lagi untuk membuka {World(w)}", $"{n} more badges to open {World(w)}");
+        public static string BadgeLabel(int i) => i == 0 ? P("Sampai", "Arrived") : i == 1 ? P("Tantangan", "Challenge") : P("Rahasia", "Secret");
         public static string RowBase => P("Hadiah misi", "Mission reward");
-        public static string RowFish => P("Ikan terkumpul", "Fish collected");
+        public static string RowGem => P("Permata terkumpul", "Gems collected");
         public static string RowCombo => P("Bonus kombo", "Combo bonus");
         public static string RowDaily => P("Surat Harian", "Daily Letter");
         public static string RowSupporter => P("Terima kasih, dukunganmu", "Thanks for your support");
         public static string NextMission => P("Misi berikutnya", "Next mission");
-        public static string FindPaws => P("Cari jejak kaki lagi", "Find more paw prints");
+        public static string FindBadges => P("Cari lencana lagi", "Find more badges");
         public static string PlayAgain => P("Main lagi", "Play again");
         public static string Dock => P("Dermaga", "Dock");
-        public static string DoubleIt(int n) => P($"Tonton iklan, dapat +{N(n)} ikan", $"Watch an ad, get +{N(n)} fish");
-        public static string Doubled => P("Ikan sudah digandakan", "Fish doubled");
+        public static string DoubleIt(int n) => P($"Tonton iklan, dapat +{N(n)} permata", $"Watch an ad, get +{N(n)} gems");
+        public static string Doubled => P("Permata sudah digandakan", "Gems doubled");
 
         // Wardrobe
         public static string SlotName(Slot s) => s switch { Slot.Fur => P("Bulu", "Fur"), Slot.Board => P("Papan", "Board"), Slot.Canopy => P("Kanopi", "Canopy"), Slot.Hat => P("Topi", "Hat"), _ => P("Jejak", "Trail") };
         public static string Packs => P("Paket", "Packs");
         public static string Wear => P("Pakai", "Wear");
         public static string Wearing => P("Sedang dipakai", "Wearing now");
-        public static string Buy(int n) => P($"Beli {N(n)} ikan", $"Buy for {N(n)} fish");
-        public static string Short(int n) => P($"Kurang {N(n)} ikan lagi", $"You need {N(n)} more fish");
-        public static string NeedPaw(int have, int need) => P($"Terbuka dengan {need} jejak kaki ({have}/{need})", $"Opens with {need} paw prints ({have}/{need})");
-        public static string NeedKitten(int have, int need) => P($"Terbuka dengan {need} anak kucing ({have}/{need})", $"Opens with {need} kittens ({have}/{need})");
+        public static string Buy(int n) => P($"Beli {N(n)} permata", $"Buy for {N(n)} gems");
+        public static string Short(int n) => P($"Kurang {N(n)} permata lagi", $"You need {N(n)} more gems");
+        public static string NeedBadge(int have, int need) => P($"Terbuka dengan {need} lencana ({have}/{need})", $"Opens with {need} badges ({have}/{need})");
+        public static string NeedBuddy(int have, int need) => P($"Terbuka dengan {need} sobat ({have}/{need})", $"Opens with {need} buddies ({have}/{need})");
         public static string TryOnce => P("Coba 1 misi", "Try for 1 mission");
         public static string TryReady => P("Dipakai untuk satu misi berikutnya", "Yours for the next mission");
         public static string Owned => P("Milikmu", "Yours");
@@ -131,7 +131,7 @@ namespace Example.UI
             Upgrade.Board => P("Meluncur lebih kencang di air", "Glide faster on the water"),
             Upgrade.Canopy => P("Melayang lebih lama di udara", "Float longer in the air"),
             Upgrade.Swoop => P("Naik lebih tinggi setelah menukik", "Rise higher after a dive"),
-            _ => P("Ikan tertarik dari lebih jauh", "Pull in fish from farther away")
+            _ => P("Permata tertarik dari lebih jauh", "Pull in gems from farther away")
         };
         public static string UpValue(Upgrade u, int level) => u switch
         {
@@ -147,12 +147,12 @@ namespace Example.UI
         // Daily letter
         public static string DailyTitle => P("Surat Harian", "Daily Letter");
         public static string DailyWish => P("Permintaan hari ini", "Today's wish");
-        public static string DailyBonus => P($"Bonus {Economy.DailyBonus} ikan", $"{Economy.DailyBonus} bonus fish");
+        public static string DailyBonus => P($"Bonus {Economy.DailyBonus} permata", $"{Economy.DailyBonus} bonus gems");
         public static string DailyDone => P("Sudah terpenuhi. Surat baru datang besok.", "All done. A new letter comes tomorrow.");
         public static string DailyOpen => P("Antar sekarang", "Deliver now");
 
         // Album
-        public static string Album => P("Anak Kucing", "Kittens");
+        public static string Album => P("Sobat", "Buddies");
         public static string AlbumNote => P("Yang sudah ditemukan tinggal di dermaga.", "The ones you find live at the dock.");
         public static string AlbumHidden(int world, int index) => P($"Masih bersembunyi. Cari di misi {index}, {World(world)}.", $"Still hiding. Look in mission {index}, {World(world)}.");
         public static string AlbumUnknown => P("Masih bersembunyi di suatu tempat.", "Still hiding somewhere.");
@@ -175,7 +175,7 @@ namespace Example.UI
         public static string Restored(int n) => n > 0 ? P($"{n} pembelian dipulihkan", $"{n} purchases restored") : P("Tidak ada pembelian untuk dipulihkan", "Nothing to restore");
         public static string Erase => P("Hapus semua data", "Erase all data");
         public static string EraseAsk => P("Hapus semua data?", "Erase all data?");
-        public static string EraseInfo => P("Ikan, jejak kaki, anak kucing, dan kostum akan hilang. Ini tidak bisa dibatalkan.", "Your fish, paw prints, kittens and outfits will be gone. This cannot be undone.");
+        public static string EraseInfo => P("Permata, lencana, sobat, dan kostum akan hilang. Ini tidak bisa dibatalkan.", "Your gems, badges, buddies and outfits will be gone. This cannot be undone.");
         public static string EraseYes => P("Ya, hapus", "Yes, erase");
         public static string Cancel => P("Batal", "Cancel");
         public static string Credits => P("Huruf: Lilita One dan Nunito, lisensi SIL OFL 1.1", "Fonts: Lilita One and Nunito, SIL OFL 1.1 license");
@@ -195,8 +195,8 @@ namespace Example.UI
         public static string SimCancel => P("Anggap batal", "Pretend it was cancelled");
     }
 
-    /// <summary>Name, colour and habit of each kitten for the album.</summary>
-    static class KittenBook
+    /// <summary>Name, colour and habit of each buddy for the album.</summary>
+    static class BuddyBook
     {
         static readonly (string id, string color, string traitId, string traitEn)[] Rows =
         {
@@ -208,7 +208,7 @@ namespace Example.UI
             ("milk", "FFF6E4", "Kumisnya selalu belepotan", "Always has a milk moustache"), ("caramel", "C98240", "Bulunya paling lembut", "Has the softest fur"),
             ("ash", "8D8F96", "Pura-pura tidak peduli", "Pretends not to care"), ("rice", "FAF3E1", "Tidur menggulung seperti kepalan nasi", "Curls up like a rice ball"),
             ("turmeric", "E8A72E", "Meninggalkan jejak kuning", "Leaves yellow footprints"), ("clove", "6A4636", "Kecil tapi paling berisik", "Small but the loudest"),
-            ("cloud", "DCE7EE", "Melompat paling tinggi", "Jumps the highest"), ("spots", "CDB497", "Menghitung ikan sebelum tidur", "Counts fish before bed"),
+            ("cloud", "DCE7EE", "Melompat paling tinggi", "Jumps the highest"), ("spots", "CDB497", "Menghitung permata sebelum tidur", "Counts gems before bed"),
             ("jasmine", "FFF9EE", "Menyimpan bunga di telinga", "Keeps a flower behind its ear"), ("meatball", "A8836A", "Bulat dan suka menggelinding", "Round and loves to roll"),
             ("sunset", "DE7F5E", "Menunggu matahari terbenam", "Waits for every sunset"), ("sand", "E0C38E", "Menggali lubang di mana saja", "Digs holes everywhere"),
             ("salt", "E9E9E6", "Suka angin laut", "Loves the sea breeze"), ("pepper", "57525A", "Mudah kaget", "Easily startled"),

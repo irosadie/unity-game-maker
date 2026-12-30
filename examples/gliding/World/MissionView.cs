@@ -10,7 +10,7 @@ namespace Example.World
     {
         readonly WorldParts parts; readonly WorldLook look; readonly RouteProfile route; readonly Vegetation plants; readonly List<Action<float>> moving = new List<Action<float>>(); readonly Transform backdrop, ocean; float mistBase = float.NaN; readonly WorldStats stats;
         public Vector3 RecipientPoint { get; }
-        public Vector3[] KittenPoints { get; } = Array.Empty<Vector3>();
+        public Vector3[] BuddyPoints { get; } = Array.Empty<Vector3>();
         const float SeaLevel = -0.55f, DeckHeight = 0.62f;
 
         public MissionView(RouteProfile r, Transform parent)
@@ -22,7 +22,7 @@ namespace Example.World
             if (world == WorldIds.SunsetBay) { ocean = GroundBuilder.Ocean(parts, look, a); Bay(land, a); }
 
             var clear = new List<(Vector2, float)>(); void Clear(SpotDefinition s, float rad) { if (s != null && s.Exists) { var p = r.SpotPosition(s); clear.Add((new Vector2(p.x, p.z), rad)); } }
-            foreach (var k in r.Mission.kittens) Clear(k, 6f); Clear(r.Mission.secret, 6f); Clear(r.Mission.target, Mathf.Max(8f, (r.Mission.target?.radius ?? 0f) * LotusPlan.Spread + 2f)); if (r.Mission.landmark != null && r.Mission.landmark.Exists) Clear(r.Mission.landmark, r.Mission.landmark.id == "ancient_tree" ? 13f : 20f);
+            foreach (var k in r.Mission.buddies) Clear(k, 6f); Clear(r.Mission.secret, 6f); Clear(r.Mission.target, Mathf.Max(8f, (r.Mission.target?.radius ?? 0f) * LotusPlan.Spread + 2f)); if (r.Mission.landmark != null && r.Mission.landmark.Exists) Clear(r.Mission.landmark, r.Mission.landmark.id == "ancient_tree" ? 13f : 20f);
             float cx = r.CenterX(r.Length), water = r.WaterHeight(r.Length); RecipientPoint = new Vector3(cx + 2.6f, water + DeckHeight, r.Length + 8f); clear.Add((new Vector2(cx + r.HalfWidth(r.Length) + 7f, r.Length + 8f), 9f));
             plants = new Vegetation(land, Flora.Of(world, false), a, clear); long t3 = clock.ElapsedMilliseconds;
 

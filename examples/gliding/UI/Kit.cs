@@ -144,7 +144,7 @@ namespace Example.UI
             {
                 // Icon and text are centred as one group.
                 float tw = Mathf.Min(t.preferredWidth, t.rectTransform.sizeDelta.x), start = (w - tw - iconSize - gap) * 0.5f;
-                Icon(b.Face, icon, icon == "fish" ? Color.white : color, start + iconSize * 0.5f, ih * 0.5f, iconSize);
+                Icon(b.Face, icon, icon == "gems" ? Color.white : color, start + iconSize * 0.5f, ih * 0.5f, iconSize);
                 Place(t.rectTransform, start + iconSize + gap, 0, tw + 2f, ih);
             }
             return b;
@@ -187,14 +187,14 @@ namespace Example.UI
             return (root, t);
         }
 
-        /// <summary>Three paw prints. The ones not earned yet are outlines, not just another colour.</summary>
-        public static Image[] Paws(Transform parent, int bits, float cx, float cy, float size, float gap)
+        /// <summary>Three badges. The ones not earned yet are outlines, not just another colour.</summary>
+        public static Image[] Badges(Transform parent, int bits, float cx, float cy, float size, float gap)
         {
             var r = new Image[3];
             for (int i = 0; i < 3; i++)
             {
                 bool on = (bits & (1 << i)) != 0;
-                r[i] = Icon(parent, on ? "paw" : "paw_empty", on ? Theme.Rose : Theme.InkFaint, cx + (i - 1) * (size + gap), cy, size);
+                r[i] = Icon(parent, on ? "badge" : "badge_empty", on ? Theme.Rose : Theme.InkFaint, cx + (i - 1) * (size + gap), cy, size);
             }
             return r;
         }

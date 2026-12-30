@@ -1,6 +1,6 @@
 # 3D models: from Blender to Unity without fragments
 
-For objects seen up close: cars, cabins, weapons, characters, HUD buttons. The user checks by zooming in on the screen, and most of the Ruang Kemudi revision rounds were about this ("clear lamps", "add detail", "check all the fragments"). Complete sample: `examples/blender/vehicles/` (`lib.py`, `car_ext.py`, `car_int.py`).
+For objects seen up close: cars, cabins, weapons, characters, HUD buttons. The user checks by zooming in on the screen, and most revision rounds on a driving simulator were about this ("clear lamps", "add detail", "check all the fragments"). Complete sample: `examples/blender/vehicles/` (`lib.py`, `car_ext.py`, `car_int.py`).
 
 Contents: [Workflow](#workflow) · [Checking](#checking) · [Symptoms and causes](#symptoms-and-causes) · [Axes and sizes](#axes-and-sizes) · [Glass](#glass) · [A HUD from 3D](#a-hud-from-3d) · [Licenses](#licenses)
 
@@ -13,7 +13,7 @@ Contents: [Workflow](#workflow) · [Checking](#checking) · [Symptoms and causes
 
 Badly broken parts (window frames left over from a cut, torn pillars) are **rebuilt**, not patched. A patch over a jagged cut always shows from some angle.
 
-The Ruang Kemudi car: body 117 thousand and cabin 88 thousand triangles. That runs smoothly on an emulator with a Mac GPU but has not been measured on a phone; use far fewer for traffic cars.
+The simulator example's car: body 117 thousand and cabin 88 thousand triangles. That runs smoothly on an emulator with a Mac GPU but has not been measured on a phone; use far fewer for traffic cars.
 
 ## Checking
 

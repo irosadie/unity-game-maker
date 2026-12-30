@@ -41,9 +41,9 @@ namespace Example.UI
         static IEnumerator Wait(int frames) { for (int i = 0; i < frames; i++) yield return null; }
         float ScrollY => ui.Current.Root.GetComponentInChildren<ScrollRect>().content.anchoredPosition.y;
 
-        void Finish(string mission, int fish)
+        void Finish(string mission, int gems)
         {
-            var r = new MissionResult { missionId = mission, duration = 80f, fishCollected = fish, maxCombo = 4 };
+            var r = new MissionResult { missionId = mission, duration = 80f, gemCollected = gems, maxCombo = 4 };
             ui.ShowResults(r, ui.Meta.CompleteMission(r));
         }
 
@@ -79,10 +79,10 @@ namespace Example.UI
             yield return Tap("close"); Check("card closed", ui.Current is MapScreen);
             yield return Tap("back"); Check("back to home", ui.Current is HomeScreen);
 
-            yield return Tap("tools"); int fish = meta.Fish, level = meta.Level(Upgrade.Magnet); yield return Tap(L.Num(meta.NextCost(Upgrade.Magnet)));
-            Check("buy gear", meta.Level(Upgrade.Magnet) == level + 1 && meta.Fish < fish);
+            yield return Tap("tools"); int gems = meta.Gem, level = meta.Level(Upgrade.Magnet); yield return Tap(L.Num(meta.NextCost(Upgrade.Magnet)));
+            Check("buy gear", meta.Level(Upgrade.Magnet) == level + 1 && meta.Gem < gems);
             yield return Tap("back"); yield return Tap("hanger"); Check("wardrobe open", ui.Current is WardrobeScreen);
-            yield return Tap("tab1"); yield return Tap("fish"); yield return Tap(Str.Wear); Check("fish board equipped", meta.Loadout.board == "fish");
+            yield return Tap("tab1"); yield return Tap("gems"); yield return Tap(Str.Wear); Check("gems board equipped", meta.Loadout.board == "gems");
             yield return Tap("tab2"); yield return Tap("strawberry"); yield return Tap(Str.Buy(150)); Check("strawberry canopy bought", meta.Loadout.canopy == "strawberry");
             yield return Tap("sunset"); yield return Tap("back"); Check("items only tried on are not saved", meta.Loadout.canopy == "strawberry" && ui.Current is HomeScreen);
             yield return Tap("gear"); yield return Tap("en"); Check("English language", !L.Indonesian && ui.Current is SettingsScreen);
@@ -98,9 +98,9 @@ namespace Example.UI
             yield return Measure();
             meta.Set(s => s.consent = Consent.Unasked);
             Finish(next.id, 40); yield return Wait(10);
-            fish = meta.Fish; int total = meta.Data.doubleAmount;
+            gems = meta.Gem; int total = meta.Data.doubleAmount;
             yield return Tap(Str.DoubleIt(total)); Check("ad simulation sheet", ui.Current is SimSheet); yield return Tap(Str.SimOk);
-            Check("double reward paid once", meta.Fish == fish + total && ui.Current is ResultsScreen);
+            Check("double reward paid once", meta.Gem == gems + total && ui.Current is ResultsScreen);
             yield return Tap(Str.Dock); Check("consent appears when leaving the result", ui.Current is ConsentSheet);
             yield return Tap(Str.ConsentNo); Check("then the pier", ui.Current is HomeScreen && !meta.NeedsConsent);
 
