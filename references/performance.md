@@ -75,6 +75,7 @@ The camera sees a cut-off pyramid (frustum). For every renderer Unity tests its 
 - **Long things in pieces**: road, river, rails, walls. Piece ≈ view distance / 5 to / 10. Longer = too much is drawn, shorter = more draw calls. The first skeleton had the whole road as one mesh and drew all of it, always.
 - Do not merge a whole level into one mesh "to save draw calls": it can never be left out. Merge per piece.
 - **Bounds must hold every vertex.** After changing vertices: `RecalculateBounds()`. Vertices moved in a shader (waves, wind, bending worlds) are unknown to Unity: enlarge `mesh.bounds` by the largest movement.
+- **Light the whole stretch, then cut it.** `RecalculateNormals()` on a piece sees only that piece's triangles, so the two rows at a cut get different normals and a line of light or shade crosses the road. Build the stretch as one mesh (bumps and hills included), take its normals once, then copy each piece's rows (vertices, normals, UVs, colours); neighbours share their cut row. Test it: at every shared vertex the two normals are less than 0.5° apart. A flat road with all normals up hides the mistake, as in the skeleton's grey box.
 - Far plane = end of the fog. Small things earlier: `Detail.HideBeyond`, or `Camera.layerCullDistances` for a whole layer.
 - Objects outside the view may still be drawn into the shadow map. Small things: `shadowCastingMode = Off`.
 - `Graphics.RenderMeshInstanced` is culled as one group: one call per piece of the map, with its own `worldBounds`.
@@ -208,6 +209,7 @@ tools/unity.sh audit Street                                                # P1 
 - Draw calls, triangles and memory belong to the scene and hold for a phone. Milliseconds belong to the device.
 - "10 off" shows live lamps only if the scene has them, as in the street example; elsewhere it only takes away the lightmap.
 - The switches: 23 off gives the camera a culling matrix that holds everything, 24 off sets `lodBias` 1000 and `meshLodThreshold` 0, 25 off creates and destroys.
+- **The box that "holds everything" reaches both ways**: `Matrix4x4.Ortho(-s, s, -s, s, -s, s)`, near **negative**. The matrix has no rotation, so a positive near plane (0.01) keeps only one side of the world along Z, whichever way the camera looks. It is centred on the world origin (`GraphicsDirector`, the level within `s` of it) or on the camera (`* Matrix4x4.Translate(-eye)`, set every frame). Give back with `ResetCullingMatrix()`. Test it: points far along ±X, ±Y and ±Z all land inside -1..1 after `cullingMatrix.MultiplyPoint`, and draw calls with 23 off are never fewer than with it on.
 
 **Measured** on 31 December 2026 in the street scene (150 statues of 20,480 triangles, 20 baked lamps, 60 sparks per second), 2340 x 1080, High, Apple M2 Pro:
 
@@ -231,6 +233,8 @@ tools/unity.sh audit Street                                                # P1 
 | Object vanishes at the edge of the screen | bounds too small: vertices moved in code or in the shader | `RecalculateBounds()`, or enlarge `mesh.bounds` |
 | Shadow pops in or out | its object was hidden or given back too early | `behind` = `ShadowReach` + object size |
 | Turning the camera away does not make it faster | one mesh or one merged object covers everything | pieces |
+| With 23 off things vanish, or draw calls go **down** | the culling box has a positive near plane and keeps one side only | `Ortho(..., -s, s)` |
+| A line of light or shade across the road at every piece | normals recalculated piece by piece | normals of the whole stretch, then cut |
 | Mesh LOD does nothing | the object is batching static, or drawn instanced | clear the flag |
 | A tier with low `lodBias` still draws full scans | Mesh LOD ignores `lodBias` | `meshLodThreshold` |
 | Coins appear later on Low | a LODGroup hides them, and `lodBias` moves that distance | last level `PositiveInfinity` |
