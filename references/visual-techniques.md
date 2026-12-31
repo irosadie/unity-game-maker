@@ -12,6 +12,7 @@ For a new game, or a request to raise the visual quality, make the plan **before
 |---|---|---|---|---|---|
 
 - Not every game needs all 22. Leave out what does not serve the scene and say so in one line under the table. When the user asks for all of them, none is left out.
+- **Scenery** (rock shapes, models from code, plants, water, light shafts, glow) has its own rows S1-S6, in the same table when the game has them: [scenery.md](scenery.md).
 - **Not supported = take the nearest replacement and say so.** Check every technique against [the Android table](#android-the-nearest-that-works) while making the plan, not halfway through the work. The plan names the replacement and what it lacks compared with the real thing; never swap or skip one silently, and never report "not possible" when the table has a replacement.
 - This is the one point where the workflow waits. Small revisions of a game that already exists need no new plan.
 
@@ -101,7 +102,19 @@ Measured in the courtyard scene at 2340 x 1080 on an Apple M2 Pro: Low 0.7 ms, M
 
 ## Order of work
 
-(1) gameplay and camera → (2) materials → (3) light → (4) reflections → (5) motion → (6) camera and colour → (7) optimisation. The next step does not start while the current one has errors. After each step: tests, build, before/after pictures, the maths audit ([math-audit.md](math-audit.md)), fix, then the checklist.
+One order for the whole skill; SKILL.md and visual.md point here.
+
+1. **Gameplay and camera**, in grey boxes: composition and sizes.
+2. **Base light**: sky, sun, shadows, exposure and tone mapping.
+3. **Shapes and materials**: textures, ground and rock (S1), models from code (S2).
+4. **Bounced light and reflections**: light baking, AO, screen space and planar reflection.
+5. **Motion and living scenery**: animation, particles, water (S4), plants (S3).
+6. **Camera and colour**: light shafts (S5), glow (S6), depth of field, motion blur, bloom, colour grade.
+7. **Optimisation**: measured, not guessed.
+
+Base light comes before materials because a colour is judged under the light it will live in. Baked light comes after them because it bounces their colours.
+
+The next step does not start while the current one has errors. After each step: tests, build, before/after pictures, the maths audit ([math-audit.md](math-audit.md)), fix, then the checklist.
 
 ## Proof
 

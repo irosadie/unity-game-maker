@@ -150,7 +150,7 @@ From motorbike work. Numbers and formulas are in motorbike-and-city.md.
 - The user often accepts advice that comes with a reason and a picture ("I'll follow your suggestion"), so give a clear recommendation, not a list of options without an opinion.
 - Before the code of a new game: a plan table of the visual techniques, then wait for approval. A technique the engine or Android does not support gets the nearest replacement straight away (table in visual-techniques.md), named in the plan with what it lacks; never swapped or skipped silently, and no separate question about it.
 - **The engine provides it, the numbers are still checked.** Graphics values are compared in code with calculated ones (`tools/unity.sh audit`, math-audit.md). An audit the user asks for only checks and reports; corrections wait for approval.
-- One step at a time (gameplay and camera, materials, light, reflections, motion, camera and colour, optimisation). No next step while the current one has errors.
+- One step at a time (gameplay and camera, base light, shapes and materials, bounced light and reflections, motion, camera and colour, optimisation). No next step while the current one has errors. Base light moved before materials on 31 December 2026, approved by the user.
 - Commit and push after the user says it is good.
 
 ## Not decided yet

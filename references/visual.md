@@ -4,7 +4,7 @@ Contents: [Order of work](#order-of-work) · [CC0 assets](#cc0-assets) · [Plant
 
 ## Order of work
 
-Choose the mood (time, weather, sky colour), then work on: sky and fog, water or ground, path edges, plants, landmarks, and only then details. Fog hides the end of the world and makes near and far felt. Sky, sea and fog use the same horizon colour function so there is no seam.
+The order of the whole job is in [visual-techniques.md](visual-techniques.md#order-of-work). Inside the world: choose the mood (time, weather, sky colour) and set it as the base light first, then work on: sky and fog, water or ground, path edges, plants, landmarks, and only then details. Fog hides the end of the world and makes near and far felt. Sky, sea and fog use the same horizon colour function so there is no seam.
 
 Characters may have a soft cartoon style; rocks, wood, ground and water are made realistic. That mix suits a casual game. When the game is asked to be realistic, the people must be realistic too: see [Realistic worlds](#realistic-worlds).
 
@@ -31,12 +31,16 @@ No suitable CC0 asset? Make it in code, but give it curves, thickness, colour va
 
 ## Plants and fields
 
+The flow, the wind formula and a small working example: [scenery.md](scenery.md#s3-instanced-foliage).
+
 - Draw with `Graphics.RenderMeshInstanced`, two to three levels of detail and a limited view distance. The gliding example's worlds hold 25-77 thousand plants this way.
 - Fields (sample: `Core/LotusPlan.cs`): scatter from large to small, refuse whatever touches the lane, thinner towards the edge so it does not look like a cut-out circle. The layout is in Core so its open lane can be tested.
 - Decorations that can be run over part and sink through the shader (the player's position is sent as a global value), without collision.
 - Trees start a few metres from the water's edge so they do not cover the camera.
 
 ## Water
+
+The flow, the formulas and a small working shader: [scenery.md](scenery.md#s4-water). The notes below come from rivers with currents.
 
 Opaque, not transparent, so it is cheap on phones; depth is read from a map made per level. The layers: a deep-shallow gradient, three layers of ripples, reflections of sky and forest edge, sun glints, foam at the edges and in fast currents.
 

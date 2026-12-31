@@ -4,6 +4,8 @@ A skill for coding agents (Codex, Antigravity, OpenCode, Claude Code and others)
 
 It aims for detailed visuals: 22 techniques (photo textures, wet floors, light through leaves, reflections, baked light, bloom and more) with a plan table first, a switch per technique, before/after proof, and graphics quality from Low to XHigh with Auto as the default. A read-only auditor compares 32 graphics values (texture density, shadows, reflections, blur, colour space, frame rate independence and more) with calculated ones and writes a report.
 
+It builds scenery from code: rock and ground shapes from noise, models turned from a side view, instanced grass with wind, water, sunbeams without volumetric light, and glow. Flow and formulas are in [references/scenery.md](references/scenery.md).
+
 It also keeps games light, with [frustum culling, level of detail, object pooling and baked light](#drawing-less).
 
 It knows what Android cannot do. Techniques that Unity's mobile pipeline lacks get the nearest working replacement, named in the plan together with what it lacks: ray-traced reflections in wet floors, one true mirror surface, and shade baked into models that are placed while the game runs. The table is in [references/visual-techniques.md](references/visual-techniques.md#android-the-nearest-that-works). Frame rates have only been measured on a Mac so far, not on a phone.

@@ -42,6 +42,19 @@ These must not change the picture, so the evidence is a number: a row from `tool
 | 25 | Object pooling: nothing created while playing | | P3 | not started | |
 | 10 | Baked light: lamps that never change exist only in the lightmap | | L5 | not started | |
 
+## Scenery
+
+No number: these have no switch in the panel. Evidence is two pictures from the same camera, without and with (the skill's `references/scenery.md`, "Proof"). Rows this game does not use: "not used", with the reason.
+
+| # | Technique | Where in this game | State | Evidence |
+|---|---|---|---|---|
+| S1 | Noise displacement: ground and distant rock (near rock stays a scan) | | not started | |
+| S2 | Models made by code | | not started | |
+| S3 | Instanced foliage with wind, thinned by tier | | not started | |
+| S4 | Water: depth colour, ripples, sky at grazing angles, foam | | not started | |
+| S5 | Light shafts and lamp beams | | not started | |
+| S6 | Glowing surfaces: emission above the bloom threshold | | not started | |
+
 ## The game itself
 
 | Check | State | Evidence |
